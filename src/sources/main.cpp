@@ -24,12 +24,26 @@
 #include "../headers/softprojector.hpp"
 #include <QStandardPaths>
 #include <QDir>
+#include <QFileInfo>
 
 // Definitions for database versions 'dbVer' numbers
 // x - Official release. ex: 2 - for SoftProjector 2
 // xxx - Official sub realeas. ex: 201 - for SoftProjector 2.01
 // 990xxx - Development release. ex: 990206 - for SoftProjector 2 Development Build 6 (2db6)
 int const dbVer = 2;
+
+static QString darkThemeIniPath()
+{
+    QString dataRoot = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
+    if (dataRoot.isEmpty())
+        dataRoot = QDir::homePath() + QDir::separator() + "SoftProjector";
+
+    QDir dataDir(dataRoot);
+    if (!dataDir.exists())
+        dataDir.mkpath(".");
+
+    return dataDir.filePath("DarkTheme.ini");
+}
 
 bool connect(QString database_file)
 {
@@ -153,7 +167,7 @@ int main(int argc, char *argv[])
     if(settings.value("SoftProjectorUseLightTheme")==0)
     {
         // Check if ini exists
-        QString iniFilePath = qApp->applicationDirPath()+"\\DarkTheme.ini";
+        QString iniFilePath = darkThemeIniPath();
         bool darkTheme_Exists = ( QFile::exists(iniFilePath) );
         QString darkColor,disabledColor,custom,WindowText,Base,ToolTipBase,ToolTipText,Text,ButtonText,BrightText,Link,Highlight,HighlightedText;
 

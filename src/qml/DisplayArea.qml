@@ -33,6 +33,7 @@ Rectangle {
 
     property  int rotation1:0
     property  int rotation2:0
+    property int lastPlaybackState: MediaPlayer.StoppedState
 
     property int tranTime: 500
 
@@ -51,6 +52,8 @@ Rectangle {
     {
         id: player
         objectName: "player"
+        audioOutput: playerAudioOutput
+        videoOutput: vidOut
         onSourceChanged: console.debug(player.source)
         onPositionChanged:
         {
@@ -63,7 +66,19 @@ Rectangle {
         onPlaybackStateChanged:
         {
             dispArea.playbackStateChanged(player.playbackState)
+            if(lastPlaybackState !== MediaPlayer.StoppedState
+                    && player.playbackState === MediaPlayer.StoppedState)
+            {
+                dispArea.playbackStopped()
+            }
+            lastPlaybackState = player.playbackState
         }
+    }
+
+    AudioOutput
+    {
+        id: playerAudioOutput
+        objectName: "playerAudioOutput"
     }
 
     VideoOutput
@@ -704,17 +719,17 @@ Rectangle {
 
     function setVideoVolume(level)
     {
-        player.volume = level
+        playerAudioOutput.volume = level
     }
 
     function setVideoMuted(toMute)
     {
-        player.muted = toMute
+        playerAudioOutput.muted = toMute
     }
 
     function setVideoPosition(position)
     {
-        player.seek(position)
+        player.position = position
     }
 
     function pauseVideo()

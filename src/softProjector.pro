@@ -31,19 +31,11 @@ QT += core \
 
 TARGET = SoftProjector
 TEMPLATE = app
-CONFIG += x86 ppc x86_64 ppc64 # Compile a universal build
 
-RES_DIR = $${PWD}/unknownsys_build
-win32: RES_DIR = $${PWD}/win32_build
-unix:  RES_DIR = $${PWD}/unix_build
-macx: RES_DIR = $${PWD}/mac_build
-
-DESTDIR = $${RES_DIR}/bin
-OBJECTS_DIR = $${RES_DIR}/obj
-MOC_DIR = $${RES_DIR}/moc
-UI_DIR = $${RES_DIR}/ui
-RCC_DIR = $${RES_DIR}/rcc
-OUT_PWD = $${RES_DIR}/bin
+macx {
+    # Build a universal binary for both Intel and Apple Silicon Macs.
+    QMAKE_APPLE_DEVICE_ARCHS = x86_64 arm64
+}
 
 SOURCES += sources/main.cpp \
     sources/softprojector.cpp \

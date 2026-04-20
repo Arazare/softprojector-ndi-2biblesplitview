@@ -17,7 +17,6 @@
 //
 ***************************************************************************/
 
-#include "../3rdparty/headers/qmediaplaylist.h"
 #include "../headers/projectordisplayscreen.hpp"
 #include "ui_projectordisplayscreen.h"
 
@@ -176,9 +175,8 @@ void ProjectorDisplayScreen::setBackVideo(QString path)
     QObject *item = dispView->rootObject()->findChild<QObject*>("player");
     QObject *item2 = dispView->rootObject()->findChild<QObject*>("vidOut");
 
-    setVideoSource(item,path);
-    item->setProperty("volume",0.0);
-    item->setProperty("loops",QMediaPlaylist::Loop);
+    setVideoSource(item, QUrl::fromUserInput(path));
+    item->setProperty("loops", QMediaPlayer::Infinite);
     item2->setProperty("fillMode",Qt::IgnoreAspectRatio);
 }
 
@@ -189,7 +187,7 @@ void ProjectorDisplayScreen::setVideoSource(QObject* playerObject, QUrl path)
 //    path = "file://" + path;
 //#endif
 //    playerObject->setProperty("source",path);
-    playerObject->setProperty("source",path.toString());
+    playerObject->setProperty("source", path);
 }
 
 void ProjectorDisplayScreen::updateScreen()
@@ -446,8 +444,7 @@ void ProjectorDisplayScreen::renderVideo(VideoInfo videoDetails)
 
     setVideoSource(item,videoDetails.filePath);
 
-    item->setProperty("volume",1.0);
-    item->setProperty("loops",QMediaPlaylist::CurrentItemOnce);
+    item->setProperty("loops", QMediaPlayer::Once);
     item2->setProperty("fillMode",Qt::KeepAspectRatio);
 
     updateScreen();
@@ -486,7 +483,7 @@ void ProjectorDisplayScreen::setVideoVolume(int level)
 void ProjectorDisplayScreen::setVideoMuted(bool muted)
 {
     QObject *root = dispView->rootObject();
-    QMetaObject::invokeMethod(root,"setVideoVolume",Q_ARG(QVariant,(!muted)));
+    QMetaObject::invokeMethod(root,"setVideoMuted",Q_ARG(QVariant,muted));
 }
 
 void ProjectorDisplayScreen::setVideoPosition(qint64 position)

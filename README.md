@@ -1,8 +1,19 @@
 # softprojector
 
-> To compile the code, build your project in IDE of your choice, copy the EXE it produces to a folder.
-> Run the following command to compile the EXE into runnable project (Make sure you download windeployqt compiler)
+Build the project with Qt/qmake in the IDE or toolchain of your choice.
+
+Qt Creator now uses the normal shadow-build output folders for this project. Deploy from the executable inside your selected build directory, for example `src/build/<kit-name>/release/SoftProjector.exe` on Windows.
+
+Windows deployment:
 
 ```
-.\windeployqt.exe --qmldir "<ProjectDirectory>" "<PathtoEXE>"
+.\windeployqt.exe --qmldir "<ProjectDirectory>\\src" "<PathToBuiltExe>"
 ```
+
+macOS deployment:
+
+```
+macdeployqt "<PathToAppBundle>/SoftProjector.app" -qmldir="<ProjectDirectory>/src"
+```
+
+For universal macOS builds with Qt 6, the project file now sets `QMAKE_APPLE_DEVICE_ARCHS = x86_64 arm64`.

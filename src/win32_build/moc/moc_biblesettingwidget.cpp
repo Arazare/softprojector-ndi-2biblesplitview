@@ -15,6 +15,7 @@
 
 #include <memory>
 
+
 #include <QtCore/qxptype_traits.h>
 #if !defined(Q_MOC_OUTPUT_REVISION)
 #error "The header file 'biblesettingwidget.hpp' doesn't include <QObject>."
@@ -31,18 +32,14 @@
 QT_WARNING_PUSH
 QT_WARNING_DISABLE_DEPRECATED
 QT_WARNING_DISABLE_GCC("-Wuseless-cast")
-namespace
-{
-    struct qt_meta_tag_ZN18BibleSettingWidgetE_t
-    {
-    };
+namespace {
+struct qt_meta_tag_ZN18BibleSettingWidgetE_t {};
 } // unnamed namespace
 
-template <>
-constexpr inline auto BibleSettingWidget::qt_create_metaobjectdata<qt_meta_tag_ZN18BibleSettingWidgetE_t>()
+template <> constexpr inline auto BibleSettingWidget::qt_create_metaobjectdata<qt_meta_tag_ZN18BibleSettingWidgetE_t>()
 {
     namespace QMC = QtMocConstants;
-    QtMocHelpers::StringRefStorage qt_stringData{
+    QtMocHelpers::StringRefStorage qt_stringData {
         "BibleSettingWidget",
         "applyBackToAll",
         "",
@@ -134,60 +131,46 @@ constexpr inline auto BibleSettingWidget::qt_create_metaobjectdata<qt_meta_tag_Z
         "getFontText",
         "QFont",
         "font",
-        "on_pushButtonApplyToAll_clicked"};
+        "on_pushButtonApplyToAll_clicked"
+    };
 
-    QtMocHelpers::UintData qt_methods{
+    QtMocHelpers::UintData qt_methods {
         // Signal 'applyBackToAll'
         QtMocHelpers::SignalData<void(int, QString, QPixmap)>(1, 2, QMC::AccessPublic, QMetaType::Void, {{
-                                                                                                            {QMetaType::Int, 3},
-                                                                                                            {QMetaType::QString, 4},
-                                                                                                            {0x80000000 | 5, 6},
-                                                                                                        }}),
+            { QMetaType::Int, 3 }, { QMetaType::QString, 4 }, { 0x80000000 | 5, 6 },
+        }}),
         // Slot 'setSettings'
         QtMocHelpers::SlotData<void(BibleSettings &, BibleSettings &, BibleSettings &, BibleSettings &)>(7, 2, QMC::AccessPublic, QMetaType::Void, {{
-                                                                                                                                                       {0x80000000 | 8, 9},
-                                                                                                                                                       {0x80000000 | 8, 10},
-                                                                                                                                                       {0x80000000 | 8, 11},
-                                                                                                                                                       {0x80000000 | 8, 12},
-                                                                                                                                                   }}),
+            { 0x80000000 | 8, 9 }, { 0x80000000 | 8, 10 }, { 0x80000000 | 8, 11 }, { 0x80000000 | 8, 12 },
+        }}),
         // Slot 'getSettings'
         QtMocHelpers::SlotData<void(BibleSettings &, BibleSettings &, BibleSettings &, BibleSettings &)>(13, 2, QMC::AccessPublic, QMetaType::Void, {{
-                                                                                                                                                        {0x80000000 | 8, 9},
-                                                                                                                                                        {0x80000000 | 8, 10},
-                                                                                                                                                        {0x80000000 | 8, 11},
-                                                                                                                                                        {0x80000000 | 8, 12},
-                                                                                                                                                    }}),
+            { 0x80000000 | 8, 9 }, { 0x80000000 | 8, 10 }, { 0x80000000 | 8, 11 }, { 0x80000000 | 8, 12 },
+        }}),
         // Slot 'setBibleVersions'
         QtMocHelpers::SlotData<void(BibleVersionSettings &, BibleVersionSettings &, BibleVersionSettings &, BibleVersionSettings &)>(14, 2, QMC::AccessPublic, QMetaType::Void, {{
-                                                                                                                                                                                    {0x80000000 | 15, 16},
-                                                                                                                                                                                    {0x80000000 | 15, 17},
-                                                                                                                                                                                    {0x80000000 | 15, 18},
-                                                                                                                                                                                    {0x80000000 | 15, 19},
-                                                                                                                                                                                }}),
+            { 0x80000000 | 15, 16 }, { 0x80000000 | 15, 17 }, { 0x80000000 | 15, 18 }, { 0x80000000 | 15, 19 },
+        }}),
         // Slot 'getBibleVersions'
         QtMocHelpers::SlotData<void(BibleVersionSettings &, BibleVersionSettings &, BibleVersionSettings &, BibleVersionSettings &)>(20, 2, QMC::AccessPublic, QMetaType::Void, {{
-                                                                                                                                                                                    {0x80000000 | 15, 16},
-                                                                                                                                                                                    {0x80000000 | 15, 17},
-                                                                                                                                                                                    {0x80000000 | 15, 18},
-                                                                                                                                                                                    {0x80000000 | 15, 19},
-                                                                                                                                                                                }}),
+            { 0x80000000 | 15, 16 }, { 0x80000000 | 15, 17 }, { 0x80000000 | 15, 18 }, { 0x80000000 | 15, 19 },
+        }}),
         // Slot 'setDispScreen2Visible'
         QtMocHelpers::SlotData<void(bool)>(21, 2, QMC::AccessPublic, QMetaType::Void, {{
-                                                                                          {QMetaType::Bool, 22},
-                                                                                      }}),
+            { QMetaType::Bool, 22 },
+        }}),
         // Slot 'setDispScreen3Visible'
         QtMocHelpers::SlotData<void(bool)>(23, 2, QMC::AccessPublic, QMetaType::Void, {{
-                                                                                          {QMetaType::Bool, 22},
-                                                                                      }}),
+            { QMetaType::Bool, 22 },
+        }}),
         // Slot 'setDispScreen4Visible'
         QtMocHelpers::SlotData<void(bool)>(24, 2, QMC::AccessPublic, QMetaType::Void, {{
-                                                                                          {QMetaType::Bool, 22},
-                                                                                      }}),
+            { QMetaType::Bool, 22 },
+        }}),
         // Slot 'setBackgroungds'
         QtMocHelpers::SlotData<void(QString, QPixmap)>(25, 2, QMC::AccessPublic, QMetaType::Void, {{
-                                                                                                      {QMetaType::QString, 26},
-                                                                                                      {0x80000000 | 5, 27},
-                                                                                                  }}),
+            { QMetaType::QString, 26 }, { 0x80000000 | 5, 27 },
+        }}),
         // Slot 'loadSettings'
         QtMocHelpers::SlotData<void()>(28, 2, QMC::AccessPrivate, QMetaType::Void),
         // Slot 'loadBibleVersions'
@@ -212,36 +195,36 @@ constexpr inline auto BibleSettingWidget::qt_create_metaobjectdata<qt_meta_tag_Z
         QtMocHelpers::SlotData<void()>(38, 2, QMC::AccessPrivate, QMetaType::Void),
         // Slot 'on_comboBoxPrimaryBible_textActivated'
         QtMocHelpers::SlotData<void(const QString &)>(39, 2, QMC::AccessPrivate, QMetaType::Void, {{
-                                                                                                      {QMetaType::QString, 40},
-                                                                                                  }}),
+            { QMetaType::QString, 40 },
+        }}),
         // Slot 'on_comboBoxPrimaryBible2_textActivated'
         QtMocHelpers::SlotData<void(const QString &)>(41, 2, QMC::AccessPrivate, QMetaType::Void, {{
-                                                                                                      {QMetaType::QString, 40},
-                                                                                                  }}),
+            { QMetaType::QString, 40 },
+        }}),
         // Slot 'on_comboBoxPrimaryBible3_textActivated'
         QtMocHelpers::SlotData<void(const QString &)>(42, 2, QMC::AccessPrivate, QMetaType::Void, {{
-                                                                                                      {QMetaType::QString, 40},
-                                                                                                  }}),
+            { QMetaType::QString, 40 },
+        }}),
         // Slot 'on_comboBoxPrimaryBible4_textActivated'
         QtMocHelpers::SlotData<void(const QString &)>(43, 2, QMC::AccessPrivate, QMetaType::Void, {{
-                                                                                                      {QMetaType::QString, 40},
-                                                                                                  }}),
+            { QMetaType::QString, 40 },
+        }}),
         // Slot 'on_comboBoxSecondaryBible_textActivated'
         QtMocHelpers::SlotData<void(const QString &)>(44, 2, QMC::AccessPrivate, QMetaType::Void, {{
-                                                                                                      {QMetaType::QString, 40},
-                                                                                                  }}),
+            { QMetaType::QString, 40 },
+        }}),
         // Slot 'on_comboBoxSecondaryBible2_textActivated'
         QtMocHelpers::SlotData<void(const QString &)>(45, 2, QMC::AccessPrivate, QMetaType::Void, {{
-                                                                                                      {QMetaType::QString, 40},
-                                                                                                  }}),
+            { QMetaType::QString, 40 },
+        }}),
         // Slot 'on_comboBoxSecondaryBible3_textActivated'
         QtMocHelpers::SlotData<void(const QString &)>(46, 2, QMC::AccessPrivate, QMetaType::Void, {{
-                                                                                                      {QMetaType::QString, 40},
-                                                                                                  }}),
+            { QMetaType::QString, 40 },
+        }}),
         // Slot 'on_comboBoxSecondaryBible4_textActivated'
         QtMocHelpers::SlotData<void(const QString &)>(47, 2, QMC::AccessPrivate, QMetaType::Void, {{
-                                                                                                      {QMetaType::QString, 40},
-                                                                                                  }}),
+            { QMetaType::QString, 40 },
+        }}),
         // Slot 'on_buttonBrowseBackground_clicked'
         QtMocHelpers::SlotData<void()>(48, 2, QMC::AccessPrivate, QMetaType::Void),
         // Slot 'on_buttonBrowseBackground2_clicked'
@@ -252,20 +235,20 @@ constexpr inline auto BibleSettingWidget::qt_create_metaobjectdata<qt_meta_tag_Z
         QtMocHelpers::SlotData<void()>(51, 2, QMC::AccessPrivate, QMetaType::Void),
         // Slot 'on_checkBoxUseShadow_stateChanged'
         QtMocHelpers::SlotData<void(int)>(52, 2, QMC::AccessPrivate, QMetaType::Void, {{
-                                                                                          {QMetaType::Int, 40},
-                                                                                      }}),
+            { QMetaType::Int, 40 },
+        }}),
         // Slot 'on_checkBoxUseShadow2_stateChanged'
         QtMocHelpers::SlotData<void(int)>(53, 2, QMC::AccessPrivate, QMetaType::Void, {{
-                                                                                          {QMetaType::Int, 40},
-                                                                                      }}),
+            { QMetaType::Int, 40 },
+        }}),
         // Slot 'on_checkBoxUseShadow3_stateChanged'
         QtMocHelpers::SlotData<void(int)>(54, 2, QMC::AccessPrivate, QMetaType::Void, {{
-                                                                                          {QMetaType::Int, 40},
-                                                                                      }}),
+            { QMetaType::Int, 40 },
+        }}),
         // Slot 'on_checkBoxUseShadow4_stateChanged'
         QtMocHelpers::SlotData<void(int)>(55, 2, QMC::AccessPrivate, QMetaType::Void, {{
-                                                                                          {QMetaType::Int, 40},
-                                                                                      }}),
+            { QMetaType::Int, 40 },
+        }}),
         // Slot 'on_toolButtonTextColor_clicked'
         QtMocHelpers::SlotData<void()>(56, 2, QMC::AccessPrivate, QMetaType::Void),
         // Slot 'on_toolButtonTextColor2_clicked'
@@ -300,20 +283,20 @@ constexpr inline auto BibleSettingWidget::qt_create_metaobjectdata<qt_meta_tag_Z
         QtMocHelpers::SlotData<void()>(71, 2, QMC::AccessPrivate, QMetaType::Void),
         // Slot 'on_groupBoxAddBackgroundToText_toggled'
         QtMocHelpers::SlotData<void(bool)>(72, 2, QMC::AccessPrivate, QMetaType::Void, {{
-                                                                                           {QMetaType::Bool, 40},
-                                                                                       }}),
+            { QMetaType::Bool, 40 },
+        }}),
         // Slot 'on_groupBoxAddBackgroundToText2_toggled'
         QtMocHelpers::SlotData<void(bool)>(73, 2, QMC::AccessPrivate, QMetaType::Void, {{
-                                                                                           {QMetaType::Bool, 40},
-                                                                                       }}),
+            { QMetaType::Bool, 40 },
+        }}),
         // Slot 'on_groupBoxAddBackgroundToText3_toggled'
         QtMocHelpers::SlotData<void(bool)>(74, 2, QMC::AccessPrivate, QMetaType::Void, {{
-                                                                                           {QMetaType::Bool, 40},
-                                                                                       }}),
+            { QMetaType::Bool, 40 },
+        }}),
         // Slot 'on_groupBoxAddBackgroundToText4_toggled'
         QtMocHelpers::SlotData<void(bool)>(75, 2, QMC::AccessPrivate, QMetaType::Void, {{
-                                                                                           {QMetaType::Bool, 40},
-                                                                                       }}),
+            { QMetaType::Bool, 40 },
+        }}),
         // Slot 'on_toolButtonAddBKColorText_clicked'
         QtMocHelpers::SlotData<void()>(76, 2, QMC::AccessPrivate, QMetaType::Void),
         // Slot 'on_toolButtonChangeGenBKColor_clicked'
@@ -332,265 +315,123 @@ constexpr inline auto BibleSettingWidget::qt_create_metaobjectdata<qt_meta_tag_Z
         QtMocHelpers::SlotData<void()>(83, 2, QMC::AccessPrivate, QMetaType::Void),
         // Slot 'on_groupBoxUseDisp2_toggled'
         QtMocHelpers::SlotData<void(bool)>(84, 2, QMC::AccessPrivate, QMetaType::Void, {{
-                                                                                           {QMetaType::Bool, 40},
-                                                                                       }}),
+            { QMetaType::Bool, 40 },
+        }}),
         // Slot 'on_groupBoxUseDisp3_toggled'
         QtMocHelpers::SlotData<void(bool)>(85, 2, QMC::AccessPrivate, QMetaType::Void, {{
-                                                                                           {QMetaType::Bool, 40},
-                                                                                       }}),
+            { QMetaType::Bool, 40 },
+        }}),
         // Slot 'on_groupBoxUseDisp4_toggled'
         QtMocHelpers::SlotData<void(bool)>(86, 2, QMC::AccessPrivate, QMetaType::Void, {{
-                                                                                           {QMetaType::Bool, 40},
-                                                                                       }}),
+            { QMetaType::Bool, 40 },
+        }}),
         // Slot 'on_pushButtonDefault_clicked'
         QtMocHelpers::SlotData<void()>(87, 2, QMC::AccessPrivate, QMetaType::Void),
         // Slot 'getFontText'
         QtMocHelpers::SlotData<QString(QFont)>(88, 2, QMC::AccessPrivate, QMetaType::QString, {{
-                                                                                                  {0x80000000 | 89, 90},
-                                                                                              }}),
+            { 0x80000000 | 89, 90 },
+        }}),
         // Slot 'on_pushButtonApplyToAll_clicked'
         QtMocHelpers::SlotData<void()>(91, 2, QMC::AccessPrivate, QMetaType::Void),
     };
-    QtMocHelpers::UintData qt_properties{};
-    QtMocHelpers::UintData qt_enums{};
+    QtMocHelpers::UintData qt_properties {
+    };
+    QtMocHelpers::UintData qt_enums {
+    };
     return QtMocHelpers::metaObjectData<BibleSettingWidget, qt_meta_tag_ZN18BibleSettingWidgetE_t>(QMC::MetaObjectFlag{}, qt_stringData,
-                                                                                                   qt_methods, qt_properties, qt_enums);
+            qt_methods, qt_properties, qt_enums);
 }
-Q_CONSTINIT const QMetaObject BibleSettingWidget::staticMetaObject = {{QMetaObject::SuperData::link<QWidget::staticMetaObject>(),
-                                                                       qt_staticMetaObjectStaticContent<qt_meta_tag_ZN18BibleSettingWidgetE_t>.stringdata,
-                                                                       qt_staticMetaObjectStaticContent<qt_meta_tag_ZN18BibleSettingWidgetE_t>.data,
-                                                                       qt_static_metacall,
-                                                                       nullptr,
-                                                                       qt_staticMetaObjectRelocatingContent<qt_meta_tag_ZN18BibleSettingWidgetE_t>.metaTypes,
-                                                                       nullptr}};
+Q_CONSTINIT const QMetaObject BibleSettingWidget::staticMetaObject = { {
+    QMetaObject::SuperData::link<QWidget::staticMetaObject>(),
+    qt_staticMetaObjectStaticContent<qt_meta_tag_ZN18BibleSettingWidgetE_t>.stringdata,
+    qt_staticMetaObjectStaticContent<qt_meta_tag_ZN18BibleSettingWidgetE_t>.data,
+    qt_static_metacall,
+    nullptr,
+    qt_staticMetaObjectRelocatingContent<qt_meta_tag_ZN18BibleSettingWidgetE_t>.metaTypes,
+    nullptr
+} };
 
 void BibleSettingWidget::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, void **_a)
 {
     auto *_t = static_cast<BibleSettingWidget *>(_o);
-    if (_c == QMetaObject::InvokeMetaMethod)
-    {
-        switch (_id)
-        {
-        case 0:
-            _t->applyBackToAll((*reinterpret_cast<std::add_pointer_t<int>>(_a[1])), (*reinterpret_cast<std::add_pointer_t<QString>>(_a[2])), (*reinterpret_cast<std::add_pointer_t<QPixmap>>(_a[3])));
-            break;
-        case 1:
-            _t->setSettings((*reinterpret_cast<std::add_pointer_t<BibleSettings &>>(_a[1])), (*reinterpret_cast<std::add_pointer_t<BibleSettings &>>(_a[2])), (*reinterpret_cast<std::add_pointer_t<BibleSettings &>>(_a[3])), (*reinterpret_cast<std::add_pointer_t<BibleSettings &>>(_a[4])));
-            break;
-        case 2:
-            _t->getSettings((*reinterpret_cast<std::add_pointer_t<BibleSettings &>>(_a[1])), (*reinterpret_cast<std::add_pointer_t<BibleSettings &>>(_a[2])), (*reinterpret_cast<std::add_pointer_t<BibleSettings &>>(_a[3])), (*reinterpret_cast<std::add_pointer_t<BibleSettings &>>(_a[4])));
-            break;
-        case 3:
-            _t->setBibleVersions((*reinterpret_cast<std::add_pointer_t<BibleVersionSettings &>>(_a[1])), (*reinterpret_cast<std::add_pointer_t<BibleVersionSettings &>>(_a[2])), (*reinterpret_cast<std::add_pointer_t<BibleVersionSettings &>>(_a[3])), (*reinterpret_cast<std::add_pointer_t<BibleVersionSettings &>>(_a[4])));
-            break;
-        case 4:
-            _t->getBibleVersions((*reinterpret_cast<std::add_pointer_t<BibleVersionSettings &>>(_a[1])), (*reinterpret_cast<std::add_pointer_t<BibleVersionSettings &>>(_a[2])), (*reinterpret_cast<std::add_pointer_t<BibleVersionSettings &>>(_a[3])), (*reinterpret_cast<std::add_pointer_t<BibleVersionSettings &>>(_a[4])));
-            break;
-        case 5:
-            _t->setDispScreen2Visible((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1])));
-            break;
-        case 6:
-            _t->setDispScreen3Visible((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1])));
-            break;
-        case 7:
-            _t->setDispScreen4Visible((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1])));
-            break;
-        case 8:
-            _t->setBackgroungds((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])), (*reinterpret_cast<std::add_pointer_t<QPixmap>>(_a[2])));
-            break;
-        case 9:
-            _t->loadSettings();
-            break;
-        case 10:
-            _t->loadBibleVersions();
-            break;
-        case 11:
-            _t->updateSecondaryBibleMenu();
-            break;
-        case 12:
-            _t->updateSecondaryBibleMenu2();
-            break;
-        case 13:
-            _t->updateSecondaryBibleMenu3();
-            break;
-        case 14:
-            _t->updateSecondaryBibleMenu4();
-            break;
-        case 15:
-            _t->updateTrinaryBibleMenu();
-            break;
-        case 16:
-            _t->updateTrinaryBibleMenu2();
-            break;
-        case 17:
-            _t->updateTrinaryBibleMenu3();
-            break;
-        case 18:
-            _t->updateTrinaryBibleMenu4();
-            break;
-        case 19:
-            _t->updateOperatorBibleMenu();
-            break;
-        case 20:
-            _t->on_comboBoxPrimaryBible_textActivated((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])));
-            break;
-        case 21:
-            _t->on_comboBoxPrimaryBible2_textActivated((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])));
-            break;
-        case 22:
-            _t->on_comboBoxPrimaryBible3_textActivated((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])));
-            break;
-        case 23:
-            _t->on_comboBoxPrimaryBible4_textActivated((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])));
-            break;
-        case 24:
-            _t->on_comboBoxSecondaryBible_textActivated((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])));
-            break;
-        case 25:
-            _t->on_comboBoxSecondaryBible2_textActivated((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])));
-            break;
-        case 26:
-            _t->on_comboBoxSecondaryBible3_textActivated((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])));
-            break;
-        case 27:
-            _t->on_comboBoxSecondaryBible4_textActivated((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])));
-            break;
-        case 28:
-            _t->on_buttonBrowseBackground_clicked();
-            break;
-        case 29:
-            _t->on_buttonBrowseBackground2_clicked();
-            break;
-        case 30:
-            _t->on_buttonBrowseBackground3_clicked();
-            break;
-        case 31:
-            _t->on_buttonBrowseBackground4_clicked();
-            break;
-        case 32:
-            _t->on_checkBoxUseShadow_stateChanged((*reinterpret_cast<std::add_pointer_t<int>>(_a[1])));
-            break;
-        case 33:
-            _t->on_checkBoxUseShadow2_stateChanged((*reinterpret_cast<std::add_pointer_t<int>>(_a[1])));
-            break;
-        case 34:
-            _t->on_checkBoxUseShadow3_stateChanged((*reinterpret_cast<std::add_pointer_t<int>>(_a[1])));
-            break;
-        case 35:
-            _t->on_checkBoxUseShadow4_stateChanged((*reinterpret_cast<std::add_pointer_t<int>>(_a[1])));
-            break;
-        case 36:
-            _t->on_toolButtonTextColor_clicked();
-            break;
-        case 37:
-            _t->on_toolButtonTextColor2_clicked();
-            break;
-        case 38:
-            _t->on_toolButtonTextColor3_clicked();
-            break;
-        case 39:
-            _t->on_toolButtonTextColor4_clicked();
-            break;
-        case 40:
-            _t->on_toolButtonTextFont_clicked();
-            break;
-        case 41:
-            _t->on_toolButtonTextFont2_clicked();
-            break;
-        case 42:
-            _t->on_toolButtonTextFont3_clicked();
-            break;
-        case 43:
-            _t->on_toolButtonTextFont4_clicked();
-            break;
-        case 44:
-            _t->on_toolButtonCaptionColor_clicked();
-            break;
-        case 45:
-            _t->on_toolButtonCaptionColor2_clicked();
-            break;
-        case 46:
-            _t->on_toolButtonCaptionColor3_clicked();
-            break;
-        case 47:
-            _t->on_toolButtonCaptionColor4_clicked();
-            break;
-        case 48:
-            _t->on_toolButtonCaptionFont_clicked();
-            break;
-        case 49:
-            _t->on_toolButtonCaptionFont2_clicked();
-            break;
-        case 50:
-            _t->on_toolButtonCaptionFont3_clicked();
-            break;
-        case 51:
-            _t->on_toolButtonCaptionFont4_clicked();
-            break;
-        case 52:
-            _t->on_groupBoxAddBackgroundToText_toggled((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1])));
-            break;
-        case 53:
-            _t->on_groupBoxAddBackgroundToText2_toggled((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1])));
-            break;
-        case 54:
-            _t->on_groupBoxAddBackgroundToText3_toggled((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1])));
-            break;
-        case 55:
-            _t->on_groupBoxAddBackgroundToText4_toggled((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1])));
-            break;
-        case 56:
-            _t->on_toolButtonAddBKColorText_clicked();
-            break;
-        case 57:
-            _t->on_toolButtonChangeGenBKColor_clicked();
-            break;
-        case 58:
-            _t->on_toolButtonAddBKColorText2_clicked();
-            break;
-        case 59:
-            _t->on_toolButtonChangeGenBKColor2_clicked();
-            break;
-        case 60:
-            _t->on_toolButtonAddBKColorText3_clicked();
-            break;
-        case 61:
-            _t->on_toolButtonChangeGenBKColor3_clicked();
-            break;
-        case 62:
-            _t->on_toolButtonAddBKColorText4_clicked();
-            break;
-        case 63:
-            _t->on_toolButtonChangeGenBKColor4_clicked();
-            break;
-        case 64:
-            _t->on_groupBoxUseDisp2_toggled((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1])));
-            break;
-        case 65:
-            _t->on_groupBoxUseDisp3_toggled((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1])));
-            break;
-        case 66:
-            _t->on_groupBoxUseDisp4_toggled((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1])));
-            break;
-        case 67:
-            _t->on_pushButtonDefault_clicked();
-            break;
-        case 68:
-        {
-            QString _r = _t->getFontText((*reinterpret_cast<std::add_pointer_t<QFont>>(_a[1])));
-            if (_a[0])
-                *reinterpret_cast<QString *>(_a[0]) = std::move(_r);
-        }
-        break;
-        case 69:
-            _t->on_pushButtonApplyToAll_clicked();
-            break;
-        default:;
+    if (_c == QMetaObject::InvokeMetaMethod) {
+        switch (_id) {
+        case 0: _t->applyBackToAll((*reinterpret_cast<std::add_pointer_t<int>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QString>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<QPixmap>>(_a[3]))); break;
+        case 1: _t->setSettings((*reinterpret_cast<std::add_pointer_t<BibleSettings&>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<BibleSettings&>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<BibleSettings&>>(_a[3])),(*reinterpret_cast<std::add_pointer_t<BibleSettings&>>(_a[4]))); break;
+        case 2: _t->getSettings((*reinterpret_cast<std::add_pointer_t<BibleSettings&>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<BibleSettings&>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<BibleSettings&>>(_a[3])),(*reinterpret_cast<std::add_pointer_t<BibleSettings&>>(_a[4]))); break;
+        case 3: _t->setBibleVersions((*reinterpret_cast<std::add_pointer_t<BibleVersionSettings&>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<BibleVersionSettings&>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<BibleVersionSettings&>>(_a[3])),(*reinterpret_cast<std::add_pointer_t<BibleVersionSettings&>>(_a[4]))); break;
+        case 4: _t->getBibleVersions((*reinterpret_cast<std::add_pointer_t<BibleVersionSettings&>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<BibleVersionSettings&>>(_a[2])),(*reinterpret_cast<std::add_pointer_t<BibleVersionSettings&>>(_a[3])),(*reinterpret_cast<std::add_pointer_t<BibleVersionSettings&>>(_a[4]))); break;
+        case 5: _t->setDispScreen2Visible((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1]))); break;
+        case 6: _t->setDispScreen3Visible((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1]))); break;
+        case 7: _t->setDispScreen4Visible((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1]))); break;
+        case 8: _t->setBackgroungds((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1])),(*reinterpret_cast<std::add_pointer_t<QPixmap>>(_a[2]))); break;
+        case 9: _t->loadSettings(); break;
+        case 10: _t->loadBibleVersions(); break;
+        case 11: _t->updateSecondaryBibleMenu(); break;
+        case 12: _t->updateSecondaryBibleMenu2(); break;
+        case 13: _t->updateSecondaryBibleMenu3(); break;
+        case 14: _t->updateSecondaryBibleMenu4(); break;
+        case 15: _t->updateTrinaryBibleMenu(); break;
+        case 16: _t->updateTrinaryBibleMenu2(); break;
+        case 17: _t->updateTrinaryBibleMenu3(); break;
+        case 18: _t->updateTrinaryBibleMenu4(); break;
+        case 19: _t->updateOperatorBibleMenu(); break;
+        case 20: _t->on_comboBoxPrimaryBible_textActivated((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
+        case 21: _t->on_comboBoxPrimaryBible2_textActivated((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
+        case 22: _t->on_comboBoxPrimaryBible3_textActivated((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
+        case 23: _t->on_comboBoxPrimaryBible4_textActivated((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
+        case 24: _t->on_comboBoxSecondaryBible_textActivated((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
+        case 25: _t->on_comboBoxSecondaryBible2_textActivated((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
+        case 26: _t->on_comboBoxSecondaryBible3_textActivated((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
+        case 27: _t->on_comboBoxSecondaryBible4_textActivated((*reinterpret_cast<std::add_pointer_t<QString>>(_a[1]))); break;
+        case 28: _t->on_buttonBrowseBackground_clicked(); break;
+        case 29: _t->on_buttonBrowseBackground2_clicked(); break;
+        case 30: _t->on_buttonBrowseBackground3_clicked(); break;
+        case 31: _t->on_buttonBrowseBackground4_clicked(); break;
+        case 32: _t->on_checkBoxUseShadow_stateChanged((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
+        case 33: _t->on_checkBoxUseShadow2_stateChanged((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
+        case 34: _t->on_checkBoxUseShadow3_stateChanged((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
+        case 35: _t->on_checkBoxUseShadow4_stateChanged((*reinterpret_cast<std::add_pointer_t<int>>(_a[1]))); break;
+        case 36: _t->on_toolButtonTextColor_clicked(); break;
+        case 37: _t->on_toolButtonTextColor2_clicked(); break;
+        case 38: _t->on_toolButtonTextColor3_clicked(); break;
+        case 39: _t->on_toolButtonTextColor4_clicked(); break;
+        case 40: _t->on_toolButtonTextFont_clicked(); break;
+        case 41: _t->on_toolButtonTextFont2_clicked(); break;
+        case 42: _t->on_toolButtonTextFont3_clicked(); break;
+        case 43: _t->on_toolButtonTextFont4_clicked(); break;
+        case 44: _t->on_toolButtonCaptionColor_clicked(); break;
+        case 45: _t->on_toolButtonCaptionColor2_clicked(); break;
+        case 46: _t->on_toolButtonCaptionColor3_clicked(); break;
+        case 47: _t->on_toolButtonCaptionColor4_clicked(); break;
+        case 48: _t->on_toolButtonCaptionFont_clicked(); break;
+        case 49: _t->on_toolButtonCaptionFont2_clicked(); break;
+        case 50: _t->on_toolButtonCaptionFont3_clicked(); break;
+        case 51: _t->on_toolButtonCaptionFont4_clicked(); break;
+        case 52: _t->on_groupBoxAddBackgroundToText_toggled((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1]))); break;
+        case 53: _t->on_groupBoxAddBackgroundToText2_toggled((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1]))); break;
+        case 54: _t->on_groupBoxAddBackgroundToText3_toggled((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1]))); break;
+        case 55: _t->on_groupBoxAddBackgroundToText4_toggled((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1]))); break;
+        case 56: _t->on_toolButtonAddBKColorText_clicked(); break;
+        case 57: _t->on_toolButtonChangeGenBKColor_clicked(); break;
+        case 58: _t->on_toolButtonAddBKColorText2_clicked(); break;
+        case 59: _t->on_toolButtonChangeGenBKColor2_clicked(); break;
+        case 60: _t->on_toolButtonAddBKColorText3_clicked(); break;
+        case 61: _t->on_toolButtonChangeGenBKColor3_clicked(); break;
+        case 62: _t->on_toolButtonAddBKColorText4_clicked(); break;
+        case 63: _t->on_toolButtonChangeGenBKColor4_clicked(); break;
+        case 64: _t->on_groupBoxUseDisp2_toggled((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1]))); break;
+        case 65: _t->on_groupBoxUseDisp3_toggled((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1]))); break;
+        case 66: _t->on_groupBoxUseDisp4_toggled((*reinterpret_cast<std::add_pointer_t<bool>>(_a[1]))); break;
+        case 67: _t->on_pushButtonDefault_clicked(); break;
+        case 68: { QString _r = _t->getFontText((*reinterpret_cast<std::add_pointer_t<QFont>>(_a[1])));
+            if (_a[0]) *reinterpret_cast<QString*>(_a[0]) = std::move(_r); }  break;
+        case 69: _t->on_pushButtonApplyToAll_clicked(); break;
+        default: ;
         }
     }
-    if (_c == QMetaObject::IndexOfMethod)
-    {
-        if (QtMocHelpers::indexOfMethod<void (BibleSettingWidget::*)(int, QString, QPixmap)>(_a, &BibleSettingWidget::applyBackToAll, 0))
+    if (_c == QMetaObject::IndexOfMethod) {
+        if (QtMocHelpers::indexOfMethod<void (BibleSettingWidget::*)(int , QString , QPixmap )>(_a, &BibleSettingWidget::applyBackToAll, 0))
             return;
     }
 }
@@ -602,10 +443,9 @@ const QMetaObject *BibleSettingWidget::metaObject() const
 
 void *BibleSettingWidget::qt_metacast(const char *_clname)
 {
-    if (!_clname)
-        return nullptr;
+    if (!_clname) return nullptr;
     if (!strcmp(_clname, qt_staticMetaObjectStaticContent<qt_meta_tag_ZN18BibleSettingWidgetE_t>.strings))
-        return static_cast<void *>(this);
+        return static_cast<void*>(this);
     return QWidget::qt_metacast(_clname);
 }
 
@@ -614,14 +454,12 @@ int BibleSettingWidget::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     _id = QWidget::qt_metacall(_c, _id, _a);
     if (_id < 0)
         return _id;
-    if (_c == QMetaObject::InvokeMetaMethod)
-    {
+    if (_c == QMetaObject::InvokeMetaMethod) {
         if (_id < 70)
             qt_static_metacall(this, _c, _id, _a);
         _id -= 70;
     }
-    if (_c == QMetaObject::RegisterMethodArgumentMetaType)
-    {
+    if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
         if (_id < 70)
             *reinterpret_cast<QMetaType *>(_a[0]) = QMetaType();
         _id -= 70;

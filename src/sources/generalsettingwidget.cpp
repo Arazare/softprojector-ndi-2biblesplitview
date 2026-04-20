@@ -19,6 +19,17 @@
 
 #include "../headers/generalsettingwidget.hpp"
 #include "ui_generalsettingwidget.h"
+#include <QStandardPaths>
+#include <QDir>
+
+static QString darkThemeIniPath()
+{
+    QString dataRoot = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
+    if (dataRoot.isEmpty())
+        dataRoot = QDir::homePath() + QDir::separator() + "SoftProjector";
+
+    return QDir(dataRoot).filePath("DarkTheme.ini");
+}
 
 GeneralSettingWidget::GeneralSettingWidget(QWidget *parent) : QWidget(parent),
                                                               ui(new Ui::GeneralSettingWidget)
@@ -53,12 +64,19 @@ void GeneralSettingWidget::setSettings(GeneralSettings settings)
 void GeneralSettingWidget::loadSettings()
 {
     ui->checkBoxDisplayOnTop->setChecked(mySettings.displayIsOnTop);
+#ifdef Q_OS_WIN
     QSettings settings("HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize", QSettings::NativeFormat);
     if (settings.value("SoftProjectorUseLightTheme") == 0)
         ui->checkBoxUseDarkTheme->setChecked(true);
     else
         ui->checkBoxUseDarkTheme->setChecked(false);
-    ui->labelDarkThemeInfo->setToolTip(qApp->applicationDirPath() + "/DarkTheme.ini");
+    ui->labelDarkThemeInfo->setToolTip(QDir::toNativeSeparators(darkThemeIniPath()));
+#else
+    ui->checkBoxUseDarkTheme->setChecked(false);
+    ui->checkBoxUseDarkTheme->setEnabled(false);
+    ui->checkBoxUseDarkTheme->setToolTip(tr("Custom dark theme currently uses Windows-specific settings."));
+    ui->labelDarkThemeInfo->setToolTip(tr("DarkTheme.ini is stored in the per-user application data folder on Windows builds."));
+#endif
     ui->checkBoxDisplayOnStartUp->setChecked(mySettings.displayOnStartUp);
 
     // Load Themes
@@ -353,12 +371,20 @@ void GeneralSettingWidget::on_comboBoxTheme_activated(int index)
 
 void GeneralSettingWidget::on_checkBoxUseDarkTheme_clicked()
 {
+#ifdef Q_OS_WIN
     QSettings settings("HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize", QSettings::NativeFormat);
     if (ui->checkBoxUseDarkTheme->isChecked())
         settings.setValue("SoftProjectorUseLightTheme", 0);
     else
         settings.setValue("SoftProjectorUseLightTheme", 1);
+#else
+    ui->checkBoxUseDarkTheme->setChecked(false);
+#endif
     QMessageBox msgBox;
+#ifdef Q_OS_WIN
     msgBox.setText("Re-launch the application for the changes to take place.");
+#else
+    msgBox.setText(tr("Custom dark theme is currently only supported on Windows builds."));
+#endif
     msgBox.exec();
 }
