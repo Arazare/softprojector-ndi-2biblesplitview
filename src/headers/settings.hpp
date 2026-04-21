@@ -299,6 +299,7 @@ public:
     GeneralSettings();
     bool displayIsOnTop;
     bool useDarkTheme;
+    bool ndiOutputEnabled;
     int displayScreen; // stores primary display screen location
     int displayScreen2; // stores secondary display screen location
     int displayScreen3; // stores Tertiary display screen location

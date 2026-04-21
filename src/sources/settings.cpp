@@ -732,6 +732,7 @@ GeneralSettings::GeneralSettings()
 {
     // Apply General Defauls
     displayIsOnTop = false;
+    ndiOutputEnabled = false;
     displayScreen = 0;
     displayScreen2 = -1; // interger "-1" mean "None" or not to display
     displayScreen3 = -1;
@@ -808,6 +809,8 @@ void Settings::loadSettings()
                 v = set.at(1).trimmed();
                 if(n == "displayIsOnTop")
                     general.displayIsOnTop = (v=="true");
+                else if (n == "ndiOutputEnabled")
+                    general.ndiOutputEnabled = (v == "true");
                 else if(n == "displayOnStartUp")
                     general.displayOnStartUp = (v=="true");
                 else if(n == "currentThemeId")
@@ -972,6 +975,10 @@ void Settings::saveSettings()
         gset = "displayIsOnTop = true";
     else
         gset = "displayIsOnTop = false";
+    if (general.ndiOutputEnabled)
+        gset += "\nndiOutputEnabled = true";
+    else
+        gset += "\nndiOutputEnabled = false";
     if(general.displayOnStartUp)
         gset += "\ndisplayOnStartUp = true";
     else

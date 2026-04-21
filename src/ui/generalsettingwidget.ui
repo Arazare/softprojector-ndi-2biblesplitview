@@ -32,6 +32,16 @@
     </widget>
    </item>
    <item>
+    <widget class="QCheckBox" name="checkBoxEnableNdiOutput">
+     <property name="toolTip">
+      <string>When enabled, SoftProjector publishes slide output as an NDI video source for receivers such as OBS.</string>
+     </property>
+     <property name="text">
+      <string>Stream slide output over NDI</string>
+     </property>
+    </widget>
+   </item>
+   <item>
     <widget class="QLabel" name="labelDarkThemeInfo">
      <property name="toolTip">
       <string/>

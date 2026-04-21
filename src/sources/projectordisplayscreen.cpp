@@ -18,8 +18,23 @@
 ***************************************************************************/
 
 #include "../headers/projectordisplayscreen.hpp"
+#include "../headers/ndislidesender.hpp"
+#include "../headers/startuplogger.hpp"
 #include "ui_projectordisplayscreen.h"
+#include <QImage>
+#include <QPainter>
 
+namespace {
+int g_projectorDisplayCounter = 0;
+
+QObject *displayRootObject(QQuickView *view)
+{
+    if (!view)
+        return NULL;
+
+    return view->rootObject();
+}
+}
 
 ProjectorDisplayScreen::ProjectorDisplayScreen(QWidget *parent) :
     QWidget(parent),
@@ -47,7 +62,13 @@ ProjectorDisplayScreen::ProjectorDisplayScreen(QWidget *parent) :
 
     backImSwitch1 = backImSwitch2 = textImSwitch1 = textImSwitch2 = false;
     back1to2 = text1to2 = isNewBack = true;
+    tranType = TR_NONE;
+    backType = B_NONE;
     m_color.setRgb(0,0,0,0);// = QColor(QColor::black());
+    ndiBackOffset = QPoint(0, 0);
+    ndiOutputEnabled = false;
+    m_displayIndex = ++g_projectorDisplayCounter;
+    ndiSender = new NdiSlideSender(QString("SoftProjector Slides %1").arg(m_displayIndex), this);
 }
 
 ProjectorDisplayScreen::~ProjectorDisplayScreen()
@@ -59,6 +80,20 @@ ProjectorDisplayScreen::~ProjectorDisplayScreen()
 void ProjectorDisplayScreen::resetImGenSize()
 {
     imGen.setScreenSize(this->size());
+}
+
+void ProjectorDisplayScreen::setNdiOutputEnabled(bool enabled)
+{
+    ndiOutputEnabled = enabled;
+    ndiSender->setStreamingEnabled(enabled);
+
+    if (!ndiOutputEnabled)
+        return;
+
+    if (backType == B_VIDEO)
+        clearNdiFrame();
+    else if (!ndiBackPixmap.isNull() || !ndiTextPixmap.isNull())
+        updateNdiFrame();
 }
 
 void ProjectorDisplayScreen::setBackPixmap(QPixmap p, int fillMode)
@@ -89,11 +124,25 @@ void ProjectorDisplayScreen::setBackPixmap(QPixmap p, int fillMode)
         break;
     }
 
+    ndiBackPixmap = p;
+    ndiBackOffset = QPoint(0, 0);
+    if(p.height()<imGen.height())
+        ndiBackOffset.setY((imGen.height()-p.height())/2);
+    if(p.width()<imGen.width())
+        ndiBackOffset.setX((imGen.width()-p.width())/2);
+
     imProvider->setPixMap(p);
     back1to2 = (!back1to2);
 
-    QObject *item1 = dispView->rootObject()->findChild<QObject*>("backImage1");
-    QObject *item2 = dispView->rootObject()->findChild<QObject*>("backImage2");
+    QObject *root = displayRootObject(dispView);
+    if(!root)
+    {
+        spStartupLog("ProjectorDisplayScreen: rootObject not ready in setBackPixmap");
+        return;
+    }
+
+    QObject *item1 = root->findChild<QObject*>("backImage1");
+    QObject *item2 = root->findChild<QObject*>("backImage2");
     if(item1 && item2)
     {
         if(back1to2)
@@ -144,11 +193,19 @@ void ProjectorDisplayScreen::setBackPixmap(QPixmap p, QColor c)
 
 void ProjectorDisplayScreen::setTextPixmap(QPixmap p)
 {
+    ndiTextPixmap = p;
     imProvider->setPixMap(p);
     text1to2 = (!text1to2);
 
-    QObject *item1 = dispView->rootObject()->findChild<QObject*>("textImage1");
-    QObject *item2 = dispView->rootObject()->findChild<QObject*>("textImage2");
+    QObject *root = displayRootObject(dispView);
+    if(!root)
+    {
+        spStartupLog("ProjectorDisplayScreen: rootObject not ready in setTextPixmap");
+        return;
+    }
+
+    QObject *item1 = root->findChild<QObject*>("textImage1");
+    QObject *item2 = root->findChild<QObject*>("textImage2");
     if(item1 && item2)
     {
         if(text1to2)
@@ -172,12 +229,18 @@ void ProjectorDisplayScreen::setTextPixmap(QPixmap p)
 
 void ProjectorDisplayScreen::setBackVideo(QString path)
 {
-    QObject *item = dispView->rootObject()->findChild<QObject*>("player");
-    QObject *item2 = dispView->rootObject()->findChild<QObject*>("vidOut");
+    QObject *root = displayRootObject(dispView);
+    if(!root)
+        return;
+
+    QObject *item = root->findChild<QObject*>("player");
+    QObject *item2 = root->findChild<QObject*>("vidOut");
 
     setVideoSource(item, QUrl::fromUserInput(path));
-    item->setProperty("loops", QMediaPlayer::Infinite);
-    item2->setProperty("fillMode",Qt::IgnoreAspectRatio);
+    if(item)
+        item->setProperty("loops", QMediaPlayer::Infinite);
+    if(item2)
+        item2->setProperty("fillMode",Qt::IgnoreAspectRatio);
 }
 
 void ProjectorDisplayScreen::setVideoSource(QObject* playerObject, QUrl path)
@@ -187,12 +250,19 @@ void ProjectorDisplayScreen::setVideoSource(QObject* playerObject, QUrl path)
 //    path = "file://" + path;
 //#endif
 //    playerObject->setProperty("source",path);
-    playerObject->setProperty("source", path);
+    if(playerObject)
+        playerObject->setProperty("source", path);
 }
 
 void ProjectorDisplayScreen::updateScreen()
 {
-    QObject *root = dispView->rootObject();
+    QObject *root = displayRootObject(dispView);
+    if(!root)
+    {
+        spStartupLog("ProjectorDisplayScreen: rootObject not ready in updateScreen");
+        return;
+    }
+
     QMetaObject::invokeMethod(root,"stopTransitions");
     //    QString tranType = "seq";
 
@@ -296,6 +366,7 @@ void ProjectorDisplayScreen::renderNotText()
 {
     setTextPixmap(imGen.generateEmptyImage());
     updateScreen();
+    clearNdiFrame();
 }
 
 void ProjectorDisplayScreen::renderPassiveText(QPixmap &back, bool useBack)
@@ -313,6 +384,7 @@ void ProjectorDisplayScreen::renderPassiveText(QPixmap &back, bool useBack)
     }
 
     updateScreen();
+    clearNdiFrame();
 }
 
 void ProjectorDisplayScreen::renderBibleText(Verse bVerse, BibleSettings &bSets)
@@ -348,6 +420,7 @@ void ProjectorDisplayScreen::renderBibleText(Verse bVerse, BibleSettings &bSets)
     //}
 
     updateScreen();
+    updateNdiFrame();
 }
 
 void ProjectorDisplayScreen::renderSongText(Stanza stanza, SongSettings &sSets)
@@ -380,6 +453,7 @@ void ProjectorDisplayScreen::renderSongText(Stanza stanza, SongSettings &sSets)
     //    setBackPixmap(imGen.generateColorImage(m_color),0);
     //tranType = sSets.transitionType;
     updateScreen();
+    updateNdiFrame();
 }
 
 void ProjectorDisplayScreen::renderAnnounceText(AnnounceSlide announce, TextSettings &aSets)
@@ -412,6 +486,7 @@ void ProjectorDisplayScreen::renderAnnounceText(AnnounceSlide announce, TextSett
     //    setBackPixmap(imGen.generateColorImage(m_color),0);
     //tranType = aSets.transitionType;
     updateScreen();
+    updateNdiFrame();
 }
 
 void ProjectorDisplayScreen::renderSlideShow(QPixmap slide, SlideShowSettings &ssSets)
@@ -430,6 +505,7 @@ void ProjectorDisplayScreen::renderSlideShow(QPixmap slide, SlideShowSettings &s
     else
         setBackPixmap(slide,3);
     updateScreen();
+    updateNdiFrame();
 
 }
 
@@ -438,34 +514,43 @@ void ProjectorDisplayScreen::renderVideo(VideoInfo videoDetails)
     backType = B_VIDEO;
     setTextPixmap(imGen.generateEmptyImage());
     setBackPixmap(imGen.generateColorImage(m_color),0);
-    QObject *root = dispView->rootObject();
+    QObject *root = displayRootObject(dispView);
+    if(!root)
+        return;
+
     QObject *item = root->findChild<QObject*>("player");
     QObject *item2 = root->findChild<QObject*>("vidOut");
 
     setVideoSource(item,videoDetails.filePath);
 
-    item->setProperty("loops", QMediaPlayer::Once);
-    item2->setProperty("fillMode",Qt::KeepAspectRatio);
+    if(item)
+        item->setProperty("loops", QMediaPlayer::Once);
+    if(item2)
+        item2->setProperty("fillMode",Qt::KeepAspectRatio);
 
     updateScreen();
+    clearNdiFrame();
 }
 
 void ProjectorDisplayScreen::playVideo()
 {
-    QObject *root = dispView->rootObject();
-    QMetaObject::invokeMethod(root,"playVideo");
+    QObject *root = displayRootObject(dispView);
+    if(root)
+        QMetaObject::invokeMethod(root,"playVideo");
 }
 
 void ProjectorDisplayScreen::pauseVideo()
 {
-    QObject *root = dispView->rootObject();
-    QMetaObject::invokeMethod(root,"pauseVideo");
+    QObject *root = displayRootObject(dispView);
+    if(root)
+        QMetaObject::invokeMethod(root,"pauseVideo");
 }
 
 void ProjectorDisplayScreen::stopVideo()
 {
-    QObject *root = dispView->rootObject();
-    QMetaObject::invokeMethod(root,"stopVideo");
+    QObject *root = displayRootObject(dispView);
+    if(root)
+        QMetaObject::invokeMethod(root,"stopVideo");
 }
 
 void ProjectorDisplayScreen::playbackStopped()
@@ -476,20 +561,53 @@ void ProjectorDisplayScreen::playbackStopped()
 void ProjectorDisplayScreen::setVideoVolume(int level)
 {
     float vol = 1.0*level/100;
-    QObject *root = dispView->rootObject();
-    QMetaObject::invokeMethod(root,"setVideoVolume",Q_ARG(QVariant,vol));
+    QObject *root = displayRootObject(dispView);
+    if(root)
+        QMetaObject::invokeMethod(root,"setVideoVolume",Q_ARG(QVariant,vol));
 }
 
 void ProjectorDisplayScreen::setVideoMuted(bool muted)
 {
-    QObject *root = dispView->rootObject();
-    QMetaObject::invokeMethod(root,"setVideoMuted",Q_ARG(QVariant,muted));
+    QObject *root = displayRootObject(dispView);
+    if(root)
+        QMetaObject::invokeMethod(root,"setVideoMuted",Q_ARG(QVariant,muted));
 }
 
 void ProjectorDisplayScreen::setVideoPosition(qint64 position)
 {
-    QObject *root = dispView->rootObject();
-    QMetaObject::invokeMethod(root,"setVideoPosition",Q_ARG(QVariant,position));
+    QObject *root = displayRootObject(dispView);
+    if(root)
+        QMetaObject::invokeMethod(root,"setVideoPosition",Q_ARG(QVariant,position));
+}
+
+void ProjectorDisplayScreen::updateNdiFrame()
+{
+    if(!ndiOutputEnabled)
+        return;
+
+    QSize frameSize = imGen.getScreenSize();
+    if(!frameSize.isValid())
+        return;
+
+    QImage frame(frameSize, QImage::Format_RGB32);
+    frame.fill(Qt::black);
+
+    QPainter painter(&frame);
+    if(!ndiBackPixmap.isNull())
+        painter.drawPixmap(ndiBackOffset, ndiBackPixmap);
+    if(!ndiTextPixmap.isNull())
+        painter.drawPixmap(0, 0, ndiTextPixmap);
+    painter.end();
+
+    ndiSender->submitFrame(frame);
+}
+
+void ProjectorDisplayScreen::clearNdiFrame()
+{
+    if(!ndiOutputEnabled)
+        return;
+
+    ndiSender->clearFrame(imGen.getScreenSize(), Qt::black);
 }
 
 void ProjectorDisplayScreen::positionControls(DisplayControlsSettings &dSettings)
@@ -538,13 +656,15 @@ void ProjectorDisplayScreen::positionControls(DisplayControlsSettings &dSettings
     else
         x = (x-xt)/2;
 
-    QObject *root = dispView->rootObject();
-    QMetaObject::invokeMethod(root,"positionControls",Q_ARG(QVariant,x),Q_ARG(QVariant,y),Q_ARG(QVariant,buttonSize),Q_ARG(QVariant,dSettings.opacity));
+    QObject *root = displayRootObject(dispView);
+    if(root)
+        QMetaObject::invokeMethod(root,"positionControls",Q_ARG(QVariant,x),Q_ARG(QVariant,y),Q_ARG(QVariant,buttonSize),Q_ARG(QVariant,dSettings.opacity));
 
 }
 
 void ProjectorDisplayScreen::setControlsVisible(bool visible)
 {
-    QObject *root = dispView->rootObject();
-    QMetaObject::invokeMethod(root,"setControlsVisible",Q_ARG(QVariant,visible));
+    QObject *root = displayRootObject(dispView);
+    if(root)
+        QMetaObject::invokeMethod(root,"setControlsVisible",Q_ARG(QVariant,visible));
 }

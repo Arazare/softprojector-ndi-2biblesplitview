@@ -25,6 +25,7 @@
 #include <QStandardPaths>
 #include <QDir>
 #include <QFileInfo>
+#include "../headers/startuplogger.hpp"
 
 // Definitions for database versions 'dbVer' numbers
 // x - Official release. ex: 2 - for SoftProjector 2
@@ -125,14 +126,17 @@ bool connect(QString database_file)
 
 int main(int argc, char *argv[])
 {
+    spStartupLog("main: entering");
     QApplication a(argc, argv);
     a.setApplicationName("SoftProjector");
+    spStartupLog("main: QApplication created");
 
     QPixmap pixmap(":icons/icons/splash.png");
     QSplashScreen splash(pixmap);
     splash.setMask(pixmap.mask());
     splash.show();
     a.processEvents();
+    spStartupLog("main: splash shown");
 
 //    QTextCodec::setCodecForTr(QTextCodec::codecForName("utf8"));
 
@@ -144,6 +148,7 @@ int main(int argc, char *argv[])
     // Put them near startup if they are not already set elsewhere.
     QCoreApplication::setOrganizationName("SoftProjector");
     QCoreApplication::setApplicationName("SoftProjector");
+    spStartupLog("main: application metadata set");
 
     QString dataRoot = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
 
@@ -161,6 +166,7 @@ int main(int argc, char *argv[])
     }
 
     database_dir = QDir(dataDir.absolutePath()).absolutePath() + QDir::separator();
+    spStartupLog(QString("main: database dir %1").arg(database_dir));
 #ifdef Q_OS_WIN
     // Use Dark Theme
     QSettings settings("HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",QSettings::NativeFormat);
@@ -257,6 +263,7 @@ int main(int argc, char *argv[])
         return 1;
     }
     // Connected to the database OK:
+    spStartupLog("main: database connected");
 
     // Make sure that database is of correct version
     QSqlQuery sq;
@@ -280,10 +287,15 @@ int main(int argc, char *argv[])
         return 1;
     }
     // Database is of correct version
+    spStartupLog(QString("main: database version %1").arg(dbVersion));
 
+    spStartupLog("main: constructing SoftProjector");
     SoftProjector w;
+    spStartupLog("main: SoftProjector constructed");
     w.setAppDataDir(QDir(database_dir));
     w.show();
+    spStartupLog("main: main window shown");
     splash.finish(&w);
+    spStartupLog("main: splash finished, entering event loop");
     return a.exec();
 }

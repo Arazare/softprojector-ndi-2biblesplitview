@@ -21,6 +21,7 @@
 #define PROJECTORDISPLAYSCREEN_HPP
 
 #include <QWidget>
+#include <QPoint>
 #include <QQmlEngine>
 #include <QQuickView>
 #include <QQuickItem>
@@ -39,6 +40,8 @@ namespace Ui {
 class ProjectorDisplayScreen;
 }
 
+class NdiSlideSender;
+
 class ProjectorDisplayScreen : public QWidget
 {
     Q_OBJECT
@@ -49,6 +52,7 @@ public:
 
 public slots:
     void resetImGenSize();
+    void setNdiOutputEnabled(bool enabled);
 
     void renderNotText();
     void renderPassiveText(QPixmap &back,bool useBack);
@@ -75,6 +79,8 @@ private slots:
     void setBackVideo(QString path);
     void setVideoSource(QObject *playerObject, QUrl path);
     void updateScreen();
+    void updateNdiFrame();
+    void clearNdiFrame();
 
     void exitSlideClicked();
     void nextSlideClicked();
@@ -107,6 +113,12 @@ private:
     bool isNewBack, back1to2, text1to2;
     int tranType,backType;
     QColor m_color;
+    NdiSlideSender *ndiSender;
+    QPixmap ndiBackPixmap;
+    QPixmap ndiTextPixmap;
+    QPoint ndiBackOffset;
+    bool ndiOutputEnabled;
+    int m_displayIndex;
    // DisplayControlsSettings mySettings;
 
     QPixmap back;

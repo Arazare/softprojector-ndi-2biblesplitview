@@ -77,6 +77,15 @@ void GeneralSettingWidget::loadSettings()
     ui->checkBoxUseDarkTheme->setToolTip(tr("Custom dark theme currently uses Windows-specific settings."));
     ui->labelDarkThemeInfo->setToolTip(tr("DarkTheme.ini is stored in the per-user application data folder on Windows builds."));
 #endif
+    ui->checkBoxEnableNdiOutput->setChecked(mySettings.ndiOutputEnabled);
+#ifdef HAS_NDI_SDK
+    ui->checkBoxEnableNdiOutput->setEnabled(true);
+    ui->checkBoxEnableNdiOutput->setToolTip(tr("When enabled, SoftProjector publishes slide output as an NDI source for receivers such as OBS."));
+#else
+    ui->checkBoxEnableNdiOutput->setChecked(false);
+    ui->checkBoxEnableNdiOutput->setEnabled(false);
+    ui->checkBoxEnableNdiOutput->setToolTip(tr("NDI output is unavailable in this build because the NDI SDK was not detected during compilation."));
+#endif
     ui->checkBoxDisplayOnStartUp->setChecked(mySettings.displayOnStartUp);
 
     // Load Themes
@@ -196,6 +205,11 @@ GeneralSettings GeneralSettingWidget::getSettings()
 {
     mySettings.displayIsOnTop = ui->checkBoxDisplayOnTop->isChecked();
     mySettings.useDarkTheme = ui->checkBoxUseDarkTheme->isChecked();
+#ifdef HAS_NDI_SDK
+    mySettings.ndiOutputEnabled = ui->checkBoxEnableNdiOutput->isChecked();
+#else
+    mySettings.ndiOutputEnabled = false;
+#endif
     mySettings.displayOnStartUp = ui->checkBoxDisplayOnStartUp->isChecked();
 
     int tmx = ui->comboBoxTheme->currentIndex();

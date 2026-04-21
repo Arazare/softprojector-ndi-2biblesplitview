@@ -22,14 +22,66 @@
 #include "ui_softprojector.h"
 #include "../headers/aboutdialog.hpp"
 #include "../headers/editannouncementdialog.hpp"
+#include "../headers/startuplogger.hpp"
+
+namespace {
+int normalizedScreenIndex(int requestedIndex, int screenCount, int fallbackIndex = 0)
+{
+    if (screenCount <= 0)
+        return -1;
+
+    if (requestedIndex < 0 || requestedIndex >= screenCount)
+        return qBound(0, fallbackIndex, screenCount - 1);
+
+    return requestedIndex;
+}
+
+bool isOptionalScreenEnabled(int requestedIndex, int screenCount)
+{
+    return requestedIndex >= 0 && requestedIndex < screenCount;
+}
+}
 
 SoftProjector::SoftProjector(QWidget *parent)
-    : QMainWindow(parent), ui(new Ui::SoftProjectorClass)
+    : QMainWindow(parent),
+      songWidget(NULL),
+      bibleWidget(NULL),
+      announceWidget(NULL),
+      manageDialog(NULL),
+      editWidget(NULL),
+      pds1(NULL),
+      pds2(NULL),
+      pds3(NULL),
+      pds4(NULL),
+      pictureWidget(NULL),
+      mediaPlayer(NULL),
+      mediaControls(NULL),
+      showing(false),
+      current_song_verse(0),
+      softProjector(NULL),
+      ui(new Ui::SoftProjectorClass),
+      settingsDialog(NULL),
+      helpDialog(NULL),
+      pType(BIBLE),
+      new_list(false),
+      languageGroup(NULL),
+      is_schedule_saved(true),
+      isSingleScreen(true),
+      hasDisplayScreen2(false),
+      hasDisplayScreen3(false),
+      hasDisplayScreen4(false),
+      shpgUP(NULL),
+      shpgDwn(NULL),
+      shSart1(NULL),
+      shSart2(NULL)
 {
+    spStartupLog("SoftProjector: constructor start");
     // Load settings
     mySettings.loadSettings();
+    spStartupLog("SoftProjector: settings loaded");
     theme.setThemeId(mySettings.general.currentThemeId);
     theme.loadTheme();
+    spStartupLog("SoftProjector: theme loaded");
     // Reset current theme id if initial was 0
     mySettings.general.currentThemeId = theme.getThemeId();
 
@@ -47,6 +99,7 @@ SoftProjector::SoftProjector(QWidget *parent)
     pds2 = new ProjectorDisplayScreen(); // for future
     pds3 = new ProjectorDisplayScreen(); // for future
     pds4 = new ProjectorDisplayScreen(); // for future
+    spStartupLog("SoftProjector: projector screens created");
     // Don't worry, we'll move it later
 
     bibleWidget = new BibleWidget;
@@ -59,8 +112,10 @@ SoftProjector::SoftProjector(QWidget *parent)
     pictureWidget = new PictureWidget;
     mediaPlayer = new MediaWidget;
     mediaControls = new MediaControl(this);
+    spStartupLog("SoftProjector: child widgets created");
 
     ui->setupUi(this);
+    spStartupLog("SoftProjector: ui setup complete");
 
     // Set up shortcut Ctrl+F1 for turning display on/off
     ui->actionCloseDisplay->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_F1));
@@ -78,11 +133,10 @@ SoftProjector::SoftProjector(QWidget *parent)
 
     // Apply Settings
     applySetting(mySettings.general, theme, mySettings.slideSets, mySettings.bibleSets, mySettings.bibleSets2, mySettings.bibleSets3, mySettings.bibleSets4);
+    spStartupLog("SoftProjector: applySetting complete");
 
     positionDisplayWindow();
-
-    showing = false;
-
+    spStartupLog("SoftProjector: positionDisplayWindow complete");
     ui->projectTab->clear();
     ui->projectTab->addTab(bibleWidget, QIcon(":/icons/icons/book.png"), tr("Bible (F6)"));
     ui->projectTab->addTab(songWidget, QIcon(":/icons/icons/song_tab.png"), tr("Songs (F7)"));
@@ -187,6 +241,7 @@ SoftProjector::SoftProjector(QWidget *parent)
 
     version_string = "2.2";
     this->setWindowTitle("SoftProjector " + version_string);
+    spStartupLog("SoftProjector: constructor complete");
 }
 
 SoftProjector::~SoftProjector()
@@ -214,6 +269,7 @@ SoftProjector::~SoftProjector()
 
 void SoftProjector::positionDisplayWindow()
 {
+    spStartupLog("SoftProjector: positionDisplayWindow start");
     // Position the display window as needed (including setting "always on top" flag,
     // showing full screen / normal mode, and positioning it on the right screen)
 
@@ -232,21 +288,41 @@ void SoftProjector::positionDisplayWindow()
         // pds4->setWindowFlags(Qt::WindowStaysOnBottomHint); // Do not show always on top
     }
 
-    qDebug() << "Screen Count: " << QApplication::primaryScreen()->virtualSiblings().count();
-
-    if (QApplication::primaryScreen()->virtualSiblings().count() > 1)
+    QScreen *primaryScreen = QApplication::primaryScreen();
+    if (!primaryScreen)
     {
+        qWarning() << "No primary screen detected. Falling back to single-screen defaults.";
+        spStartupLog("SoftProjector: no primary screen detected");
+        isSingleScreen = true;
+        hasDisplayScreen2 = false;
+        hasDisplayScreen3 = false;
+        hasDisplayScreen4 = false;
+        return;
+    }
+
+    const QList<QScreen *> screens = primaryScreen->virtualSiblings();
+    const int screenCount = screens.count();
+    const int primaryDisplayIndex = normalizedScreenIndex(mySettings.general.displayScreen, screenCount);
+    spStartupLog(QString("SoftProjector: screen count %1, primary index %2").arg(screenCount).arg(primaryDisplayIndex));
+
+    qDebug() << "Screen Count: " << screenCount;
+
+    if (screenCount > 1)
+    {
+        if (primaryDisplayIndex != mySettings.general.displayScreen)
+            qWarning() << "Saved primary display index" << mySettings.general.displayScreen << "is invalid. Using" << primaryDisplayIndex << "instead.";
 
         // if (desktop->isVirtualDesktop())
         {
             // Move the display widget to screen 1 (secondary screen):
-            pds1->setGeometry(QApplication::primaryScreen()->virtualSiblings().at(mySettings.general.displayScreen)->geometry());
+            pds1->setGeometry(screens.at(primaryDisplayIndex)->geometry());
         }
 
         pds1->setCursor(Qt::BlankCursor); // Sets a Blank Mouse to the screen
         pds1->resetImGenSize();
         pds1->renderPassiveText(theme.passive.backgroundPix, theme.passive.useBackground);
         pds1->setControlsVisible(false);
+        spStartupLog("SoftProjector: primary passive screen prepared");
 
         if (mySettings.general.displayOnStartUp)
         {
@@ -257,19 +333,20 @@ void SoftProjector::positionDisplayWindow()
         }
 
         // check if to display secondary display screen
-        if (mySettings.general.displayScreen2 >= 0)
+        if (isOptionalScreenEnabled(mySettings.general.displayScreen2, screenCount))
         {
             hasDisplayScreen2 = true;
             // if (desktop->isVirtualDesktop())
             {
                 // Move the display widget to screen 1 (secondary screen):
-                pds2->setGeometry(QApplication::primaryScreen()->virtualSiblings().at(mySettings.general.displayScreen2)->geometry());
+                pds2->setGeometry(screens.at(mySettings.general.displayScreen2)->geometry());
                 pds2->resetImGenSize();
             }
 
             pds2->setCursor(Qt::BlankCursor); // Sets a Blank Mouse to the screen
             pds2->renderPassiveText(theme.passive2.backgroundPix, theme.passive2.useBackground);
             pds2->setControlsVisible(false);
+            spStartupLog("SoftProjector: secondary passive screen prepared");
             if (mySettings.general.displayOnStartUp)
             {
                 pds2->showFullScreen();
@@ -277,23 +354,26 @@ void SoftProjector::positionDisplayWindow()
         }
         else
         {
+            if (mySettings.general.displayScreen2 >= 0)
+                qWarning() << "Saved secondary display index" << mySettings.general.displayScreen2 << "is invalid. Disabling display 2.";
             hasDisplayScreen2 = false;
             pds2->hide();
         }
 
         // check if to display tertiary display screen
-        if (mySettings.general.displayScreen3 >= 0)
+        if (isOptionalScreenEnabled(mySettings.general.displayScreen3, screenCount))
         {
             hasDisplayScreen3 = true;
             // if (desktop->isVirtualDesktop())
             {
                 // Move the display widget to screen 1 (tertiary screen):
-                pds3->setGeometry(QApplication::primaryScreen()->virtualSiblings().at(mySettings.general.displayScreen3)->geometry());
+                pds3->setGeometry(screens.at(mySettings.general.displayScreen3)->geometry());
                 pds3->resetImGenSize();
             }
             pds3->setCursor(Qt::BlankCursor); // Sets a Blank Mouse to the screen
             pds3->renderPassiveText(theme.passive3.backgroundPix, theme.passive3.useBackground);
             pds3->setControlsVisible(false);
+            spStartupLog("SoftProjector: tertiary passive screen prepared");
             if (mySettings.general.displayOnStartUp)
             {
                 pds3->showFullScreen();
@@ -301,23 +381,26 @@ void SoftProjector::positionDisplayWindow()
         }
         else
         {
+            if (mySettings.general.displayScreen3 >= 0)
+                qWarning() << "Saved tertiary display index" << mySettings.general.displayScreen3 << "is invalid. Disabling display 3.";
             hasDisplayScreen3 = false;
             pds3->hide();
         }
 
         // check if to display quaternary display screen
-        if (mySettings.general.displayScreen4 >= 0)
+        if (isOptionalScreenEnabled(mySettings.general.displayScreen4, screenCount))
         {
             hasDisplayScreen4 = true;
             // if (desktop->isVirtualDesktop())
             {
                 // Move the display widget to screen 1 (quaternary screen):
-                pds4->setGeometry(QApplication::primaryScreen()->virtualSiblings().at(mySettings.general.displayScreen4)->geometry());
+                pds4->setGeometry(screens.at(mySettings.general.displayScreen4)->geometry());
                 pds4->resetImGenSize();
             }
             pds4->setCursor(Qt::BlankCursor); // Sets a Blank Mouse to the screen
             pds4->renderPassiveText(theme.passive4.backgroundPix, theme.passive4.useBackground);
             pds4->setControlsVisible(false);
+            spStartupLog("SoftProjector: quaternary passive screen prepared");
             if (mySettings.general.displayOnStartUp)
             {
                 pds4->showFullScreen();
@@ -325,6 +408,8 @@ void SoftProjector::positionDisplayWindow()
         }
         else
         {
+            if (mySettings.general.displayScreen4 >= 0)
+                qWarning() << "Saved quaternary display index" << mySettings.general.displayScreen4 << "is invalid. Disabling display 4.";
             hasDisplayScreen4 = false;
             pds4->hide();
         }
@@ -337,14 +422,16 @@ void SoftProjector::positionDisplayWindow()
         // Single monitor only: Do not show on strat up.
         // Will be shown only when items were sent to the projector.
         qDebug() << "Setting Primary screen";
-        pds1->setGeometry(QApplication::primaryScreen()->virtualSiblings().at(0)->geometry());
+        pds1->setGeometry(screens.at(normalizedScreenIndex(0, screenCount))->geometry());
         pds1->resetImGenSize();
         showDisplayScreen(false);
+        spStartupLog("SoftProjector: single-screen passive setup complete");
         isSingleScreen = true;
         hasDisplayScreen2 = false;
         hasDisplayScreen3 = false;
         hasDisplayScreen4 = false;
     }
+    spStartupLog("SoftProjector: positionDisplayWindow end");
 }
 
 void SoftProjector::showDisplayScreen(bool show)
@@ -413,6 +500,10 @@ void SoftProjector::updateSetting(GeneralSettings &g, Theme &t, SlideShowSetting
     theme.bible2.versions = mySettings.bibleSets2;
     theme.bible3.versions = mySettings.bibleSets3;
     theme.bible4.versions = mySettings.bibleSets4;
+    pds1->setNdiOutputEnabled(mySettings.general.ndiOutputEnabled);
+    pds2->setNdiOutputEnabled(mySettings.general.ndiOutputEnabled);
+    pds3->setNdiOutputEnabled(mySettings.general.ndiOutputEnabled);
+    pds4->setNdiOutputEnabled(mySettings.general.ndiOutputEnabled);
 }
 
 void SoftProjector::applySetting(GeneralSettings &g, Theme &t, SlideShowSettings &s,

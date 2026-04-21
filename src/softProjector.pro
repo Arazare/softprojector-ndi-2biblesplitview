@@ -80,7 +80,9 @@ SOURCES += sources/main.cpp \
     sources/projectordisplayscreen.cpp \
     sources/imagegenerator.cpp \
     sources/spimageprovider.cpp \
-    sources/mediacontrol.cpp
+    sources/mediacontrol.cpp \
+    sources/ndislidesender.cpp \
+    sources/startuplogger.cpp
 HEADERS += headers/softprojector.hpp \
     headers/songwidget.hpp \
     headers/biblewidget.hpp \
@@ -123,7 +125,9 @@ HEADERS += headers/softprojector.hpp \
     headers/projectordisplayscreen.hpp \
     headers/imagegenerator.hpp \
     headers/spimageprovider.hpp \
-    headers/mediacontrol.hpp
+    headers/mediacontrol.hpp \
+    headers/ndislidesender.hpp \
+    headers/startuplogger.hpp
 FORMS += ui/softprojector.ui \
     ui/songwidget.ui \
     ui/biblewidget.ui \
@@ -161,4 +165,18 @@ RESOURCES += softprojector.qrc
 
 win32 {
     RC_FILE = softprojector.rc
+}
+
+win32-msvc* {
+    NDI_SDK_ROOT = $$(NDI_SDK_ROOT)
+    isEmpty(NDI_SDK_ROOT): NDI_SDK_ROOT = C:/Program Files/NDI/NDI 6 SDK
+
+    exists($$NDI_SDK_ROOT/Include/Processing.NDI.Lib.h) {
+        message(Enabling NDI slide output support from $$NDI_SDK_ROOT)
+        DEFINES += HAS_NDI_SDK
+        INCLUDEPATH += "$$NDI_SDK_ROOT/Include"
+        LIBS += "$$NDI_SDK_ROOT/Lib/x64/Processing.NDI.Lib.x64.lib"
+    } else {
+        message(NDI SDK not found at $$NDI_SDK_ROOT. Building without NDI slide output support.)
+    }
 }

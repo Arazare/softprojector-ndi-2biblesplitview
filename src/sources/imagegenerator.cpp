@@ -24,9 +24,19 @@ ImageGenerator::ImageGenerator()
 {
     m_type = 0;
     m_shadow = m_blurShadow = false;
+    m_isTextPrepared = false;
+    m_bibleAddBKColorToText = false;
+    m_songAddBKColorToText = false;
+    m_announcementAddBKColorToText = false;
     m_shadowOffset = 3;
     m_blurRadius = 5;
     m_screenSize = QSize(1280,960);
+    m_bibleTextRecBKColor = QColor(Qt::black);
+    m_bibleTextGenBKColor = QColor(Qt::green);
+    m_songTextRecBKColor = QColor(Qt::black);
+    m_songTextGenBKColor = QColor(Qt::green);
+    m_announcementTextRecBKColor = QColor(Qt::black);
+    m_announcementTextGenBKColor = QColor(Qt::green);
 }
 
 void ImageGenerator::setScreenSize(QSize size)
