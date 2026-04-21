@@ -23,6 +23,7 @@
 #include "ui_projectordisplayscreen.h"
 #include <QImage>
 #include <QPainter>
+#include <QQmlError>
 
 namespace {
 int g_projectorDisplayCounter = 0;
@@ -45,20 +46,10 @@ ProjectorDisplayScreen::ProjectorDisplayScreen(QWidget *parent) :
     imProvider = new SpImageProvider;
     dispView->engine()->addImageProvider(QLatin1String("improvider"),imProvider);
     QWidget *w = QWidget::createWindowContainer(dispView,this);
+    connect(dispView, &QQuickView::statusChanged,
+            this, &ProjectorDisplayScreen::handleDisplayStatusChanged);
     dispView->setSource(QUrl("qrc:/qml/qml/DisplayArea.qml"));
     ui->verticalLayout->addWidget(w);
-
-    // Create Display object for retriaving signals back from the display screen
-    QObject *dispObj = dispView->rootObject();
-    connect(dispObj,SIGNAL(exitClicked()),this,SLOT(exitSlideClicked()));
-    connect(dispObj,SIGNAL(nextClicked()),this,SLOT(nextSlideClicked()));
-    connect(dispObj,SIGNAL(prevClicked()),this,SLOT(prevSlideClicked()));
-
-    // Connect Media Player objects
-    connect(dispObj,SIGNAL(positionChanged(int)),this,SLOT(videoPositionChanged(int)));
-    connect(dispObj,SIGNAL(durationChanged(int)),this,SLOT(videoDurationChanged(int)));
-    connect(dispObj,SIGNAL(playbackStateChanged(int)),this,SLOT(videoPlaybackStateChanged(int)));
-    connect(dispObj,SIGNAL(playbackStopped()),this,SLOT(playbackStopped()));
 
     backImSwitch1 = backImSwitch2 = textImSwitch1 = textImSwitch2 = false;
     back1to2 = text1to2 = isNewBack = true;
@@ -68,7 +59,12 @@ ProjectorDisplayScreen::ProjectorDisplayScreen(QWidget *parent) :
     ndiBackOffset = QPoint(0, 0);
     ndiOutputEnabled = false;
     m_displayIndex = ++g_projectorDisplayCounter;
+    m_displaySignalsConnected = false;
+    m_hasCurrentVideoSource = false;
+    m_currentVideoFillMode = int(Qt::KeepAspectRatio);
+    m_currentVideoLoops = int(QMediaPlayer::Once);
     ndiSender = new NdiSlideSender(QString("SoftProjector Slides %1").arg(m_displayIndex), this);
+    handleDisplayStatusChanged(dispView->status());
 }
 
 ProjectorDisplayScreen::~ProjectorDisplayScreen()
@@ -94,6 +90,148 @@ void ProjectorDisplayScreen::setNdiOutputEnabled(bool enabled)
         clearNdiFrame();
     else if (!ndiBackPixmap.isNull() || !ndiTextPixmap.isNull())
         updateNdiFrame();
+}
+
+void ProjectorDisplayScreen::connectDisplaySignals()
+{
+    if (m_displaySignalsConnected)
+        return;
+
+    QObject *dispObj = displayRootObject(dispView);
+    if (!dispObj)
+        return;
+
+    connect(dispObj, SIGNAL(exitClicked()), this, SLOT(exitSlideClicked()), Qt::UniqueConnection);
+    connect(dispObj, SIGNAL(nextClicked()), this, SLOT(nextSlideClicked()), Qt::UniqueConnection);
+    connect(dispObj, SIGNAL(prevClicked()), this, SLOT(prevSlideClicked()), Qt::UniqueConnection);
+
+    connect(dispObj, SIGNAL(positionChanged(int)), this, SLOT(videoPositionChanged(int)), Qt::UniqueConnection);
+    connect(dispObj, SIGNAL(durationChanged(int)), this, SLOT(videoDurationChanged(int)), Qt::UniqueConnection);
+    connect(dispObj, SIGNAL(playbackStateChanged(int)), this, SLOT(videoPlaybackStateChanged(int)), Qt::UniqueConnection);
+    connect(dispObj, SIGNAL(playbackStopped()), this, SLOT(playbackStopped()), Qt::UniqueConnection);
+
+    m_displaySignalsConnected = true;
+}
+
+void ProjectorDisplayScreen::handleDisplayStatusChanged(QQuickView::Status status)
+{
+    if (status == QQuickView::Ready) {
+        spStartupLog(QString("ProjectorDisplayScreen %1: QML ready").arg(m_displayIndex));
+        connectDisplaySignals();
+        syncDisplayToView();
+        return;
+    }
+
+    if (status == QQuickView::Error) {
+        const QList<QQmlError> errors = dispView->errors();
+        for (int i = 0; i < errors.size(); ++i)
+            spStartupLog(QString("ProjectorDisplayScreen %1: QML error: %2")
+                         .arg(m_displayIndex)
+                         .arg(errors.at(i).toString()));
+        return;
+    }
+
+    if (status == QQuickView::Loading)
+        spStartupLog(QString("ProjectorDisplayScreen %1: QML loading").arg(m_displayIndex));
+    else if (status == QQuickView::Null)
+        spStartupLog(QString("ProjectorDisplayScreen %1: QML null").arg(m_displayIndex));
+}
+
+void ProjectorDisplayScreen::syncDisplayToView()
+{
+    QObject *root = displayRootObject(dispView);
+    if (!root)
+        return;
+
+    if (!ndiBackPixmap.isNull())
+        applyBackPixmapToView(ndiBackPixmap);
+
+    applyTextPixmapToView(ndiTextPixmap);
+
+    if (backType == B_VIDEO && m_hasCurrentVideoSource) {
+        QObject *item = root->findChild<QObject*>("player");
+        QObject *item2 = root->findChild<QObject*>("vidOut");
+
+        setVideoSource(item, m_currentVideoSource);
+        if (item)
+            item->setProperty("loops", m_currentVideoLoops);
+        if (item2)
+            item2->setProperty("fillMode", m_currentVideoFillMode);
+    }
+
+    updateScreen();
+}
+
+void ProjectorDisplayScreen::applyBackPixmapToView(const QPixmap &p)
+{
+    QObject *root = displayRootObject(dispView);
+    if (!root)
+        return;
+
+    QPixmap pixmap = p;
+    imProvider->setPixMap(pixmap);
+    back1to2 = (!back1to2);
+
+    QObject *item1 = root->findChild<QObject*>("backImage1");
+    QObject *item2 = root->findChild<QObject*>("backImage2");
+    if(item1 && item2)
+    {
+        if(back1to2)
+        {
+            backImSwitch2 = (!backImSwitch2);
+            if(backImSwitch2)
+                item2->setProperty("source","image://improvider/imB2a");
+            else
+                item2->setProperty("source","image://improvider/imB2b");
+
+            item2->setProperty("y", ndiBackOffset.y());
+            item2->setProperty("x", ndiBackOffset.x());
+        }
+        else
+        {
+            backImSwitch1 = (!backImSwitch1);
+            if(backImSwitch1)
+                item1->setProperty("source","image://improvider/imB1a");
+            else
+                item1->setProperty("source","image://improvider/imB1b");
+
+            item1->setProperty("y", ndiBackOffset.y());
+            item1->setProperty("x", ndiBackOffset.x());
+        }
+    }
+}
+
+void ProjectorDisplayScreen::applyTextPixmapToView(const QPixmap &p)
+{
+    QObject *root = displayRootObject(dispView);
+    if (!root)
+        return;
+
+    QPixmap pixmap = p;
+    imProvider->setPixMap(pixmap);
+    text1to2 = (!text1to2);
+
+    QObject *item1 = root->findChild<QObject*>("textImage1");
+    QObject *item2 = root->findChild<QObject*>("textImage2");
+    if(item1 && item2)
+    {
+        if(text1to2)
+        {
+            textImSwitch2 = (!textImSwitch2);
+            if(textImSwitch2)
+                item2->setProperty("source","image://improvider/imT2a");
+            else
+                item2->setProperty("source","image://improvider/imT2b");
+        }
+        else
+        {
+            textImSwitch1 = (!textImSwitch1);
+            if(textImSwitch1)
+                item1->setProperty("source","image://improvider/imT1a");
+            else
+                item1->setProperty("source","image://improvider/imT1b");
+        }
+    }
 }
 
 void ProjectorDisplayScreen::setBackPixmap(QPixmap p, int fillMode)
@@ -131,9 +269,6 @@ void ProjectorDisplayScreen::setBackPixmap(QPixmap p, int fillMode)
     if(p.width()<imGen.width())
         ndiBackOffset.setX((imGen.width()-p.width())/2);
 
-    imProvider->setPixMap(p);
-    back1to2 = (!back1to2);
-
     QObject *root = displayRootObject(dispView);
     if(!root)
     {
@@ -141,44 +276,7 @@ void ProjectorDisplayScreen::setBackPixmap(QPixmap p, int fillMode)
         return;
     }
 
-    QObject *item1 = root->findChild<QObject*>("backImage1");
-    QObject *item2 = root->findChild<QObject*>("backImage2");
-    if(item1 && item2)
-    {
-        if(back1to2)
-        {
-            backImSwitch2 = (!backImSwitch2);
-            if(backImSwitch2)
-                item2->setProperty("source","image://improvider/imB2a");
-            else
-                item2->setProperty("source","image://improvider/imB2b");
-
-            if(p.height()<imGen.height())
-                item2->setProperty("y",(imGen.height()-p.height())/2);
-            else
-                item2->setProperty("y",0);
-            if(p.width()<imGen.width())
-                item2->setProperty("x",(imGen.width()-p.width())/2);
-            else
-                item2->setProperty("x",0);
-        }
-        else
-        {
-            backImSwitch1 = (!backImSwitch1);
-            if(backImSwitch1)
-                item1->setProperty("source","image://improvider/imB1a");
-            else
-                item1->setProperty("source","image://improvider/imB1b");
-            if(p.height()<imGen.height())
-                item1->setProperty("y",(imGen.height()-p.height())/2);
-            else
-                item1->setProperty("y",0);
-            if(p.width()<imGen.width())
-                item1->setProperty("x",(imGen.width()-p.width())/2);
-            else
-                item1->setProperty("x",0);
-        }
-    }
+    applyBackPixmapToView(p);
 }
 
 void ProjectorDisplayScreen::setBackPixmap(QPixmap p, QColor c)
@@ -194,8 +292,6 @@ void ProjectorDisplayScreen::setBackPixmap(QPixmap p, QColor c)
 void ProjectorDisplayScreen::setTextPixmap(QPixmap p)
 {
     ndiTextPixmap = p;
-    imProvider->setPixMap(p);
-    text1to2 = (!text1to2);
 
     QObject *root = displayRootObject(dispView);
     if(!root)
@@ -204,31 +300,16 @@ void ProjectorDisplayScreen::setTextPixmap(QPixmap p)
         return;
     }
 
-    QObject *item1 = root->findChild<QObject*>("textImage1");
-    QObject *item2 = root->findChild<QObject*>("textImage2");
-    if(item1 && item2)
-    {
-        if(text1to2)
-        {
-            textImSwitch2 = (!textImSwitch2);
-            if(textImSwitch2)
-                item2->setProperty("source","image://improvider/imT2a");
-            else
-                item2->setProperty("source","image://improvider/imT2b");
-        }
-        else
-        {
-            textImSwitch1 = (!textImSwitch1);
-            if(textImSwitch1)
-                item1->setProperty("source","image://improvider/imT1a");
-            else
-                item1->setProperty("source","image://improvider/imT1b");
-        }
-    }
+    applyTextPixmapToView(p);
 }
 
 void ProjectorDisplayScreen::setBackVideo(QString path)
 {
+    m_currentVideoSource = QUrl::fromUserInput(path);
+    m_hasCurrentVideoSource = true;
+    m_currentVideoLoops = int(QMediaPlayer::Infinite);
+    m_currentVideoFillMode = int(Qt::IgnoreAspectRatio);
+
     QObject *root = displayRootObject(dispView);
     if(!root)
         return;
@@ -236,11 +317,11 @@ void ProjectorDisplayScreen::setBackVideo(QString path)
     QObject *item = root->findChild<QObject*>("player");
     QObject *item2 = root->findChild<QObject*>("vidOut");
 
-    setVideoSource(item, QUrl::fromUserInput(path));
+    setVideoSource(item, m_currentVideoSource);
     if(item)
-        item->setProperty("loops", QMediaPlayer::Infinite);
+        item->setProperty("loops", m_currentVideoLoops);
     if(item2)
-        item2->setProperty("fillMode",Qt::IgnoreAspectRatio);
+        item2->setProperty("fillMode", m_currentVideoFillMode);
 }
 
 void ProjectorDisplayScreen::setVideoSource(QObject* playerObject, QUrl path)
@@ -364,6 +445,7 @@ void ProjectorDisplayScreen::keyReleaseEvent(QKeyEvent *event)
 
 void ProjectorDisplayScreen::renderNotText()
 {
+    m_hasCurrentVideoSource = false;
     setTextPixmap(imGen.generateEmptyImage());
     updateScreen();
     clearNdiFrame();
@@ -371,6 +453,7 @@ void ProjectorDisplayScreen::renderNotText()
 
 void ProjectorDisplayScreen::renderPassiveText(QPixmap &back, bool useBack)
 {
+    m_hasCurrentVideoSource = false;
     setTextPixmap(imGen.generateEmptyImage());
     if(useBack)
     {
@@ -389,6 +472,7 @@ void ProjectorDisplayScreen::renderPassiveText(QPixmap &back, bool useBack)
 
 void ProjectorDisplayScreen::renderBibleText(Verse bVerse, BibleSettings &bSets)
 {
+    m_hasCurrentVideoSource = false;
     // TODO: This is temporary until database is fixed
     if(bSets.useFading)
     {
@@ -425,6 +509,7 @@ void ProjectorDisplayScreen::renderBibleText(Verse bVerse, BibleSettings &bSets)
 
 void ProjectorDisplayScreen::renderSongText(Stanza stanza, SongSettings &sSets)
 {
+    m_hasCurrentVideoSource = false;
     // TODO: This is temporary until database is fixed
     if(sSets.useFading)
     {
@@ -458,6 +543,7 @@ void ProjectorDisplayScreen::renderSongText(Stanza stanza, SongSettings &sSets)
 
 void ProjectorDisplayScreen::renderAnnounceText(AnnounceSlide announce, TextSettings &aSets)
 {
+    m_hasCurrentVideoSource = false;
     // TODO: This is temporary until database is fixed
     if(aSets.useFading)
     {
@@ -491,6 +577,7 @@ void ProjectorDisplayScreen::renderAnnounceText(AnnounceSlide announce, TextSett
 
 void ProjectorDisplayScreen::renderSlideShow(QPixmap slide, SlideShowSettings &ssSets)
 {
+    m_hasCurrentVideoSource = false;
     tranType = TR_FADE;
 
     bool expand;
@@ -512,6 +599,10 @@ void ProjectorDisplayScreen::renderSlideShow(QPixmap slide, SlideShowSettings &s
 void ProjectorDisplayScreen::renderVideo(VideoInfo videoDetails)
 {
     backType = B_VIDEO;
+    m_currentVideoSource = videoDetails.filePath;
+    m_hasCurrentVideoSource = true;
+    m_currentVideoLoops = int(QMediaPlayer::Once);
+    m_currentVideoFillMode = int(Qt::KeepAspectRatio);
     setTextPixmap(imGen.generateEmptyImage());
     setBackPixmap(imGen.generateColorImage(m_color),0);
     QObject *root = displayRootObject(dispView);
@@ -521,12 +612,12 @@ void ProjectorDisplayScreen::renderVideo(VideoInfo videoDetails)
     QObject *item = root->findChild<QObject*>("player");
     QObject *item2 = root->findChild<QObject*>("vidOut");
 
-    setVideoSource(item,videoDetails.filePath);
+    setVideoSource(item, m_currentVideoSource);
 
     if(item)
-        item->setProperty("loops", QMediaPlayer::Once);
+        item->setProperty("loops", m_currentVideoLoops);
     if(item2)
-        item2->setProperty("fillMode",Qt::KeepAspectRatio);
+        item2->setProperty("fillMode", m_currentVideoFillMode);
 
     updateScreen();
     clearNdiFrame();

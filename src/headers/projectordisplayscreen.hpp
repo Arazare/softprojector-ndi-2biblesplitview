@@ -22,6 +22,7 @@
 
 #include <QWidget>
 #include <QPoint>
+#include <QUrl>
 #include <QQmlEngine>
 #include <QQuickView>
 #include <QQuickItem>
@@ -105,6 +106,12 @@ protected:
     void keyReleaseEvent(QKeyEvent *event);
 
 private:
+    void connectDisplaySignals();
+    void handleDisplayStatusChanged(QQuickView::Status status);
+    void syncDisplayToView();
+    void applyBackPixmapToView(const QPixmap &p);
+    void applyTextPixmapToView(const QPixmap &p);
+
     Ui::ProjectorDisplayScreen *ui;
     QQuickView *dispView;
     SpImageProvider *imProvider;
@@ -119,6 +126,11 @@ private:
     QPoint ndiBackOffset;
     bool ndiOutputEnabled;
     int m_displayIndex;
+    bool m_displaySignalsConnected;
+    QUrl m_currentVideoSource;
+    bool m_hasCurrentVideoSource;
+    int m_currentVideoFillMode;
+    int m_currentVideoLoops;
    // DisplayControlsSettings mySettings;
 
     QPixmap back;

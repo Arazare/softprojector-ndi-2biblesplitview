@@ -45,6 +45,7 @@ public:
 
 private:
     void ensureSender();
+    void destroySender();
     void sendCurrentFrame();
 
     QImage m_currentFrame;

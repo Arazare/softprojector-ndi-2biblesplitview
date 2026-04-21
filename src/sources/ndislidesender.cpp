@@ -40,16 +40,7 @@ NdiSlideSender::NdiSlideSender(const QString &sourceName, QObject *parent)
 NdiSlideSender::~NdiSlideSender()
 {
 #ifdef HAS_NDI_SDK
-    if (m_sendTimer->isActive()) {
-        m_sendTimer->stop();
-    }
-
-    if (m_sender) {
-        NDIlib_send_destroy(m_sender);
-        m_sender = NULL;
-    }
-
-    NDIlib_destroy();
+    destroySender();
 #endif
 }
 
@@ -57,8 +48,9 @@ void NdiSlideSender::setStreamingEnabled(bool enabled)
 {
     m_streamingEnabled = enabled;
 
-    if (!m_streamingEnabled && m_sendTimer->isActive()) {
-        m_sendTimer->stop();
+    if (!m_streamingEnabled) {
+        m_currentFrame = QImage();
+        destroySender();
     }
 }
 
@@ -139,6 +131,21 @@ void NdiSlideSender::ensureSender()
     }
 #else
     m_isAvailable = false;
+#endif
+}
+
+void NdiSlideSender::destroySender()
+{
+#ifdef HAS_NDI_SDK
+    if (m_sendTimer->isActive()) {
+        m_sendTimer->stop();
+    }
+
+    if (m_sender) {
+        NDIlib_send_destroy(m_sender);
+        m_sender = NULL;
+        NDIlib_destroy();
+    }
 #endif
 }
 
