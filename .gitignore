@@ -42,3 +42,12 @@ mac_build/*
 build-cmake-macos/
 build-macos-silicon/
 *.zip
+
+# Local build / IDE / release artifacts
+build/
+build-*/
+src/win32_build/
+.qtcreator/
+MINEWINRELEASE/
+RELEASE_WINDOWS.zip
+*.user

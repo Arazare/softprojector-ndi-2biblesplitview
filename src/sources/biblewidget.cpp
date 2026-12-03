@@ -455,6 +455,10 @@ void BibleWidget::changeEvent(QEvent *e)
     switch (e->type()) {
     case QEvent::LanguageChange:
         ui->retranslateUi(this);
+        // retranslateUi resets texts set from code back to the .ui defaults
+        updateMainBibleLabel();
+        ui->btnSecondaryToggle->setText(secondaryCollapsed ? ">" : "<");
+        ui->btnChapterToggle->setText(chapterCollapsed ? ">" : "<");
         break;
     case QEvent::FontChange:
     case QEvent::StyleChange:
