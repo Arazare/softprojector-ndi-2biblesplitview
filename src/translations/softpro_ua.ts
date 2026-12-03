@@ -1029,6 +1029,50 @@ resutls:
 results.</source>
         <translation>Нічого не знайдено.</translation>
     </message>
+    <message>
+        <source>Keep</source>
+        <translation>Зберегти</translation>
+    </message>
+    <message>
+        <source>Keep the book names of the current main Bible, even after the main Bible changes or is swapped, until switched off.</source>
+        <translation>Зберігати назви книг поточної основної Біблії, навіть якщо основну Біблію змінено або поміняно місцями, доки функцію не вимкнено.</translation>
+    </message>
+    <message>
+        <source>Search (F9):</source>
+        <translation>Пошук (F9):</translation>
+    </message>
+    <message>
+        <source>Chapter columns:</source>
+        <translation>Стовпців розділів:</translation>
+    </message>
+    <message>
+        <source>Main: %1</source>
+        <translation>Основна: %1</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Немає</translation>
+    </message>
+    <message>
+        <source>Collapse / show the Chapter column count buttons</source>
+        <translation>Згорнути / показати кнопки вибору кількості стовпців розділів</translation>
+    </message>
+    <message>
+        <source>Collapse / show the second Bible version controls and split view</source>
+        <translation>Згорнути / показати керування другою Біблією та розділений перегляд</translation>
+    </message>
+    <message>
+        <source>Swap the main and secondary Bible versions (keeps the current verse)</source>
+        <translation>Поміняти місцями основну та другу Біблії (поточний вірш зберігається)</translation>
+    </message>
+    <message>
+        <source>Secondary Bible version shown side by side with the main one</source>
+        <translation>Друга версія Біблії, що відображається поруч з основною</translation>
+    </message>
+    <message>
+        <source>Secondary Bible version (follows the main Bible verse by verse)</source>
+        <translation>Друга версія Біблії (слідує за основною вірш за віршем)</translation>
+    </message>
 </context>
 <context>
     <name>BiblesModel</name>

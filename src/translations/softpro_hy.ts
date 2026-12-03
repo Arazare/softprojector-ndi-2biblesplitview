@@ -573,6 +573,50 @@ Results</source>
         <source>Please enter search text</source>
         <translation>Խնդրում եմ մուտքագրեք որոնման տեքստը</translation>
     </message>
+    <message>
+        <source>Keep</source>
+        <translation>Պահել</translation>
+    </message>
+    <message>
+        <source>Keep the book names of the current main Bible, even after the main Bible changes or is swapped, until switched off.</source>
+        <translation>Պահել ընթացիկ հիմնական Աստվածաշնչի գրքերի անվանումները, նույնիսկ եթե հիմնական Աստվածաշունչը փոխվի կամ տեղափոխվի, մինչև ֆունկցիան անջատվի։</translation>
+    </message>
+    <message>
+        <source>Search (F9):</source>
+        <translation>Որոնում (F9)՝</translation>
+    </message>
+    <message>
+        <source>Chapter columns:</source>
+        <translation>Գլուխների սյունակներ՝</translation>
+    </message>
+    <message>
+        <source>Main: %1</source>
+        <translation>Հիմնական՝ %1</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Ոչ մեկը</translation>
+    </message>
+    <message>
+        <source>Collapse / show the Chapter column count buttons</source>
+        <translation>Ծալել / ցուցադրել գլուխների սյունակների քանակի կոճակները</translation>
+    </message>
+    <message>
+        <source>Collapse / show the second Bible version controls and split view</source>
+        <translation>Ծալել / ցուցադրել երկրորդ Աստվածաշնչի կառավարումը և բաժանված դիտումը</translation>
+    </message>
+    <message>
+        <source>Swap the main and secondary Bible versions (keeps the current verse)</source>
+        <translation>Փոխանակել հիմնական և երկրորդ Աստվածաշնչերը (ընթացիկ համարը պահպանվում է)</translation>
+    </message>
+    <message>
+        <source>Secondary Bible version shown side by side with the main one</source>
+        <translation>Երկրորդ Աստվածաշունչ, ցուցադրված հիմնականի կողքին</translation>
+    </message>
+    <message>
+        <source>Secondary Bible version (follows the main Bible verse by verse)</source>
+        <translation>Երկրորդ Աստվածաշունչ (հետևում է հիմնականին համար առ համար)</translation>
+    </message>
 </context>
 <context>
     <name>MediaWidget</name>

@@ -77,6 +77,7 @@ public slots:
 
 protected:
     virtual void changeEvent(QEvent *e);
+    void showEvent(QShowEvent *e) override;
     bool eventFilter(QObject *object, QEvent *event) override;
 
 signals:

@@ -622,6 +622,42 @@ Results</source>
         <source>Please enter search text</source>
         <translation>Пожалуйста, введите текст для поиска</translation>
     </message>
+    <message>
+        <source>Search (F9):</source>
+        <translation>Поиск (F9):</translation>
+    </message>
+    <message>
+        <source>Chapter columns:</source>
+        <translation>Столбцов глав:</translation>
+    </message>
+    <message>
+        <source>Main: %1</source>
+        <translation>Основная: %1</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Нет</translation>
+    </message>
+    <message>
+        <source>Collapse / show the Chapter column count buttons</source>
+        <translation>Свернуть / показать кнопки выбора количества столбцов глав</translation>
+    </message>
+    <message>
+        <source>Collapse / show the second Bible version controls and split view</source>
+        <translation>Свернуть / показать элементы управления второй Библией и разделённый просмотр</translation>
+    </message>
+    <message>
+        <source>Swap the main and secondary Bible versions (keeps the current verse)</source>
+        <translation>Поменять местами основную и вторую Библии (текущий стих сохраняется)</translation>
+    </message>
+    <message>
+        <source>Secondary Bible version shown side by side with the main one</source>
+        <translation>Вторая версия Библии, отображаемая рядом с основной</translation>
+    </message>
+    <message>
+        <source>Secondary Bible version (follows the main Bible verse by verse)</source>
+        <translation>Вторая версия Библии (следует за основной стих за стихом)</translation>
+    </message>
 </context>
 <context>
     <name>BiblesModel</name>

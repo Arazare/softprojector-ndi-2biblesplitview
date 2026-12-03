@@ -1118,6 +1118,50 @@ Try changing primary Bible and reopen project file.</source>
         <translation type="obsolete">Nepodařilo se najít nějaký nebo všechny verše Bible v souboru v současné hlavní Bibli.
 Zkuste změnit hlavní Bibli a otevřete soubor s projektem znovu.</translation>
     </message>
+    <message>
+        <source>Keep</source>
+        <translation>Zachovat</translation>
+    </message>
+    <message>
+        <source>Keep the book names of the current main Bible, even after the main Bible changes or is swapped, until switched off.</source>
+        <translation>Zachovat názvy knih aktuální hlavní Bible, i když se hlavní Bible změní nebo se prohodí, dokud se funkce nevypne.</translation>
+    </message>
+    <message>
+        <source>Search (F9):</source>
+        <translation>Hledat (F9):</translation>
+    </message>
+    <message>
+        <source>Chapter columns:</source>
+        <translation>Počet sloupců kapitol:</translation>
+    </message>
+    <message>
+        <source>Main: %1</source>
+        <translation>Hlavní: %1</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Žádná</translation>
+    </message>
+    <message>
+        <source>Collapse / show the Chapter column count buttons</source>
+        <translation>Sbalit / zobrazit tlačítka počtu sloupců kapitol</translation>
+    </message>
+    <message>
+        <source>Collapse / show the second Bible version controls and split view</source>
+        <translation>Sbalit / zobrazit ovládání druhé Bible a rozdělený náhled</translation>
+    </message>
+    <message>
+        <source>Swap the main and secondary Bible versions (keeps the current verse)</source>
+        <translation>Prohodit hlavní a druhou Bibli (aktuální verš zůstane zachován)</translation>
+    </message>
+    <message>
+        <source>Secondary Bible version shown side by side with the main one</source>
+        <translation>Druhá verze Bible zobrazená vedle hlavní</translation>
+    </message>
+    <message>
+        <source>Secondary Bible version (follows the main Bible verse by verse)</source>
+        <translation>Druhá verze Bible (následuje hlavní Bibli verš po verši)</translation>
+    </message>
 </context>
 <context>
     <name>BiblesModel</name>

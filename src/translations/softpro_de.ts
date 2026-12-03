@@ -1102,6 +1102,50 @@ Ergebnisse
 results.</source>
         <translation>Keine Such-Ergebnisse.</translation>
     </message>
+    <message>
+        <source>Keep</source>
+        <translation>Behalten</translation>
+    </message>
+    <message>
+        <source>Keep the book names of the current main Bible, even after the main Bible changes or is swapped, until switched off.</source>
+        <translation>Die Buchnamen der aktuellen Hauptbibel behalten, auch wenn die Hauptbibel gewechselt oder getauscht wird, bis die Funktion ausgeschaltet wird.</translation>
+    </message>
+    <message>
+        <source>Search (F9):</source>
+        <translation>Suche (F9):</translation>
+    </message>
+    <message>
+        <source>Chapter columns:</source>
+        <translation>Kapitelspalten:</translation>
+    </message>
+    <message>
+        <source>Main: %1</source>
+        <translation>Haupt: %1</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Keine</translation>
+    </message>
+    <message>
+        <source>Collapse / show the Chapter column count buttons</source>
+        <translation>Schaltflächen für die Anzahl der Kapitelspalten ein-/ausblenden</translation>
+    </message>
+    <message>
+        <source>Collapse / show the second Bible version controls and split view</source>
+        <translation>Steuerung der zweiten Bibelversion und geteilte Ansicht ein-/ausblenden</translation>
+    </message>
+    <message>
+        <source>Swap the main and secondary Bible versions (keeps the current verse)</source>
+        <translation>Haupt- und zweite Bibelversion tauschen (aktueller Vers bleibt erhalten)</translation>
+    </message>
+    <message>
+        <source>Secondary Bible version shown side by side with the main one</source>
+        <translation>Zweite Bibelversion, neben der Hauptbibel angezeigt</translation>
+    </message>
+    <message>
+        <source>Secondary Bible version (follows the main Bible verse by verse)</source>
+        <translation>Zweite Bibelversion (folgt der Hauptbibel Vers für Vers)</translation>
+    </message>
 </context>
 <context>
     <name>BiblesModel</name>

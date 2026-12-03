@@ -506,6 +506,13 @@ void BibleWidget::loadBibles(QString initialId)
         populateBookList(bible.getBooks());
         ui->listBook->setCurrentRow(0);
     }
+    updateMainBibleLabel();
+}
+
+void BibleWidget::showEvent(QShowEvent *e)
+{
+    QWidget::showEvent(e);
+    updateMainBibleLabel();   // label may have been set before the Bible was loaded
 }
 
 void BibleWidget::populateBookList(const QStringList &books)
