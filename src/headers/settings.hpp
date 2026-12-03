@@ -343,6 +343,9 @@ public:
     QByteArray bibleShowSplitter;
     QByteArray songSplitter;
     QByteArray bibleBookSplitter;
+    int bibleChapterColumns;
+    bool bibleChapterCollapsed;
+    QByteArray windowGeometry;
     bool isWindowMaximized;
     QString uiTranslation;
 };

@@ -64,7 +64,91 @@ BibleWidget::BibleWidget(QWidget *parent) :
 
     highlight = new HighlighterDelegate(ui->search_results_list);
     ui->search_results_list->setItemDelegate(highlight);
+
+    // Chapter pane: multi-column list controlled from the Verse pane
+    QButtonGroup *colGroup = new QButtonGroup(this);
+    colGroup->setExclusive(true);
+    colGroup->addButton(ui->btnCols1, 1);
+    colGroup->addButton(ui->btnCols2, 2);
+    colGroup->addButton(ui->btnCols3, 3);
+    colGroup->addButton(ui->btnCols4, 4);
+    connect(colGroup, &QButtonGroup::idClicked, this, [this](int id) {
+        chapterColumns = id;
+        applyChapterPaneLayout();
+    });
+
+    ui->listChapterNum->setViewMode(QListView::ListMode);
+    ui->listChapterNum->setFlow(QListView::LeftToRight);
+    ui->listChapterNum->setWrapping(true);
+    ui->listChapterNum->setResizeMode(QListView::Adjust);
+    ui->listChapterNum->setUniformItemSizes(false);
+    ui->listChapterNum->setSpacing(0);
+    ui->listChapterNum->setMovement(QListView::Static);
+    ui->listChapterNum->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    ui->listChapterNum->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOn);
+    ui->listChapterNum->installEventFilter(this);
+    applyChapterPaneLayout();
 }
+
+void BibleWidget::setChapterPaneState(int columns, bool collapsed)
+{
+    chapterColumns = qBound(1, columns, 4);
+    chapterCollapsed = collapsed;
+    if (QAbstractButton *btn = qobject_cast<QAbstractButton*>(
+                chapterColumns == 1 ? (QObject*)ui->btnCols1 :
+                chapterColumns == 2 ? (QObject*)ui->btnCols2 :
+                chapterColumns == 3 ? (QObject*)ui->btnCols3 : (QObject*)ui->btnCols4))
+        btn->setChecked(true);
+    applyChapterPaneLayout();
+}
+
+void BibleWidget::applyChapterPaneLayout()
+{
+    if (inChapterLayout)
+        return;
+    inChapterLayout = true;
+    // Each column is as wide as its lowest (last) number, measured with the list's
+    // font (logical px, so DPI scaling is included) plus style padding. Recomputed
+    // on font/style/resize changes, column count changes and book changes; not saved.
+    QListWidget *list = ui->listChapterNum;
+    const QFontMetrics fm(list->font());
+    const int pad = 2 * (list->style()->pixelMetric(QStyle::PM_FocusFrameHMargin, nullptr, list) + 1) + 6;
+    const int rowH = fm.height() + 6;
+    const int count = list->count();
+
+    QVector<int> colW(chapterColumns, 0);
+    for (int c = 0; c < chapterColumns && c < count; ++c) {
+        const int last = c + ((count - 1 - c) / chapterColumns) * chapterColumns;
+        colW[c] = fm.horizontalAdvance(list->item(last)->text()) + pad;
+    }
+    for (int i = 0; i < count; ++i)
+        list->item(i)->setSizeHint(QSize(colW[i % chapterColumns], rowH));
+
+    int sum = 0;
+    for (int w : colW)
+        sum += w;
+    if (sum == 0)   // no chapters loaded yet
+        sum = fm.horizontalAdvance(QStringLiteral("00")) + pad;
+    const int total = sum
+            + list->verticalScrollBar()->sizeHint().width()
+            + list->frameWidth() * 2;
+    ui->listChapterNum->setFixedWidth(total);
+    ui->chapter_ef->setFixedWidth(total);
+    ui->lblChapter->setFixedWidth(total);
+
+    ui->lblChapter->setVisible(!chapterCollapsed);
+    ui->chapter_ef->setVisible(!chapterCollapsed);
+    ui->listChapterNum->setVisible(!chapterCollapsed);
+    ui->btnChapterToggle->setText(chapterCollapsed ? ">" : "<");
+    inChapterLayout = false;
+}
+
+void BibleWidget::on_btnChapterToggle_clicked()
+{
+    chapterCollapsed = !chapterCollapsed;
+    applyChapterPaneLayout();
+}
+
 
 BibleWidget::~BibleWidget()
 {
@@ -80,9 +164,23 @@ void BibleWidget::changeEvent(QEvent *e)
     case QEvent::LanguageChange:
         ui->retranslateUi(this);
         break;
+    case QEvent::FontChange:
+    case QEvent::StyleChange:
+        applyChapterPaneLayout();
+        break;
     default:
         break;
     }
+}
+
+bool BibleWidget::eventFilter(QObject *object, QEvent *event)
+{
+    // The list font can be set on the list itself (pane fonts), so watch it directly
+    if (object == ui->listChapterNum && !inChapterLayout
+            && (event->type() == QEvent::FontChange || event->type() == QEvent::StyleChange
+                || event->type() == QEvent::Resize))
+        applyChapterPaneLayout();
+    return QWidget::eventFilter(object, event);
 }
 
 void BibleWidget::setSettings(BibleVersionSettings &sets)
@@ -150,6 +248,7 @@ void BibleWidget::on_listBook_currentTextChanged(QString currentText)
         ui->listChapterNum->clear();
         for(int i=0; i<max_chapter; ++i)
             ui->listChapterNum->addItem(QString::number(i+1));
+        applyChapterPaneLayout();
         chapter_validator->setTop(max_chapter);
         if( ui->listChapterNum->currentRow() != 0 )
             ui->listChapterNum->setCurrentRow(0);
@@ -159,6 +258,7 @@ void BibleWidget::on_listBook_currentTextChanged(QString currentText)
         // No bible book selected
         chapter_validator->setTop(1);
         ui->listChapterNum->clear();
+        applyChapterPaneLayout();
     }
 }
 

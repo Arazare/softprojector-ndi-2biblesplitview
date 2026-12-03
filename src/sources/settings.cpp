@@ -765,6 +765,8 @@ SpSettings::SpSettings()
 {
     // Apply main window defaults
     isWindowMaximized = false;
+    bibleChapterColumns = 1;
+    bibleChapterCollapsed = false;
     uiTranslation = "en";
 }
 
@@ -875,16 +877,23 @@ void Settings::loadSettings()
                 n = set.at(0).trimmed();
                 v = set.at(1).trimmed();
 
+                // Values are written with toHex(), so they must be read with fromHex()
                 if(n=="spSplitter")
-                    spMain.spSplitter = textToByt(v);
+                    spMain.spSplitter = QByteArray::fromHex(v.toUtf8());
                 else if(n=="bibleHiddenSplitter")
-                    spMain.bibleHiddenSplitter = textToByt(v);
+                    spMain.bibleHiddenSplitter = QByteArray::fromHex(v.toUtf8());
                 else if(n=="bibleShowSplitter")
-                    spMain.bibleShowSplitter = textToByt(v);
+                    spMain.bibleShowSplitter = QByteArray::fromHex(v.toUtf8());
                 else if(n=="bibleBookSplitter")
-                    spMain.bibleBookSplitter = textToByt(v);
+                    spMain.bibleBookSplitter = QByteArray::fromHex(v.toUtf8());
+                else if(n=="bibleChapterColumns")
+                    spMain.bibleChapterColumns = qBound(1, v.toInt(), 4);
+                else if(n=="bibleChapterCollapsed")
+                    spMain.bibleChapterCollapsed = (v=="true");
                 else if(n=="songSplitter")
-                    spMain.songSplitter = textToByt(v);
+                    spMain.songSplitter = QByteArray::fromHex(v.toUtf8());
+                else if(n=="windowGeometry")
+                    spMain.windowGeometry = QByteArray::fromHex(v.toUtf8());
                 else if(n=="uiTranslation")
                     spMain.uiTranslation = v;
                 else if(n=="isWindowMaximized")
@@ -1023,13 +1032,13 @@ void Settings::saveSettings()
         gset += "\ndisplayOnStartUp = true";
     else
         gset += "\ndisplayOnStartUp = false";
-    gset += "\ncurrentThemeId = " + QString::number(general.currentThemeId);
-    gset += "\ndisplayScreen = " + QString::number(general.displayScreen);
-    gset += "\ndisplayScreen2 = " + QString::number(general.displayScreen2);
     gset += "\nuiFontScalePercent = " + QString::number(general.uiFontScalePercent);
     gset += "\nuiFontFamily = " + general.uiFontFamily;
     gset += "\npaneFontFamily = " + general.paneFontFamily;
     gset += "\npaneFontPointSize = " + QString::number(general.paneFontPointSize);
+    gset += "\ncurrentThemeId = " + QString::number(general.currentThemeId);
+    gset += "\ndisplayScreen = " + QString::number(general.displayScreen);
+    gset += "\ndisplayScreen2 = " + QString::number(general.displayScreen2);
     gset += "\ndisplayScreen3 = " + QString::number(general.displayScreen3);
     gset += "\ndisplayScreen4 = " + QString::number(general.displayScreen4);
     gset += "\ndcIconSize = " + QString::number(general.displayControls.buttonSize);
@@ -1041,7 +1050,10 @@ void Settings::saveSettings()
     spset += "\nbibleHiddenSplitter = " + spMain.bibleHiddenSplitter.toHex();
     spset += "\nbibleShowSplitter = " + spMain.bibleShowSplitter.toHex();
     spset += "\nbibleBookSplitter = " + spMain.bibleBookSplitter.toHex();
+    spset += "\nbibleChapterColumns = " + QString::number(spMain.bibleChapterColumns);
+    spset += "\nbibleChapterCollapsed = " + QString(spMain.bibleChapterCollapsed ? "true" : "false");
     spset += "\nsongSplitter = " + spMain.songSplitter.toHex();
+    spset += "\nwindowGeometry = " + spMain.windowGeometry.toHex();
     spset += "\nuiTranslation = " + spMain.uiTranslation;
     if(spMain.isWindowMaximized)
         spset += "\nisWindowMaximized = true";

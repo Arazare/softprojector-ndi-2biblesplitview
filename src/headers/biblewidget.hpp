@@ -54,6 +54,9 @@ public slots:
     void setShownSplitterState(QByteArray& state);
     QByteArray getBookSplitterState();
     void setBookSplitterState(const QByteArray& state);
+    int getChapterColumns() const { return chapterColumns; }
+    bool isChapterCollapsed() const { return chapterCollapsed; }
+    void setChapterPaneState(int columns, bool collapsed);
     void loadBibles(QString initialId);
     void sendToProjector(bool add_to_history);
     void setSettings(BibleVersionSettings& sets);
@@ -67,6 +70,7 @@ public slots:
 
 protected:
     virtual void changeEvent(QEvent *e);
+    bool eventFilter(QObject *object, QEvent *event) override;
 
 signals:
     void setWaitCursor();
@@ -89,8 +93,13 @@ private slots:
     void on_listChapterNum_currentTextChanged(QString currentText);
     void on_listBook_currentTextChanged(QString currentText);
     void addToHistory();
+    void on_btnChapterToggle_clicked();
 
 private:
+    bool inChapterLayout = false;
+    void applyChapterPaneLayout();
+    int chapterColumns = 1;
+    bool chapterCollapsed = false;
     void populateBookList(const QStringList &books);
     BibleVersionSettings mySettings;
     Ui::BibleWidget *ui;

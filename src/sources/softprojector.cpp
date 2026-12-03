@@ -20,6 +20,7 @@
 #include <QWidget>
 #include <QWindow>
 #include <QScreen>
+#include <QGuiApplication>
 #include "../headers/softprojector.hpp"
 #include "ui_softprojector.h"
 #include "../headers/aboutdialog.hpp"
@@ -209,7 +210,6 @@ SoftProjector::SoftProjector(QWidget *parent)
 #endif
     ui->actionCloseDisplay->setShortcutContext(Qt::ApplicationShortcut);
 
-    // Create action group for language slections
     // App-wide UI font size actions (operator UI only, not the projected output)
     actionFontIncrease = new QAction(this);
     actionFontDecrease = new QAction(this);
@@ -227,6 +227,7 @@ SoftProjector::SoftProjector(QWidget *parent)
     connect(actionFontReset, &QAction::triggered, this, [this]() { changeUiFontScale(0, true); });
     retranslateFontActions();
 
+    // Create action group for language slections
     languagePath = qApp->applicationDirPath() + QString(QDir::separator()) + "translations" + QString(QDir::separator());
     createLanguageActions();
 
@@ -239,6 +240,35 @@ SoftProjector::SoftProjector(QWidget *parent)
     // Apply Settings
     applySetting(mySettings.general, theme, mySettings.slideSets, mySettings.bibleSets, mySettings.bibleSets2, mySettings.bibleSets3, mySettings.bibleSets4);
     spStartupLog("SoftProjector: applySetting complete");
+
+    // Apply window geometry (Qt adjusts for missing screens; verify below anyway)
+    if (!mySettings.spMain.windowGeometry.isEmpty())
+    {
+        this->restoreGeometry(mySettings.spMain.windowGeometry);
+        if (!this->isMaximized() && !this->isFullScreen())
+        {
+            const QRect frame = this->frameGeometry();
+            bool visibleEnough = false;
+            for (QScreen *scr : QGuiApplication::screens())
+            {
+                const QRect inter = scr->availableGeometry().intersected(frame);
+                if (inter.width() >= 100 && inter.height() >= 50)
+                {
+                    visibleEnough = true;
+                    break;
+                }
+            }
+            if (!visibleEnough)
+            {
+                // Saved monitor no longer connected: fit onto the primary screen
+                QScreen *ps = QGuiApplication::primaryScreen();
+                const QRect avail = ps->availableGeometry();
+                this->resize(this->size().boundedTo(avail.size()));
+                this->move(avail.center() - this->rect().center());
+            }
+        }
+    }
+
 
     positionDisplayWindow();
     spStartupLog("SoftProjector: positionDisplayWindow complete");
@@ -565,9 +595,12 @@ void SoftProjector::saveSettings()
     mySettings.spMain.bibleHiddenSplitter = bibleWidget->getHiddenSplitterState();
     mySettings.spMain.bibleShowSplitter = bibleWidget->getShownSplitterState();
     mySettings.spMain.bibleBookSplitter = bibleWidget->getBookSplitterState();
+    mySettings.spMain.bibleChapterColumns = bibleWidget->getChapterColumns();
+    mySettings.spMain.bibleChapterCollapsed = bibleWidget->isChapterCollapsed();
     mySettings.spMain.songSplitter = songWidget->getSplitterState();
 
-    // Save window maximized state
+    // Save window position/size (includes maximized/screen info) and maximized state
+    mySettings.spMain.windowGeometry = this->saveGeometry();
     mySettings.spMain.isWindowMaximized = this->isMaximized();
 
     // save translation settings
@@ -608,6 +641,7 @@ void SoftProjector::updateSetting(GeneralSettings &g, Theme &t, SlideShowSetting
     theme.bible2.versions = mySettings.bibleSets2;
     theme.bible3.versions = mySettings.bibleSets3;
     theme.bible4.versions = mySettings.bibleSets4;
+    applyAppFonts();
     pds1->setNdiOutputEnabled(mySettings.general.ndiOutputEnabled);
     pds2->setNdiOutputEnabled(mySettings.general.ndiOutputEnabled);
     pds3->setNdiOutputEnabled(mySettings.general.ndiOutputEnabled);
@@ -629,6 +663,8 @@ void SoftProjector::applySetting(GeneralSettings &g, Theme &t, SlideShowSettings
     bibleWidget->setHiddenSplitterState(mySettings.spMain.bibleHiddenSplitter);
     bibleWidget->setShownSplitterState(mySettings.spMain.bibleShowSplitter);
     bibleWidget->setBookSplitterState(mySettings.spMain.bibleBookSplitter);
+    bibleWidget->setChapterPaneState(mySettings.spMain.bibleChapterColumns,
+                                     mySettings.spMain.bibleChapterCollapsed);
     songWidget->setSplitterState(mySettings.spMain.songSplitter);
 
     // Apply window maximized
@@ -640,7 +676,6 @@ void SoftProjector::applySetting(GeneralSettings &g, Theme &t, SlideShowSettings
     QString splocale;
     for (int i(0); i < la.count(); ++i)
     {
-    applyAppFonts();
         if (la.at(i)->data().toString() == mySettings.spMain.uiTranslation)
         {
             if (i < la.count())
@@ -1934,37 +1969,6 @@ void SoftProjector::switchLanguage(QAction *action)
     retranslateUis();
 }
 
-void SoftProjector::retranslateUis()
-{
-    qApp->removeTranslator(&translator);
-    if (cur_locale != "en")
-    {
-        translator.load("softpro_" + cur_locale + ".qm", QDir(languagePath).absolutePath());
-        // qt libs translator must be add there,
-        // but where are qt_locale.qm files?
-        qApp->installTranslator(&translator);
-    }
-
-    ui->retranslateUi(this);
-    ui->projectTab->setTabText(0, tr("Bible (F6)"));
-    ui->projectTab->setTabText(1, tr("Songs (F7)"));
-    ui->projectTab->setTabText(2, tr("Pictures"));
-    //    ui->projectTab->setTabText(3, tr("Media"));
-    ui->projectTab->setTabText(3, tr("Announcements (F8)"));
-    updateEditActions();
-    songWidget->retranslateUis();
-    editWidget->retranslateUis();
-}
-
-void SoftProjector::on_actionSong_Counter_triggered()
-{
-    SongCounter *songCounter;
-    songCounter = new SongCounter(this, cur_locale);
-    songCounter->exec();
-    delete songCounter;
-}
-
-void SoftProjector::updateWindowText()
 void SoftProjector::retranslateFontActions()
 {
     actionFontIncrease->setText(tr("Increase Font Size"));
@@ -2026,6 +2030,38 @@ void SoftProjector::applyAppFonts()
         w->setFont(paneFont);
 }
 
+void SoftProjector::retranslateUis()
+{
+    qApp->removeTranslator(&translator);
+    if (cur_locale != "en")
+    {
+        translator.load("softpro_" + cur_locale + ".qm", QDir(languagePath).absolutePath());
+        // qt libs translator must be add there,
+        // but where are qt_locale.qm files?
+        qApp->installTranslator(&translator);
+    }
+
+    ui->retranslateUi(this);
+    retranslateFontActions();
+    ui->projectTab->setTabText(0, tr("Bible (F6)"));
+    ui->projectTab->setTabText(1, tr("Songs (F7)"));
+    ui->projectTab->setTabText(2, tr("Pictures"));
+    //    ui->projectTab->setTabText(3, tr("Media"));
+    ui->projectTab->setTabText(3, tr("Announcements (F8)"));
+    updateEditActions();
+    songWidget->retranslateUis();
+    editWidget->retranslateUis();
+}
+
+void SoftProjector::on_actionSong_Counter_triggered()
+{
+    SongCounter *songCounter;
+    songCounter = new SongCounter(this, cur_locale);
+    songCounter->exec();
+    delete songCounter;
+}
+
+void SoftProjector::updateWindowText()
 {
     QFileInfo fi(schedule_file_path);
     QString file = fi.fileName();
@@ -2038,7 +2074,6 @@ void SoftProjector::applyAppFonts()
         else
             this->setWindowTitle(file + "* - SoftProjector " + version_string);
     }
-    retranslateFontActions();
     else
     {
         this->setWindowTitle("SoftProjector " + version_string);
