@@ -418,6 +418,7 @@ void Bible::addSearchResult(const BibleVerse &bv, QList<BibleSearch> &bsl)
 void Bible::loadOperatorBible()
 {
     operatorBible.clear();
+    verseIndex.clear();
     BibleVerse bv;
     QSqlQuery sq;
     sq.exec("SELECT verse_id, book, chapter, verse, verse_text FROM BibleVerse WHERE bible_id = '"+bibleId+"'");
@@ -428,6 +429,33 @@ void Bible::loadOperatorBible()
         bv.chapter = sq.value(2).toInt();
         bv.verseNumber = sq.value(3).toInt();
         bv.verseText = sq.value(4).toString().trimmed();
+        verseIndex.insert(bv.verseId, operatorBible.count());
         operatorBible.append(bv);
     }
+}
+
+QStringList Bible::getVersesForIdGroups(const QStringList &idGroups) const
+{
+    QStringList out;
+    for (const QString &group : idGroups)
+    {
+        QString text;
+        int number = 0;
+        const QStringList ids = group.split(",", Qt::SkipEmptyParts);
+        for (const QString &id : ids)
+        {
+            const auto it = verseIndex.constFind(id.trimmed());
+            if (it == verseIndex.constEnd())
+                continue;
+            const BibleVerse &bv = operatorBible.at(it.value());
+            if (number == 0)
+                number = bv.verseNumber;
+            if (!text.isEmpty())
+                text = text.simplified() + " ";
+            text += bv.verseText;
+        }
+        // A verse missing from this version keeps an empty placeholder so rows stay aligned
+        out << (number ? QString::number(number) + ". " + text : QString::fromUtf8("\xE2\x80\x94"));
+    }
+    return out;
 }

@@ -46,6 +46,12 @@ public:
     QStringList currentChapterList;
 
     int getCurrentChapter();
+    Bible bible2;   // secondary (side by side) Bible, operator view only
+
+    QString getSecondaryBibleId() const;
+    void setSecondaryBible(const QString &id);
+    bool isSecondaryCollapsed() const { return secondaryCollapsed; }
+    void setSecondaryCollapsed(bool collapsed);
 
 public slots:
     QByteArray getHiddenSplitterState();
@@ -94,8 +100,19 @@ private slots:
     void on_listBook_currentTextChanged(QString currentText);
     void addToHistory();
     void on_btnChapterToggle_clicked();
+    void on_btnSwapBibles_clicked();
+    void on_btnSecondaryToggle_clicked();
+    void onSecondaryBibleChanged(int index);
 
 private:
+    bool secondaryActive = false;      // a version is chosen and the section is not collapsed
+    bool secondaryCollapsed = false;
+    bool syncingPreview = false;
+    void populateSecondaryCombo();
+    void applySecondary();
+    void refreshSecondaryPreview();
+    void syncSecondarySelection();
+    void updateMainBibleLabel();
     bool inChapterLayout = false;
     void applyChapterPaneLayout();
     void rebuildChapterList(bool keepSelection);

@@ -345,6 +345,8 @@ public:
     QByteArray bibleBookSplitter;
     int bibleChapterColumns;
     bool bibleChapterCollapsed;
+    QString bibleSecondaryId;   // "none" or a BibleVersions id
+    bool bibleSecondaryCollapsed;
     QByteArray windowGeometry;
     bool isWindowMaximized;
     QString uiTranslation;

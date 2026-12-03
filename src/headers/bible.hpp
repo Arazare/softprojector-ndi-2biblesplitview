@@ -102,9 +102,14 @@ public slots:
     void setBiblesId(QString& id);
     QString getBibleName();
     void loadOperatorBible();
+    QString getBibleId() const { return bibleId; }
+    // For each main-Bible preview row (one or more comma separated verse ids), return the
+    // matching "N. text" line from this Bible, so rows line up across versions.
+    QStringList getVersesForIdGroups(const QStringList &idGroups) const;
 private:
     QString bibleId;
     QList<BibleVerse> operatorBible;
+    QHash<QString, int> verseIndex; // verse_id -> index in operatorBible
     void retrieveBooks();
 private slots:
     void addSearchResult(const BibleVerse &bv,QList<BibleSearch> &bsl);

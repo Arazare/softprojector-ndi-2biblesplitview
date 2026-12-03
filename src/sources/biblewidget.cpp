@@ -91,6 +91,188 @@ BibleWidget::BibleWidget(QWidget *parent) :
     ui->listChapterNum->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOn);
     ui->listChapterNum->installEventFilter(this);
     applyChapterPaneLayout();
+
+    // Secondary Bible: second preview list that mirrors the main one row by row
+    ui->preview_splitter->setStretchFactor(0, 1);
+    ui->preview_splitter->setStretchFactor(1, 1);
+    connect(ui->comboSecondaryBible, &QComboBox::currentIndexChanged,
+            this, &BibleWidget::onSecondaryBibleChanged);
+    connect(ui->chapter_preview_list, &QListWidget::itemSelectionChanged,
+            this, [this]() { syncSecondarySelection(); });
+    connect(ui->chapter_preview_list, &QListWidget::currentRowChanged,
+            this, [this](int) { syncSecondarySelection(); });
+    connect(ui->secondary_preview_list, &QListWidget::itemClicked, this, [this](QListWidgetItem *item) {
+        if (!syncingPreview)
+            ui->chapter_preview_list->setCurrentRow(ui->secondary_preview_list->row(item));
+    });
+    connect(ui->secondary_preview_list, &QListWidget::itemDoubleClicked, this, [this](QListWidgetItem *item) {
+        ui->chapter_preview_list->setCurrentRow(ui->secondary_preview_list->row(item));
+        sendToProjector(true);
+    });
+    // The version list is filled in setSettings(), once the database is available
+    ui->comboSecondaryBible->addItem(tr("None"), QStringLiteral("none"));
+}
+
+QString BibleWidget::getSecondaryBibleId() const
+{
+    const QString id = ui->comboSecondaryBible->currentData().toString();
+    return id.isEmpty() ? QStringLiteral("none") : id;
+}
+
+void BibleWidget::setSecondaryBible(const QString &id)
+{
+    int idx = ui->comboSecondaryBible->findData(id);
+    ui->comboSecondaryBible->setCurrentIndex(idx < 0 ? 0 : idx);   // signals applySecondary()
+}
+
+void BibleWidget::setSecondaryCollapsed(bool collapsed)
+{
+    secondaryCollapsed = collapsed;
+    applySecondary();
+}
+
+void BibleWidget::on_btnSecondaryToggle_clicked()
+{
+    setSecondaryCollapsed(!secondaryCollapsed);
+}
+
+void BibleWidget::populateSecondaryCombo()
+{
+    const QString keep = getSecondaryBibleId();
+    {
+        QSignalBlocker blocker(ui->comboSecondaryBible);
+        ui->comboSecondaryBible->clear();
+        ui->comboSecondaryBible->addItem(tr("None"), QStringLiteral("none"));
+        QSqlQuery sq;
+        sq.exec("SELECT bible_name, id FROM BibleVersions");
+        while (sq.next())
+            ui->comboSecondaryBible->addItem(sq.value(0).toString().trimmed(), sq.value(1).toString());
+        const int idx = ui->comboSecondaryBible->findData(keep);
+        ui->comboSecondaryBible->setCurrentIndex(idx < 0 ? 0 : idx);
+    }
+    applySecondary();
+}
+
+void BibleWidget::onSecondaryBibleChanged(int)
+{
+    applySecondary();
+}
+
+void BibleWidget::applySecondary()
+{
+    const QString id = getSecondaryBibleId();
+    // Collapsed hides the controls and the split view; the secondary Bible is not kept in sync
+    secondaryActive = (id != "none") && !secondaryCollapsed;
+    ui->lblMainBible->setVisible(!secondaryCollapsed);
+    ui->btnSwapBibles->setVisible(!secondaryCollapsed);
+    ui->comboSecondaryBible->setVisible(!secondaryCollapsed);
+    ui->btnSecondaryToggle->setText(secondaryCollapsed ? ">" : "<");
+    // When collapsed, an expanding spacer keeps Go Live at the right edge
+    ui->horizontalSpacerSecondary->changeSize(0, 0,
+            secondaryCollapsed ? QSizePolicy::Expanding : QSizePolicy::Minimum, QSizePolicy::Minimum);
+    ui->horizontalLayout->invalidate();
+    ui->secondary_preview_list->setVisible(secondaryActive);
+    ui->btnSwapBibles->setEnabled(secondaryActive);
+    if (secondaryActive) {
+        if (bible2.getBibleId() != id) {
+            QString idCopy = id;
+            bible2.setBiblesId(idCopy);
+            bible2.loadOperatorBible();
+        }
+    } else if (id == "none") {
+        bible2 = Bible();   // when merely collapsed, keep the loaded version for a quick re-expand
+    }
+    refreshSecondaryPreview();
+}
+
+void BibleWidget::refreshSecondaryPreview()
+{
+    ui->secondary_preview_list->clear();
+    if (!secondaryActive)
+        return;
+    ui->secondary_preview_list->addItems(bible2.getVersesForIdGroups(bible.previewIdList));
+    syncSecondarySelection();
+}
+
+void BibleWidget::syncSecondarySelection()
+{
+    if (!secondaryActive || syncingPreview)
+        return;
+    syncingPreview = true;
+    QListWidget *m = ui->chapter_preview_list;
+    QListWidget *s = ui->secondary_preview_list;
+    s->clearSelection();
+    for (int i = 0; i < m->count() && i < s->count(); ++i)
+        if (m->item(i)->isSelected())
+            s->item(i)->setSelected(true);
+    const int cur = m->currentRow();
+    if (cur >= 0 && cur < s->count()) {
+        s->setCurrentRow(cur, QItemSelectionModel::NoUpdate);
+        s->scrollToItem(s->item(cur));
+    }
+    syncingPreview = false;
+}
+
+void BibleWidget::updateMainBibleLabel()
+{
+    const QString name = bible.getBibleName();
+    ui->lblMainBible->setText(tr("Main: %1").arg(name));
+    ui->lblMainBible->setToolTip(name);
+}
+
+void BibleWidget::on_btnSwapBibles_clicked()
+{
+    if (!secondaryActive)
+        return;
+
+    // Remember the position by book id (stable across versions), chapter and selected rows
+    QString bookId;
+    int chapter = 0;
+    QList<int> rows;
+    if (ui->listBook->currentItem() && ui->listChapterNum->currentItem()) {
+        bookId = bible.books.at(bible.getCurrentBookRow(getCurrentBook())).bookId;
+        chapter = getCurrentChapter();
+        for (int i = 0; i < ui->chapter_preview_list->count(); ++i)
+            if (ui->chapter_preview_list->item(i)->isSelected())
+                rows << i;
+    }
+
+    const QString oldMain = mySettings.operatorBible;
+    mySettings.operatorBible = getSecondaryBibleId();
+    std::swap(bible, bible2);   // implicitly shared data: no database reload
+    currentBook.clear();
+    currentChapter = 0;
+    {
+        QSignalBlocker blocker(ui->comboSecondaryBible);
+        const int idx = ui->comboSecondaryBible->findData(oldMain);
+        ui->comboSecondaryBible->setCurrentIndex(idx < 0 ? 0 : idx);
+    }
+
+    // Search results and the book filter belong to the previous main version
+    search_results.clear();
+    ui->search_results_list->clear();
+    {
+        QSignalBlocker blocker(ui->lineEditBook);
+        ui->lineEditBook->clear();
+    }
+    populateBookList(bible.getBooks());
+    updateMainBibleLabel();
+
+    // Restore the position in the new main version
+    int bookRow = -1;
+    for (int i = 0; i < bible.books.count(); ++i)
+        if (bible.books.at(i).bookId == bookId) { bookRow = i; break; }
+    if (bookRow < 0)
+        return;
+    ui->listBook->setCurrentRow(bookRow);
+    if (chapter >= 1 && chapter <= chapterTotal)
+        selectChapter(chapter);
+    if (!rows.isEmpty() && rows.first() < ui->chapter_preview_list->count()) {
+        ui->chapter_preview_list->setCurrentRow(rows.first());
+        for (int r : rows)
+            if (r < ui->chapter_preview_list->count())
+                ui->chapter_preview_list->item(r)->setSelected(true);
+    }
 }
 
 void BibleWidget::setChapterPaneState(int columns, bool collapsed)
@@ -256,7 +438,9 @@ void BibleWidget::setSettings(BibleVersionSettings &sets)
 {
     QString initial_bible = mySettings.operatorBible;
     mySettings = sets;
+    populateSecondaryCombo();   // version list may have changed (added/deleted Bibles)
     loadBibles(initial_bible);
+    updateMainBibleLabel();
 }
 
 void BibleWidget::loadBibles(QString initialId)
@@ -344,6 +528,7 @@ void BibleWidget::on_listChapterNum_currentTextChanged(QString currentText)
 
         ui->chapter_preview_list->clear();
         ui->chapter_preview_list->addItems(currentChapterList);
+        refreshSecondaryPreview();   // before the row is selected so the selection is mirrored
         ui->chapter_ef->setText(currentText);
         verse_validator->setTop(ui->chapter_preview_list->count());
         ui->chapter_preview_list->setCurrentRow(0);
@@ -351,6 +536,7 @@ void BibleWidget::on_listChapterNum_currentTextChanged(QString currentText)
     else
     {
         ui->chapter_preview_list->clear();
+        ui->secondary_preview_list->clear();
     }
 }
 
