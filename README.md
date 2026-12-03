@@ -45,3 +45,9 @@ macdeployqt "<PathToAppBundle>/SoftProjector.app" -qmldir="<ProjectDirectory>/sr
 ```
 
 For universal macOS qmake builds with Qt 6, the project file sets `QMAKE_APPLE_DEVICE_ARCHS = x86_64 arm64`.
+
+<img width="2059" height="997" alt="image" src="https://github.com/user-attachments/assets/47f76f2d-0733-4c69-8c68-767cefa69b73" />
+
+<img width="844" height="788" alt="image" src="https://github.com/user-attachments/assets/73931187-1caf-4bf3-9760-aae1d2d1ed86" />
+
+
