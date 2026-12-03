@@ -437,7 +437,7 @@ void BibleWidget::on_search_button_clicked()
         QStringList verse_list;
         int count = search_results.count();
 
-        ui->result_count_label->setText(tr("Total\nresutls:\n%1").arg(count));
+        ui->result_count_label->setText(tr("Total\nresults:\n%1").arg(count));
 
         for(int i(0);i<count;i++)
             verse_list.append(search_results.at(i).verse_text);
