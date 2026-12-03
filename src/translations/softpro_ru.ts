@@ -510,6 +510,14 @@ Copyright:</source>
         <translation>Книга:</translation>
     </message>
     <message>
+        <source>Keep</source>
+        <translation>Сохранить</translation>
+    </message>
+    <message>
+        <source>Keep the book names of the current main Bible, even after the main Bible changes or is swapped, until switched off.</source>
+        <translation>Сохранять названия книг текущей основной Библии, даже если основная Библия изменена или поменяна местами, пока функция не отключена.</translation>
+    </message>
+    <message>
         <source>Current Chapter</source>
         <translation>Выбранной главе</translation>
     </message>

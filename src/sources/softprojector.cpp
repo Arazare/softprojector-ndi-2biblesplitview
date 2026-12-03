@@ -612,6 +612,7 @@ void SoftProjector::saveSettings()
     mySettings.spMain.bibleChapterColumns = bibleWidget->getChapterColumns();
     mySettings.spMain.bibleChapterCollapsed = bibleWidget->isChapterCollapsed();
     mySettings.spMain.bibleSecondaryCollapsed = bibleWidget->isSecondaryCollapsed();
+    mySettings.spMain.bibleKeepNamingId = bibleWidget->getKeptNamingId();
     mySettings.spMain.songSplitter = songWidget->getSplitterState();
 
     // Save window position/size (includes maximized/screen info) and maximized state
@@ -681,6 +682,7 @@ void SoftProjector::applySetting(GeneralSettings &g, Theme &t, SlideShowSettings
     bibleWidget->setChapterPaneState(mySettings.spMain.bibleChapterColumns,
                                      mySettings.spMain.bibleChapterCollapsed);
     bibleWidget->setSecondaryCollapsed(mySettings.spMain.bibleSecondaryCollapsed);
+    bibleWidget->setKeptNamingId(mySettings.spMain.bibleKeepNamingId);
     songWidget->setSplitterState(mySettings.spMain.songSplitter);
 
     // Apply window maximized

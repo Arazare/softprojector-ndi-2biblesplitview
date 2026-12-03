@@ -519,7 +519,8 @@ void BibleWidget::populateBookList(const QStringList &books)
 
     for (int i = 0; i < books.count(); ++i)
     {
-        QListWidgetItem *item = new QListWidgetItem(books.at(i));
+        QListWidgetItem *item = new QListWidgetItem(displayBookName(books.at(i)));
+        item->setData(Qt::UserRole, books.at(i));   // main Bible name: used for all lookups
         if (isRussianWisdomBook(books.at(i)))
         {
             item->setBackground(QBrush(bronzeBackground));
@@ -534,8 +535,64 @@ void BibleWidget::populateBookList(const QStringList &books)
     }
 }
 
-void BibleWidget::on_listBook_currentTextChanged(QString currentText)
+QString BibleWidget::displayBookName(const QString &mainName)
 {
+    // Keep ON: names stay as they were in the Bible that was main when Keep was switched on
+    if (keptNames.isEmpty() || bible.books.isEmpty())
+        return mainName;
+    const QString bookId = bible.books.at(bible.getCurrentBookRow(mainName)).bookId;
+    return keptNames.value(bookId, mainName);
+}
+
+void BibleWidget::setKeptNamingId(const QString &id)
+{
+    keptNames.clear();
+    keptNamingId = "none";
+    if (!id.isEmpty() && id != "none") {
+        Bible snapshot;
+        if (id == bible.getBibleId()) {
+            snapshot = bible;
+        } else {
+            QString idCopy = id;
+            snapshot.setBiblesId(idCopy);
+            snapshot.loadOperatorBible();
+        }
+        for (const BibleBook &b : snapshot.books)
+            if (!b.book.trimmed().isEmpty())
+                keptNames.insert(b.bookId, b.book);
+        if (!keptNames.isEmpty())
+            keptNamingId = id;
+    }
+    refreshBookNaming();
+}
+
+void BibleWidget::on_btnBookNaming_clicked()
+{
+    setKeptNamingId(ui->btnBookNaming->isChecked() ? bible.getBibleId() : QString("none"));
+}
+
+void BibleWidget::refreshBookNaming()
+{
+    QSignalBlocker buttonBlocker(ui->btnBookNaming);
+    ui->btnBookNaming->setChecked(keptNamingId != "none");
+    // Rebuild the (filtered) list with the new names, keeping the selected book
+    const QString keep = ui->listBook->currentItem() ? getCurrentBook() : QString();
+    {
+        QSignalBlocker blocker(ui->listBook);
+        ui->listBook->clear();
+        on_lineEditBook_textChanged(ui->lineEditBook->text());
+    }
+    // The blocker suppressed selection signals; reselect so chapters/preview stay in sync
+    int row = 0;
+    for (int i = 0; i < ui->listBook->count(); ++i)
+        if (ui->listBook->item(i)->data(Qt::UserRole).toString() == keep) { row = i; break; }
+    ui->listBook->setCurrentRow(-1);
+    ui->listBook->setCurrentRow(row);
+}
+
+void BibleWidget::on_listBook_currentTextChanged(QString)
+{
+    const QString currentText = ui->listBook->currentItem() ? getCurrentBook() : QString();
     int s = ui->listBook->currentRow();
     if( s != -1 )
     {
@@ -584,7 +641,7 @@ void BibleWidget::on_listChapterNum_currentTextChanged(QString currentText)
 
 QString BibleWidget::getCurrentBook()
 {
-    return ui->listBook->currentItem()->text();
+    return ui->listBook->currentItem()->data(Qt::UserRole).toString();
 }
 
 int BibleWidget::getCurrentChapter()
@@ -689,6 +746,9 @@ void BibleWidget::on_lineEditBook_textChanged(QString text)
     {
         // Show only the bible books that match the filter
         QStringList filtered_books;
+        QStringList disp_books;
+        for (const QString &b : all_books)
+            disp_books.append(displayBookName(b));
         if( text.at(0).isDigit() )
         {
             // First character of filter text is a number. Special search, where the
@@ -700,19 +760,23 @@ void BibleWidget::on_lineEditBook_textChanged(QString text)
             name_str = name_str.trimmed();
             for(int i=0; i<all_books.count(); i++)
             {
-                QString book = all_books.at(i);
-                QStringList book_words = book.split(" ");
+                QStringList book_words = disp_books.at(i).split(" ");
 
                 if( ! book_words.at(0).startsWith(num_str) )
                     continue;
-                if( !book_words.at(1).startsWith(name_str, Qt::CaseInsensitive) )
+                if( book_words.count() < 2 || !book_words.at(1).startsWith(name_str, Qt::CaseInsensitive) )
                     continue;
 
-                filtered_books.append(book);
+                filtered_books.append(all_books.at(i));
             }
         }
         else
-            filtered_books = all_books.filter(text, Qt::CaseInsensitive);
+        {
+            for (int i = 0; i < all_books.count(); ++i)
+                if (disp_books.at(i).contains(text, Qt::CaseInsensitive)
+                        || all_books.at(i).contains(text, Qt::CaseInsensitive))
+                    filtered_books.append(all_books.at(i));
+        }
 
         if( ui->listBook->count() != filtered_books.count() )
         {
@@ -808,10 +872,10 @@ void BibleWidget::on_search_button_clicked()
         search_results = bible.searchBible((type == 4),rx);
     else if(range == 1) // Search current book only
         search_results = bible.searchBible((type == 4),rx,
-                                           bible.books.at(bible.getCurrentBookRow(ui->listBook->currentItem()->text())).bookId.toInt());
+                                           bible.books.at(bible.getCurrentBookRow(getCurrentBook())).bookId.toInt());
     else if (range == 2) // Search current chapter only
         search_results = bible.searchBible((type == 4),rx,
-                                           bible.books.at(bible.getCurrentBookRow(ui->listBook->currentItem()->text())).bookId.toInt(),
+                                           bible.books.at(bible.getCurrentBookRow(getCurrentBook())).bookId.toInt(),
                                            ui->listChapterNum->currentItem()->text().toInt());
 
     ui->search_results_list->clear();

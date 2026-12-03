@@ -350,6 +350,7 @@ public:
     int bibleChapterColumns;
     bool bibleChapterCollapsed;
     bool bibleSecondaryCollapsed;
+    QString bibleKeepNamingId;   // "none" = Keep off
     QByteArray windowGeometry;
     bool isWindowMaximized;
     QString uiTranslation;

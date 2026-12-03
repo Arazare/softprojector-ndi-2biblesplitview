@@ -51,6 +51,8 @@ public:
     QString getSecondaryBibleId() const;
     bool isSecondaryCollapsed() const { return secondaryCollapsed; }
     void setSecondaryCollapsed(bool collapsed);
+    QString getKeptNamingId() const { return keptNamingId; }   // "none" when Keep is off
+    void setKeptNamingId(const QString &id);
 
 public slots:
     QByteArray getHiddenSplitterState();
@@ -104,8 +106,13 @@ private slots:
     void on_btnSwapBibles_clicked();
     void on_btnSecondaryToggle_clicked();
     void onSecondaryBibleChanged(int index);
+    void on_btnBookNaming_clicked();
 
 private:
+    QString keptNamingId = "none";        // Bible whose book names are kept (Keep ON)
+    QHash<QString, QString> keptNames;    // bookId -> kept name
+    QString displayBookName(const QString &mainName);
+    void refreshBookNaming();
     bool secondaryActive = false;      // a version is chosen and the section is not collapsed
     bool secondaryCollapsed = false;
     bool syncingPreview = false;

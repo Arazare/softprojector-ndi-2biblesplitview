@@ -768,6 +768,7 @@ SpSettings::SpSettings()
     bibleChapterColumns = 1;
     bibleChapterCollapsed = false;
     bibleSecondaryCollapsed = false;
+    bibleKeepNamingId = "none";
     uiTranslation = "en";
 }
 
@@ -894,6 +895,8 @@ void Settings::loadSettings()
                     spMain.bibleChapterCollapsed = (v=="true");
                 else if(n=="bibleSecondaryCollapsed")
                     spMain.bibleSecondaryCollapsed = (v=="true");
+                else if(n=="bibleKeepNamingId")
+                    spMain.bibleKeepNamingId = v.isEmpty() ? QString("none") : v;
                 else if(n=="songSplitter")
                     spMain.songSplitter = QByteArray::fromHex(v.toUtf8());
                 else if(n=="windowGeometry")
@@ -1065,6 +1068,7 @@ void Settings::saveSettings()
     spset += "\nbibleChapterColumns = " + QString::number(spMain.bibleChapterColumns);
     spset += "\nbibleChapterCollapsed = " + QString(spMain.bibleChapterCollapsed ? "true" : "false");
     spset += "\nbibleSecondaryCollapsed = " + QString(spMain.bibleSecondaryCollapsed ? "true" : "false");
+    spset += "\nbibleKeepNamingId = " + spMain.bibleKeepNamingId;
     spset += "\nsongSplitter = " + spMain.songSplitter.toHex();
     spset += "\nwindowGeometry = " + spMain.windowGeometry.toHex();
     spset += "\nuiTranslation = " + spMain.uiTranslation;
