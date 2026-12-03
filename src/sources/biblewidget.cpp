@@ -30,7 +30,13 @@ bool isRussianWisdomBook(const QString &book)
             || normalized == QString::fromUtf8("Псалтирь")
             || normalized == QString::fromUtf8("Притчи")
             || normalized == QString::fromUtf8("Екклесиаст")
-            || normalized == QString::fromUtf8("Песни Песней");
+            || normalized == QString::fromUtf8("Песни Песней")
+            || normalized.compare("Psalm", Qt::CaseInsensitive) == 0
+            || normalized.compare("Psalms", Qt::CaseInsensitive) == 0
+            || normalized.compare("Proverbs", Qt::CaseInsensitive) == 0
+            || normalized.compare("Ecclesiastes", Qt::CaseInsensitive) == 0
+            || normalized.compare("Song of Solomon", Qt::CaseInsensitive) == 0
+            || normalized.compare("Song of Songs", Qt::CaseInsensitive) == 0;
 }
 
 bool isRussianGospelBook(const QString &book)
@@ -39,7 +45,11 @@ bool isRussianGospelBook(const QString &book)
     return normalized == QString::fromUtf8("От Матфея")
             || normalized == QString::fromUtf8("От Марка")
             || normalized == QString::fromUtf8("От Луки")
-            || normalized == QString::fromUtf8("От Иоанна");
+            || normalized == QString::fromUtf8("От Иоанна")
+            || normalized.compare("Matthew", Qt::CaseInsensitive) == 0
+            || normalized.compare("Mark", Qt::CaseInsensitive) == 0
+            || normalized.compare("Luke", Qt::CaseInsensitive) == 0
+            || normalized.compare("John", Qt::CaseInsensitive) == 0;
 }
 }
 
