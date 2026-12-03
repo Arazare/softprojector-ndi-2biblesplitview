@@ -1,0 +1,53 @@
+# Compiled Object files
+*.slo
+*.lo
+*.o
+*.obj
+
+# Precompiled Headers
+*.gch
+*.pch
+
+# Compiled Dynamic libraries
+*.so
+*.dylib
+*.dll
+
+# Fortran module files
+*.mod
+*.smod
+
+# Compiled Static libraries
+*.lai
+*.la
+*.a
+*.lib
+
+# Executables
+*.exe
+*.out
+*.app
+.qmake.stash
+Makefile*
+object_script*
+softProjector.pro.user
+src/build/*
+unknownsys_build/*
+win32_build/*
+unix_build/*
+mac_build/*
+
+# macOS / build artifacts
+.DS_Store
+build-cmake-macos/
+build-macos-silicon/
+*.zip
+
+# Local build / IDE / release artifacts
+build/
+build-*/
+src/win32_build/
+.qtcreator/
+MINEWINRELEASE/
+RELEASE_WINDOWS.zip
+*.user
