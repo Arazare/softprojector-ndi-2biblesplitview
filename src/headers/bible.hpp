@@ -105,6 +105,8 @@ public slots:
     QString getBibleId() const { return bibleId; }
     // For each main-Bible preview row (one or more comma separated verse ids), return the
     // matching "N. text" line from this Bible, so rows line up across versions.
+    // Where a verse id lives in this Bible (numbering can differ, e.g. Psalm 59 vs 60).
+    bool locateVerse(const QString &verseId, int &book, int &chapter, int &verse) const;
     QStringList getVersesForIdGroups(const QStringList &idGroups) const;
 private:
     QString bibleId;

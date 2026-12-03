@@ -434,6 +434,18 @@ void Bible::loadOperatorBible()
     }
 }
 
+bool Bible::locateVerse(const QString &verseId, int &book, int &chapter, int &verse) const
+{
+    const auto it = verseIndex.constFind(verseId.trimmed());
+    if (it == verseIndex.constEnd())
+        return false;
+    const BibleVerse &bv = operatorBible.at(it.value());
+    book = bv.book;
+    chapter = bv.chapter;
+    verse = bv.verseNumber;
+    return true;
+}
+
 QStringList Bible::getVersesForIdGroups(const QStringList &idGroups) const
 {
     QStringList out;

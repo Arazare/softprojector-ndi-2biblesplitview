@@ -229,12 +229,18 @@ void BibleWidget::on_btnSwapBibles_clicked()
     QString bookId;
     int chapter = 0;
     QList<int> rows;
+    QStringList verseIds;   // first verse id of each selected row, to relocate by id
     if (ui->listBook->currentItem() && ui->listChapterNum->currentItem()) {
         bookId = bible.books.at(bible.getCurrentBookRow(getCurrentBook())).bookId;
         chapter = getCurrentChapter();
         for (int i = 0; i < ui->chapter_preview_list->count(); ++i)
             if (ui->chapter_preview_list->item(i)->isSelected())
                 rows << i;
+        if (rows.isEmpty() && ui->chapter_preview_list->currentRow() >= 0)
+            rows << ui->chapter_preview_list->currentRow();
+        for (int r : rows)
+            if (r < bible.previewIdList.count())
+                verseIds << bible.previewIdList.at(r).split(",").first();
     }
 
     const QString oldMain = mySettings.operatorBible;
@@ -258,7 +264,18 @@ void BibleWidget::on_btnSwapBibles_clicked()
     populateBookList(bible.getBooks());
     updateMainBibleLabel();
 
-    // Restore the position in the new main version
+    // Restore the position in the new main version. Locate the verse by its id, so versions
+    // that number chapters differently (e.g. Psalm 59 -> 60) land on the same verse; when
+    // the numbering is the same this resolves to the same chapter. Falls back to the old
+    // book/chapter/rows if the id is not present in the new version.
+    int locBook = 0, locChapter = 0, locVerse = 0;
+    const bool located = !verseIds.isEmpty()
+            && bible.locateVerse(verseIds.first(), locBook, locChapter, locVerse);
+    if (located) {
+        bookId = QString::number(locBook);
+        chapter = locChapter;
+    }
+
     int bookRow = -1;
     for (int i = 0; i < bible.books.count(); ++i)
         if (bible.books.at(i).bookId == bookId) { bookRow = i; break; }
@@ -266,7 +283,20 @@ void BibleWidget::on_btnSwapBibles_clicked()
         return;
     ui->listBook->setCurrentRow(bookRow);
     if (chapter >= 1 && chapter <= chapterTotal)
-        selectChapter(chapter);
+        selectChapter(chapter);   // also updates the chapter input box
+
+    if (located) {
+        // Rows of the new chapter that hold the same verse ids
+        rows.clear();
+        for (const QString &id : verseIds)
+            for (int i = 0; i < bible.previewIdList.count(); ++i)
+                if (bible.previewIdList.at(i).split(",").contains(id)) {
+                    if (!rows.contains(i))
+                        rows << i;
+                    break;
+                }
+        std::sort(rows.begin(), rows.end());
+    }
     if (!rows.isEmpty() && rows.first() < ui->chapter_preview_list->count()) {
         ui->chapter_preview_list->setCurrentRow(rows.first());
         for (int r : rows)
