@@ -1964,7 +1964,8 @@ void SoftProjector::createLanguageActions()
     {
         // local translator for taken original language's name
         QTranslator tmpTranslator;
-        tmpTranslator.load(agent, languageDir.absolutePath());
+        if (!tmpTranslator.load(agent, languageDir.absolutePath()))
+            qWarning() << "Failed to load translation file:" << agent;
         // this string are used for detection language' name
         // this is one of translated strings
 
@@ -2061,7 +2062,8 @@ void SoftProjector::retranslateUis()
     qApp->removeTranslator(&translator);
     if (cur_locale != "en")
     {
-        translator.load("softpro_" + cur_locale + ".qm", QDir(languagePath).absolutePath());
+        if (!translator.load("softpro_" + cur_locale + ".qm", QDir(languagePath).absolutePath()))
+            qWarning() << "Failed to load translation for locale:" << cur_locale;
         // qt libs translator must be add there,
         // but where are qt_locale.qm files?
         qApp->installTranslator(&translator);

@@ -345,7 +345,23 @@ void ManageDataDialog::importSongbook(QString path)
         }
         else if(line.startsWith("<?xml")) // XML file format
         {
-            fileXml.open(QIODevice::ReadOnly);
+            if(!fileXml.open(QIODevice::ReadOnly))
+            {
+                QString errorm = tr("Unable to open the SongBook file:\n%1").arg(fileXml.errorString());
+                if(importType == "down")
+                    progressDia->appendText(errorm);
+                else
+                {
+                    QMessageBox mb(this);
+                    mb.setWindowTitle(tr("Unable to open file"));
+                    mb.setText(errorm);
+                    mb.setIcon(QMessageBox::Critical);
+                    mb.exec();
+                }
+                setArrowCursor();
+                importModules();
+                return;
+            }
             QXmlStreamReader xml (&fileXml);
             while(!xml.atEnd())
             {
