@@ -98,6 +98,12 @@ private slots:
 private:
     bool inChapterLayout = false;
     void applyChapterPaneLayout();
+    void rebuildChapterList(bool keepSelection);
+    int chapterRows() const;
+    int chapterUsedColumns() const;
+    int chapterRowIndex(int chapter) const;
+    void selectChapter(int chapter);
+    int chapterTotal = 0;
     int chapterColumns = 1;
     bool chapterCollapsed = false;
     void populateBookList(const QStringList &books);

@@ -74,10 +74,13 @@ BibleWidget::BibleWidget(QWidget *parent) :
     colGroup->addButton(ui->btnCols4, 4);
     connect(colGroup, &QButtonGroup::idClicked, this, [this](int id) {
         chapterColumns = id;
-        applyChapterPaneLayout();
+        rebuildChapterList(true);
     });
 
-    ui->listChapterNum->setViewMode(QListView::ListMode);
+    // IconMode (not ListMode) lays items out left-to-right using each item's own size
+    // hint and wraps at the viewport width, which gives per-column widths.
+    // setViewMode() resets flow/movement/wrapping, so it must come first.
+    ui->listChapterNum->setViewMode(QListView::IconMode);
     ui->listChapterNum->setFlow(QListView::LeftToRight);
     ui->listChapterNum->setWrapping(true);
     ui->listChapterNum->setResizeMode(QListView::Adjust);
@@ -99,7 +102,7 @@ void BibleWidget::setChapterPaneState(int columns, bool collapsed)
                 chapterColumns == 2 ? (QObject*)ui->btnCols2 :
                 chapterColumns == 3 ? (QObject*)ui->btnCols3 : (QObject*)ui->btnCols4))
         btn->setChecked(true);
-    applyChapterPaneLayout();
+    rebuildChapterList(true);
 }
 
 void BibleWidget::applyChapterPaneLayout()
@@ -114,33 +117,99 @@ void BibleWidget::applyChapterPaneLayout()
     const QFontMetrics fm(list->font());
     const int pad = 2 * (list->style()->pixelMetric(QStyle::PM_FocusFrameHMargin, nullptr, list) + 1) + 6;
     const int rowH = fm.height() + 6;
-    const int count = list->count();
+    const int rows = chapterRows();
+    const int cols = qMax(1, chapterUsedColumns());
 
-    QVector<int> colW(chapterColumns, 0);
-    for (int c = 0; c < chapterColumns && c < count; ++c) {
-        const int last = c + ((count - 1 - c) / chapterColumns) * chapterColumns;
-        colW[c] = fm.horizontalAdvance(list->item(last)->text()) + pad;
+    // Chapters run down each column (1..rows in column 1, then the next column).
+    QVector<int> colW(cols, 0);
+    for (int c = 0; c < cols && c * rows < chapterTotal; ++c) {
+        const int last = qMin((c + 1) * rows, chapterTotal);
+        colW[c] = fm.horizontalAdvance(QString::number(last)) + pad;
     }
-    for (int i = 0; i < count; ++i)
-        list->item(i)->setSizeHint(QSize(colW[i % chapterColumns], rowH));
+    for (int k = 0; k < list->count(); ++k)
+        list->item(k)->setSizeHint(QSize(colW[k % cols], rowH));
 
     int sum = 0;
     for (int w : colW)
         sum += w;
     if (sum == 0)   // no chapters loaded yet
         sum = fm.horizontalAdvance(QStringLiteral("00")) + pad;
-    const int total = sum
-            + list->verticalScrollBar()->sizeHint().width()
-            + list->frameWidth() * 2;
+    // Viewport must be at least as wide as the columns or the last column wraps away
+    // (leaving an empty column). Use the real frame+scrollbar width once the list is
+    // laid out; a small slack (less than any column) absorbs rounding.
+    QScrollBar *vbar = list->verticalScrollBar();
+    int sbW = vbar->sizeHint().width();
+    if (list->isVisible() && vbar->isVisible())
+        sbW = qMax(sbW, vbar->width());   // real width, independent of the list's own width
+    sbW = qMax(sbW, list->style()->pixelMetric(QStyle::PM_ScrollBarExtent, nullptr, vbar));
+    const int chrome = sbW + list->frameWidth() * 2;
+    const int total = sum + 3 + chrome;
     ui->listChapterNum->setFixedWidth(total);
     ui->chapter_ef->setFixedWidth(total);
     ui->lblChapter->setFixedWidth(total);
 
-    ui->lblChapter->setVisible(!chapterCollapsed);
-    ui->chapter_ef->setVisible(!chapterCollapsed);
-    ui->listChapterNum->setVisible(!chapterCollapsed);
+    // The toggle hides only the column-count controls; the Chapter pane stays visible
+    ui->lblChapterCols->setVisible(!chapterCollapsed);
+    ui->btnCols1->setVisible(!chapterCollapsed);
+    ui->btnCols2->setVisible(!chapterCollapsed);
+    ui->btnCols3->setVisible(!chapterCollapsed);
+    ui->btnCols4->setVisible(!chapterCollapsed);
     ui->btnChapterToggle->setText(chapterCollapsed ? ">" : "<");
     inChapterLayout = false;
+}
+
+int BibleWidget::chapterRows() const
+{
+    return chapterTotal > 0 ? (chapterTotal + chapterColumns - 1) / chapterColumns : 0;
+}
+
+int BibleWidget::chapterUsedColumns() const
+{
+    // Columns that actually hold chapters (e.g. 5 chapters in 4 columns -> 3 columns of 2 rows),
+    // so no empty trailing column is shown
+    const int rows = chapterRows();
+    return rows > 0 ? (chapterTotal + rows - 1) / rows : 0;
+}
+
+int BibleWidget::chapterRowIndex(int chapter) const
+{
+    // The list wraps row by row, so map chapter (column-major) to its list index
+    const int rows = chapterRows();
+    return ((chapter - 1) % rows) * chapterUsedColumns() + (chapter - 1) / rows;
+}
+
+void BibleWidget::selectChapter(int chapter)
+{
+    if (chapter >= 1 && chapter <= chapterTotal)
+        ui->listChapterNum->setCurrentRow(chapterRowIndex(chapter));
+    else
+        ui->listChapterNum->setCurrentRow(-1);
+}
+
+void BibleWidget::rebuildChapterList(bool keepSelection)
+{
+    QListWidget *list = ui->listChapterNum;
+    int current = 0;
+    if (keepSelection && list->currentItem())
+        current = list->currentItem()->text().toInt();
+
+    QSignalBlocker blocker(list);
+    list->clear();
+    const int rows = chapterRows();
+    for (int r = 0; r < rows; ++r) {
+        for (int c = 0; c < chapterUsedColumns(); ++c) {
+            const int chapter = c * rows + r + 1;
+            QListWidgetItem *item = new QListWidgetItem;
+            if (chapter <= chapterTotal)
+                item->setText(QString::number(chapter));
+            else    // empty filler cell at the bottom of the last columns
+                item->setFlags(Qt::NoItemFlags);
+            list->addItem(item);
+        }
+    }
+    applyChapterPaneLayout();
+    if (current >= 1 && current <= chapterTotal)
+        list->setCurrentRow(chapterRowIndex(current));
 }
 
 void BibleWidget::on_btnChapterToggle_clicked()
@@ -245,10 +314,8 @@ void BibleWidget::on_listBook_currentTextChanged(QString currentText)
     if( s != -1 )
     {
         int max_chapter = bible.books.at(bible.getCurrentBookRow(currentText)).chapterCount;
-        ui->listChapterNum->clear();
-        for(int i=0; i<max_chapter; ++i)
-            ui->listChapterNum->addItem(QString::number(i+1));
-        applyChapterPaneLayout();
+        chapterTotal = max_chapter;
+        rebuildChapterList(false);
         chapter_validator->setTop(max_chapter);
         if( ui->listChapterNum->currentRow() != 0 )
             ui->listChapterNum->setCurrentRow(0);
@@ -257,8 +324,8 @@ void BibleWidget::on_listBook_currentTextChanged(QString currentText)
     {
         // No bible book selected
         chapter_validator->setTop(1);
-        ui->listChapterNum->clear();
-        applyChapterPaneLayout();
+        chapterTotal = 0;
+        rebuildChapterList(false);
     }
 }
 
@@ -432,10 +499,10 @@ void BibleWidget::on_lineEditBook_textChanged(QString text)
         // a new chapter to be loaded into the preview
         ui->listBook->setCurrentRow(0);
 
-    if( chapter != 0 && chapter <= ui->listChapterNum->count() )
+    if( chapter != 0 && chapter <= chapterTotal )
     {
-        if( ui->listChapterNum->currentRow() != (chapter-1) )
-            ui->listChapterNum->setCurrentRow(chapter-1);
+        if( ui->listChapterNum->currentRow() != chapterRowIndex(chapter) )
+            selectChapter(chapter);
         if( verse != 0 && verse <= ui->chapter_preview_list->count() )
             ui->chapter_preview_list->setCurrentRow(verse-1);
     }
@@ -455,7 +522,7 @@ void BibleWidget::on_verse_ef_textChanged(QString new_string)
 void BibleWidget::on_chapter_ef_textChanged(QString new_string)
 {
     int value = new_string.toInt();
-    ui->listChapterNum->setCurrentRow(value-1);
+    selectChapter(value);
 }
 
 void BibleWidget::on_search_button_clicked()

@@ -479,7 +479,7 @@ Results</string>
                 </size>
                </property>
                <property name="toolTip">
-                <string>Collapse / show the Chapter pane</string>
+                <string>Collapse / show the Chapter column count buttons</string>
                </property>
                <property name="text">
                 <string>&lt;</string>
