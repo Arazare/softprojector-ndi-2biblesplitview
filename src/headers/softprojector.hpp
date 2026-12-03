@@ -126,6 +126,14 @@ private:
     QShortcut *shSart1;
     QShortcut *shSart2;
 
+    // App-wide UI font size actions (View menu)
+    QAction *actionFontIncrease;
+    QAction *actionFontDecrease;
+    QAction *actionFontReset;
+    void applyAppFonts();
+    void changeUiFontScale(int deltaPercent, bool reset = false);
+    void retranslateFontActions();
+
     // Pictures
     QList<SlideShowItem> pictureShowList;
 

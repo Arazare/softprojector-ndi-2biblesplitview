@@ -46,6 +46,16 @@ private:
     QStringList themes;
     QList<int> themeIdList;
 
+    // Font controls (built in code)
+    QSpinBox *spinUiFontScale;
+    QCheckBox *checkUiFontDefault;
+    QFontComboBox *comboUiFont;
+    QCheckBox *checkPaneFontSame;
+    QFontComboBox *comboPaneFont;
+    QSpinBox *spinPaneFontSize;
+    void buildFontControls();
+    void updateFontControlsEnabled();
+
 public slots:
     void setSettings(GeneralSettings settings);
     void updateSecondaryDisplayScreen();

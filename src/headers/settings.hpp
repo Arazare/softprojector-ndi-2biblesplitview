@@ -312,6 +312,12 @@ public:
     DisplayControlsSettings displayControls;
     int currentThemeId;
     bool displayOnStartUp;
+    // Operator UI fonts (never affect the projected output).
+    // uiFontScalePercent scales the UI font AND the pane text (pane base size x percent).
+    int uiFontScalePercent;     // 70..180, 100 = system default size
+    QString uiFontFamily;       // empty = system default family
+    QString paneFontFamily;     // Bible/song pane text; empty = same as UI family
+    int paneFontPointSize;      // base pt size for pane text at 100%; 0 = same as UI default size
     bool settingsChangedAll;
     bool settingsChangedMulti;
     bool settingsChangedSingle;

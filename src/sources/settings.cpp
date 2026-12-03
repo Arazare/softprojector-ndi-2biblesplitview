@@ -744,6 +744,10 @@ GeneralSettings::GeneralSettings()
     displayScreen4 = -1;
     currentThemeId = 0;
     displayOnStartUp = false;
+    uiFontScalePercent = 100;
+    uiFontFamily = "";
+    paneFontFamily = "";
+    paneFontPointSize = 0;
     settingsChangedAll = false;
     settingsChangedMulti = false;
     settingsChangedSingle = false;
@@ -828,6 +832,14 @@ void Settings::loadSettings()
                     general.transitionDurationMs = qBound(0, v.toInt(), 10000);
                 else if(n == "displayOnStartUp")
                     general.displayOnStartUp = (v=="true");
+                else if (n == "uiFontScalePercent")
+                    general.uiFontScalePercent = qBound(70, v.toInt(), 180);
+                else if (n == "uiFontFamily")
+                    general.uiFontFamily = v;
+                else if (n == "paneFontFamily")
+                    general.paneFontFamily = v;
+                else if (n == "paneFontPointSize")
+                    general.paneFontPointSize = qBound(0, v.toInt(), 72);
                 else if(n == "currentThemeId")
                     general.currentThemeId = v.toInt();
                 else if (n == "displayScreen")
@@ -1012,6 +1024,10 @@ void Settings::saveSettings()
     gset += "\ncurrentThemeId = " + QString::number(general.currentThemeId);
     gset += "\ndisplayScreen = " + QString::number(general.displayScreen);
     gset += "\ndisplayScreen2 = " + QString::number(general.displayScreen2);
+    gset += "\nuiFontScalePercent = " + QString::number(general.uiFontScalePercent);
+    gset += "\nuiFontFamily = " + general.uiFontFamily;
+    gset += "\npaneFontFamily = " + general.paneFontFamily;
+    gset += "\npaneFontPointSize = " + QString::number(general.paneFontPointSize);
     gset += "\ndisplayScreen3 = " + QString::number(general.displayScreen3);
     gset += "\ndisplayScreen4 = " + QString::number(general.displayScreen4);
     gset += "\ndcIconSize = " + QString::number(general.displayControls.buttonSize);

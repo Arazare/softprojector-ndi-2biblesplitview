@@ -35,6 +35,58 @@ GeneralSettingWidget::GeneralSettingWidget(QWidget *parent) : QWidget(parent),
                                                               ui(new Ui::GeneralSettingWidget)
 {
     ui->setupUi(this);
+    buildFontControls();
+}
+
+void GeneralSettingWidget::buildFontControls()
+{
+    QGroupBox *box = new QGroupBox(tr("Application fonts (operator screen only)"), this);
+    QGridLayout *g = new QGridLayout(box);
+
+    spinUiFontScale = new QSpinBox(box);
+    spinUiFontScale->setRange(70, 180);
+    spinUiFontScale->setSingleStep(10);
+    spinUiFontScale->setSuffix(" %");
+    spinUiFontScale->setToolTip(tr("Scales the whole operator interface and the Bible/song pane text. "
+                                   "Shortcuts: Ctrl+= increase, Ctrl+- decrease, Ctrl+0 reset. "
+                                   "Does not change the projected output."));
+    QPushButton *resetBtn = new QPushButton(tr("Reset"), box);
+    connect(resetBtn, &QPushButton::clicked, this, [this]() { spinUiFontScale->setValue(100); });
+
+    checkUiFontDefault = new QCheckBox(tr("System default"), box);
+    comboUiFont = new QFontComboBox(box);
+
+    checkPaneFontSame = new QCheckBox(tr("Same as interface font"), box);
+    comboPaneFont = new QFontComboBox(box);
+    spinPaneFontSize = new QSpinBox(box);
+    spinPaneFontSize->setRange(0, 72);
+    spinPaneFontSize->setSpecialValueText(tr("Default"));
+    spinPaneFontSize->setSuffix(" pt");
+    spinPaneFontSize->setToolTip(tr("Base size at 100 %; the interface size percentage is applied on top."));
+
+    g->addWidget(new QLabel(tr("Interface size:"), box), 0, 0);
+    g->addWidget(spinUiFontScale, 0, 1);
+    g->addWidget(resetBtn, 0, 2);
+    g->addWidget(new QLabel(tr("Interface font:"), box), 1, 0);
+    g->addWidget(comboUiFont, 1, 1);
+    g->addWidget(checkUiFontDefault, 1, 2);
+    g->addWidget(new QLabel(tr("Bible/song text font:"), box), 2, 0);
+    g->addWidget(comboPaneFont, 2, 1);
+    g->addWidget(checkPaneFontSame, 2, 2);
+    g->addWidget(new QLabel(tr("Bible/song text size:"), box), 3, 0);
+    g->addWidget(spinPaneFontSize, 3, 1);
+    g->setColumnStretch(1, 1);
+
+    connect(checkUiFontDefault, &QCheckBox::toggled, this, [this]() { updateFontControlsEnabled(); });
+    connect(checkPaneFontSame, &QCheckBox::toggled, this, [this]() { updateFontControlsEnabled(); });
+
+    ui->verticalLayout->insertWidget(0, box);
+}
+
+void GeneralSettingWidget::updateFontControlsEnabled()
+{
+    comboUiFont->setEnabled(!checkUiFontDefault->isChecked());
+    comboPaneFont->setEnabled(!checkPaneFontSame->isChecked());
 }
 
 GeneralSettingWidget::~GeneralSettingWidget()
@@ -95,6 +147,16 @@ void GeneralSettingWidget::loadSettings()
     ui->checkBoxEnableNdiOutput->setToolTip(tr("NDI output is unavailable in this build because the NDI SDK was not detected during compilation."));
 #endif
     ui->checkBoxDisplayOnStartUp->setChecked(mySettings.displayOnStartUp);
+
+    spinUiFontScale->setValue(qBound(70, mySettings.uiFontScalePercent, 180));
+    checkUiFontDefault->setChecked(mySettings.uiFontFamily.isEmpty());
+    if (!mySettings.uiFontFamily.isEmpty())
+        comboUiFont->setCurrentFont(QFont(mySettings.uiFontFamily));
+    checkPaneFontSame->setChecked(mySettings.paneFontFamily.isEmpty());
+    if (!mySettings.paneFontFamily.isEmpty())
+        comboPaneFont->setCurrentFont(QFont(mySettings.paneFontFamily));
+    spinPaneFontSize->setValue(mySettings.paneFontPointSize);
+    updateFontControlsEnabled();
 
     // Load Themes
     loadThemes();
@@ -225,6 +287,11 @@ GeneralSettings GeneralSettingWidget::getSettings()
     mySettings.customNdiOutputHeight = ui->spinBoxCustomNdiOutputHeight->value();
     mySettings.transitionDurationMs = ui->spinBoxTransitionDurationMs->value();
     mySettings.displayOnStartUp = ui->checkBoxDisplayOnStartUp->isChecked();
+
+    mySettings.uiFontScalePercent = spinUiFontScale->value();
+    mySettings.uiFontFamily = checkUiFontDefault->isChecked() ? QString() : comboUiFont->currentFont().family();
+    mySettings.paneFontFamily = checkPaneFontSame->isChecked() ? QString() : comboPaneFont->currentFont().family();
+    mySettings.paneFontPointSize = spinPaneFontSize->value();
 
     int tmx = ui->comboBoxTheme->currentIndex();
     if (tmx != -1)

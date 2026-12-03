@@ -210,6 +210,23 @@ SoftProjector::SoftProjector(QWidget *parent)
     ui->actionCloseDisplay->setShortcutContext(Qt::ApplicationShortcut);
 
     // Create action group for language slections
+    // App-wide UI font size actions (operator UI only, not the projected output)
+    actionFontIncrease = new QAction(this);
+    actionFontDecrease = new QAction(this);
+    actionFontReset = new QAction(this);
+    actionFontIncrease->setShortcuts({QKeySequence(Qt::CTRL | Qt::Key_Equal), QKeySequence(Qt::CTRL | Qt::Key_Plus)});
+    actionFontDecrease->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_Minus));
+    actionFontReset->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_0));
+    for (QAction *a : {actionFontIncrease, actionFontDecrease, actionFontReset})
+    {
+        a->setShortcutContext(Qt::ApplicationShortcut);
+        ui->menuSongs->addAction(a);
+    }
+    connect(actionFontIncrease, &QAction::triggered, this, [this]() { changeUiFontScale(10); });
+    connect(actionFontDecrease, &QAction::triggered, this, [this]() { changeUiFontScale(-10); });
+    connect(actionFontReset, &QAction::triggered, this, [this]() { changeUiFontScale(0, true); });
+    retranslateFontActions();
+
     languagePath = qApp->applicationDirPath() + QString(QDir::separator()) + "translations" + QString(QDir::separator());
     createLanguageActions();
 
@@ -621,6 +638,7 @@ void SoftProjector::applySetting(GeneralSettings &g, Theme &t, SlideShowSettings
     QString splocale;
     for (int i(0); i < la.count(); ++i)
     {
+    applyAppFonts();
         if (la.at(i)->data().toString() == mySettings.spMain.uiTranslation)
         {
             if (i < la.count())
@@ -1945,6 +1963,67 @@ void SoftProjector::on_actionSong_Counter_triggered()
 }
 
 void SoftProjector::updateWindowText()
+void SoftProjector::retranslateFontActions()
+{
+    actionFontIncrease->setText(tr("Increase Font Size"));
+    actionFontDecrease->setText(tr("Decrease Font Size"));
+    actionFontReset->setText(tr("Reset Font Size"));
+}
+
+void SoftProjector::changeUiFontScale(int deltaPercent, bool reset)
+{
+    int p = reset ? 100 : mySettings.general.uiFontScalePercent + deltaPercent;
+    p = qBound(70, p, 180);
+    if (p == mySettings.general.uiFontScalePercent)
+        return;
+    mySettings.general.uiFontScalePercent = p;
+    applyAppFonts();
+    mySettings.saveSettings();
+}
+
+// Applies the operator-UI fonts: global size scale + UI family, and the Bible/song pane font.
+// The projected output (display screens) is pinned to the original application font so it never changes.
+void SoftProjector::applyAppFonts()
+{
+    static const QFont baseFont = QApplication::font(); // system default, captured before any change
+    static const QStringList classes = {"QMenu", "QMenuBar", "QMessageBox", "QHeaderView", "QTableView", "QListView", "QComboBox"};
+
+    const GeneralSettings &g = mySettings.general;
+    const qreal scale = qBound(70, g.uiFontScalePercent, 180) / 100.0;
+
+    QFont uiFont = baseFont;
+    if (!g.uiFontFamily.isEmpty())
+        uiFont.setFamily(g.uiFontFamily);
+    uiFont.setPointSizeF(baseFont.pointSizeF() > 0 ? baseFont.pointSizeF() * scale : 9 * scale);
+
+    QFont paneFont = uiFont;
+    if (!g.paneFontFamily.isEmpty())
+        paneFont.setFamily(g.paneFontFamily);
+    if (g.paneFontPointSize > 0)
+        paneFont.setPointSizeF(g.paneFontPointSize * scale);
+
+    if (QApplication::font() != uiFont)
+    {
+        QApplication::setFont(uiFont);
+        for (const QString &c : classes)
+            QApplication::setFont(uiFont, c.toUtf8().constData());
+    }
+
+    // Keep projected output windows on the untouched base font
+    for (ProjectorDisplayScreen *pds : {pds1, pds2, pds3, pds4})
+        if (pds)
+            pds->setFont(baseFont);
+
+    // Bible / song / preview / schedule lists in the operator panes
+    QList<QWidget *> panes;
+    panes << ui->listShow << ui->listWidgetSchedule;
+    for (QListWidget *w : bibleWidget->findChildren<QListWidget *>()) panes << w;
+    for (QListWidget *w : songWidget->findChildren<QListWidget *>()) panes << w;
+    for (QTableView *w : songWidget->findChildren<QTableView *>()) panes << w;
+    for (QWidget *w : panes)
+        w->setFont(paneFont);
+}
+
 {
     QFileInfo fi(schedule_file_path);
     QString file = fi.fileName();
@@ -1957,6 +2036,7 @@ void SoftProjector::updateWindowText()
         else
             this->setWindowTitle(file + "* - SoftProjector " + version_string);
     }
+    retranslateFontActions();
     else
     {
         this->setWindowTitle("SoftProjector " + version_string);
