@@ -75,6 +75,8 @@ ProjectorDisplayScreen::ProjectorDisplayScreen(QWidget *parent) :
     ui(new Ui::ProjectorDisplayScreen)
 {
     ui->setupUi(this);
+    // Must be initialized before setSource(): the status-changed handler pushes it to QML
+    transitionDurationMs = 500;
     dispView = new QQuickView;
     dispView->setResizeMode(QQuickView::SizeRootObjectToView);
     imProvider = new SpImageProvider;

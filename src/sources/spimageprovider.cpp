@@ -26,6 +26,21 @@ SpImageProvider::SpImageProvider() :
 
 QPixmap SpImageProvider::requestPixmap(const QString &id, QSize *size, const QSize &requestedSize)
 {
+    Q_UNUSED(id);
+    Q_UNUSED(requestedSize);
+
+    if (m_pixmap.isNull())
+    {
+        // Return a transparent placeholder so QML doesn't warn before the first image is set
+        QPixmap empty(1, 1);
+        empty.fill(Qt::transparent);
+        if (size)
+            *size = empty.size();
+        return empty;
+    }
+
+    if (size)
+        *size = m_pixmap.size();
     return m_pixmap;
 }
 
