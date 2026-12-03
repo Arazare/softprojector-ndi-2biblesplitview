@@ -376,6 +376,9 @@ SoftProjector::SoftProjector(QWidget *parent)
     connect(mediaControls, SIGNAL(muted(bool)), pds1, SLOT(setVideoMuted(bool)));
     connect(mediaControls, SIGNAL(timeChanged(qint64)), this, SLOT(setVideoPosition(qint64)));
 
+    // Re-apply saved UI/pane fonts now that all widgets are in their final place
+    applyAppFonts();
+
     version_string = "2.2";
     this->setWindowTitle("SoftProjector " + version_string);
     spStartupLog("SoftProjector: constructor complete");
