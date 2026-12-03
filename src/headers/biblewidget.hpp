@@ -49,7 +49,6 @@ public:
     Bible bible2;   // secondary (side by side) Bible, operator view only
 
     QString getSecondaryBibleId() const;
-    void setSecondaryBible(const QString &id);
     bool isSecondaryCollapsed() const { return secondaryCollapsed; }
     void setSecondaryCollapsed(bool collapsed);
 
@@ -82,6 +81,8 @@ signals:
     void setWaitCursor();
     void setArrowCursor();
     void goLive(QStringList chapter_list, QString caption, QItemSelection selectItems);
+    // User changed the main/secondary versions here (swap or picker): keep Settings and projection in sync
+    void bibleVersionsChanged(QString mainId, QString secondaryId);
 
 private slots:
     void on_history_listWidget_doubleClicked(QModelIndex index);
@@ -108,7 +109,7 @@ private:
     bool secondaryActive = false;      // a version is chosen and the section is not collapsed
     bool secondaryCollapsed = false;
     bool syncingPreview = false;
-    void populateSecondaryCombo();
+    void populateSecondaryCombo(const QString &select);
     void applySecondary();
     void refreshSecondaryPreview();
     void syncSecondarySelection();

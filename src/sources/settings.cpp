@@ -767,7 +767,6 @@ SpSettings::SpSettings()
     isWindowMaximized = false;
     bibleChapterColumns = 1;
     bibleChapterCollapsed = false;
-    bibleSecondaryId = "none";
     bibleSecondaryCollapsed = false;
     uiTranslation = "en";
 }
@@ -892,8 +891,6 @@ void Settings::loadSettings()
                     spMain.bibleChapterColumns = qBound(1, v.toInt(), 4);
                 else if(n=="bibleChapterCollapsed")
                     spMain.bibleChapterCollapsed = (v=="true");
-                else if(n=="bibleSecondaryId")
-                    spMain.bibleSecondaryId = v;
                 else if(n=="bibleSecondaryCollapsed")
                     spMain.bibleSecondaryCollapsed = (v=="true");
                 else if(n=="songSplitter")
@@ -1058,7 +1055,6 @@ void Settings::saveSettings()
     spset += "\nbibleBookSplitter = " + spMain.bibleBookSplitter.toHex();
     spset += "\nbibleChapterColumns = " + QString::number(spMain.bibleChapterColumns);
     spset += "\nbibleChapterCollapsed = " + QString(spMain.bibleChapterCollapsed ? "true" : "false");
-    spset += "\nbibleSecondaryId = " + spMain.bibleSecondaryId;
     spset += "\nbibleSecondaryCollapsed = " + QString(spMain.bibleSecondaryCollapsed ? "true" : "false");
     spset += "\nsongSplitter = " + spMain.songSplitter.toHex();
     spset += "\nwindowGeometry = " + spMain.windowGeometry.toHex();

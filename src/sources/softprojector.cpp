@@ -283,6 +283,8 @@ SoftProjector::SoftProjector(QWidget *parent)
     connect(bibleWidget, SIGNAL(goLive(QStringList, QString, QItemSelection)),
             this, SLOT(setChapterList(QStringList, QString, QItemSelection)));
     connect(bibleWidget, SIGNAL(setArrowCursor()), this, SLOT(setArrowCursor()));
+    connect(bibleWidget, SIGNAL(bibleVersionsChanged(QString,QString)),
+            this, SLOT(onBibleVersionsChanged(QString,QString)));
     connect(bibleWidget, SIGNAL(setWaitCursor()), this, SLOT(setWaitCursor()));
     connect(songWidget, SIGNAL(sendSong(Song, int)), this, SLOT(setSongList(Song, int)));
     connect(songWidget, SIGNAL(setArrowCursor()), this, SLOT(setArrowCursor()));
@@ -588,6 +590,18 @@ void SoftProjector::showDisplayScreen(bool show)
     }
 }
 
+void SoftProjector::onBibleVersionsChanged(QString mainId, QString secondaryId)
+{
+    // The Bible tab's main/secondary versions drive the Settings and the projected Bibles
+    mySettings.bibleSets.primaryBible = mainId;
+    mySettings.bibleSets.secondaryBible = secondaryId;
+    mySettings.bibleSets.operatorBible = "same";
+    theme.bible.versions = mySettings.bibleSets;
+    mySettings.saveSettings();
+    if (showing)
+        updateScreen();   // re-render a verse that is already live with the new versions
+}
+
 void SoftProjector::saveSettings()
 {
     // Save splitter states
@@ -597,7 +611,6 @@ void SoftProjector::saveSettings()
     mySettings.spMain.bibleBookSplitter = bibleWidget->getBookSplitterState();
     mySettings.spMain.bibleChapterColumns = bibleWidget->getChapterColumns();
     mySettings.spMain.bibleChapterCollapsed = bibleWidget->isChapterCollapsed();
-    mySettings.spMain.bibleSecondaryId = bibleWidget->getSecondaryBibleId();
     mySettings.spMain.bibleSecondaryCollapsed = bibleWidget->isSecondaryCollapsed();
     mySettings.spMain.songSplitter = songWidget->getSplitterState();
 
@@ -668,7 +681,6 @@ void SoftProjector::applySetting(GeneralSettings &g, Theme &t, SlideShowSettings
     bibleWidget->setChapterPaneState(mySettings.spMain.bibleChapterColumns,
                                      mySettings.spMain.bibleChapterCollapsed);
     bibleWidget->setSecondaryCollapsed(mySettings.spMain.bibleSecondaryCollapsed);
-    bibleWidget->setSecondaryBible(mySettings.spMain.bibleSecondaryId);
     songWidget->setSplitterState(mySettings.spMain.songSplitter);
 
     // Apply window maximized

@@ -97,6 +97,10 @@ BibleWidget::BibleWidget(QWidget *parent) :
     ui->preview_splitter->setStretchFactor(1, 1);
     connect(ui->comboSecondaryBible, &QComboBox::currentIndexChanged,
             this, &BibleWidget::onSecondaryBibleChanged);
+    // activated() fires for user picks only, not for programmatic changes
+    connect(ui->comboSecondaryBible, &QComboBox::activated, this, [this](int) {
+        emit bibleVersionsChanged(mySettings.operatorBible, getSecondaryBibleId());
+    });
     connect(ui->chapter_preview_list, &QListWidget::itemSelectionChanged,
             this, [this]() { syncSecondarySelection(); });
     connect(ui->chapter_preview_list, &QListWidget::currentRowChanged,
@@ -119,12 +123,6 @@ QString BibleWidget::getSecondaryBibleId() const
     return id.isEmpty() ? QStringLiteral("none") : id;
 }
 
-void BibleWidget::setSecondaryBible(const QString &id)
-{
-    int idx = ui->comboSecondaryBible->findData(id);
-    ui->comboSecondaryBible->setCurrentIndex(idx < 0 ? 0 : idx);   // signals applySecondary()
-}
-
 void BibleWidget::setSecondaryCollapsed(bool collapsed)
 {
     secondaryCollapsed = collapsed;
@@ -136,9 +134,9 @@ void BibleWidget::on_btnSecondaryToggle_clicked()
     setSecondaryCollapsed(!secondaryCollapsed);
 }
 
-void BibleWidget::populateSecondaryCombo()
+void BibleWidget::populateSecondaryCombo(const QString &select)
 {
-    const QString keep = getSecondaryBibleId();
+    const QString keep = select;
     {
         QSignalBlocker blocker(ui->comboSecondaryBible);
         ui->comboSecondaryBible->clear();
@@ -245,7 +243,9 @@ void BibleWidget::on_btnSwapBibles_clicked()
 
     const QString oldMain = mySettings.operatorBible;
     mySettings.operatorBible = getSecondaryBibleId();
+    const QStringList liveIds = bible.currentIdList;   // verse currently sent live
     std::swap(bible, bible2);   // implicitly shared data: no database reload
+    bible.currentIdList = liveIds;   // ids are version independent; keep the live verse valid
     currentBook.clear();
     currentChapter = 0;
     {
@@ -263,6 +263,7 @@ void BibleWidget::on_btnSwapBibles_clicked()
     }
     populateBookList(bible.getBooks());
     updateMainBibleLabel();
+    emit bibleVersionsChanged(mySettings.operatorBible, getSecondaryBibleId());
 
     // Restore the position in the new main version. Locate the verse by its id, so versions
     // that number chapters differently (e.g. Psalm 59 -> 60) land on the same verse; when
@@ -468,7 +469,8 @@ void BibleWidget::setSettings(BibleVersionSettings &sets)
 {
     QString initial_bible = mySettings.operatorBible;
     mySettings = sets;
-    populateSecondaryCombo();   // version list may have changed (added/deleted Bibles)
+    // Version list may have changed (added/deleted Bibles); the secondary version comes from Settings
+    populateSecondaryCombo(sets.secondaryBible);
     loadBibles(initial_bible);
     updateMainBibleLabel();
 }

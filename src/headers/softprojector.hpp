@@ -93,6 +93,7 @@ public slots:
                        BibleVersionSettings &bsets, BibleVersionSettings &bsets2,
                        BibleVersionSettings &bsets3, BibleVersionSettings &bsets4);
     void saveSettings();
+    void onBibleVersionsChanged(QString mainId, QString secondaryId);
     void positionDisplayWindow();
     void updateScreen();
 
