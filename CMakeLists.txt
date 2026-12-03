@@ -242,13 +242,14 @@ if(DEFINED NDI_SDK_DEFAULT_ROOT)
         )
     endif()
 
-    if(NDI_INCLUDE_DIR AND NDI_LIBRARY)
+    if(NDI_INCLUDE_DIR)
         message(STATUS "Enabling NDI slide output support from ${NDI_SDK_ROOT}")
         target_compile_definitions(SoftProjector PRIVATE HAS_NDI_SDK)
         target_include_directories(SoftProjector PRIVATE "${NDI_INCLUDE_DIR}")
-        target_link_libraries(SoftProjector PRIVATE "${NDI_LIBRARY}")
+        # The NDI runtime is loaded dynamically (QLibrary) so the app starts without it;
+        # do NOT link the NDI import library here.
 
-        if(APPLE)
+        if(APPLE AND NDI_LIBRARY)
             set_property(TARGET SoftProjector APPEND PROPERTY BUILD_RPATH "@executable_path/../Frameworks")
             set_property(TARGET SoftProjector APPEND PROPERTY INSTALL_RPATH "@executable_path/../Frameworks")
             add_custom_command(TARGET SoftProjector POST_BUILD

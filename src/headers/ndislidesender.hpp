@@ -29,6 +29,7 @@
 
 #ifdef HAS_NDI_SDK
 #include <Processing.NDI.Lib.h>
+#include <Processing.NDI.DynamicLoad.h>
 #endif
 
 class QTimer;
@@ -42,6 +43,10 @@ public:
     void setStreamingEnabled(bool enabled);
     void submitFrame(const QImage &frame);
     void clearFrame(const QSize &size, const QColor &color = Qt::black);
+
+    // The NDI runtime is loaded lazily at run time, so the app starts and works without it.
+    static bool isRuntimeAvailable();
+    static QString runtimeErrorString();
 
 private:
     void ensureSender();
@@ -57,6 +62,7 @@ private:
 
 #ifdef HAS_NDI_SDK
     NDIlib_send_instance_t m_sender;
+    const NDIlib_v6 *m_ndi;
 #endif
 };
 

@@ -19,9 +19,89 @@
 
 #include "../headers/ndislidesender.hpp"
 
+#include <QCoreApplication>
+#include <QDir>
+#include <QLibrary>
 #include <QPainter>
 #include <QTimer>
 #include <cstring>
+
+#ifdef HAS_NDI_SDK
+namespace {
+struct NdiRuntime {
+    bool tried = false;
+    const NDIlib_v6 *api = NULL;
+    QString error;
+    QLibrary lib;
+};
+
+NdiRuntime &ndiRuntime()
+{
+    static NdiRuntime rt;
+    if (rt.tried)
+        return rt;
+    rt.tried = true;
+
+    QStringList candidates;
+    const QByteArray envDir = qgetenv(NDILIB_REDIST_FOLDER);
+    if (!envDir.isEmpty())
+        candidates << QDir(QString::fromLocal8Bit(envDir)).filePath(NDILIB_LIBRARY_NAME);
+    candidates << QDir(QCoreApplication::applicationDirPath()).filePath(NDILIB_LIBRARY_NAME);
+#ifdef Q_OS_MACOS
+    candidates << QDir(QCoreApplication::applicationDirPath()).filePath(QString("../Frameworks/") + NDILIB_LIBRARY_NAME);
+#endif
+    candidates << QString(NDILIB_LIBRARY_NAME); // system search path
+
+    bool loaded = false;
+    for (const QString &path : candidates) {
+        rt.lib.setFileName(path);
+        if (rt.lib.load()) {
+            loaded = true;
+            break;
+        }
+    }
+
+    if (!loaded) {
+        rt.error = QObject::tr("The NDI runtime library (%1) was not found. Install the NDI Runtime from %2 "
+                               "or place the library next to the application, then restart SoftProjector.")
+                       .arg(NDILIB_LIBRARY_NAME, NDILIB_REDIST_URL);
+        return rt;
+    }
+
+    typedef const NDIlib_v6 *(*LoadFn)(void);
+    LoadFn loadFn = reinterpret_cast<LoadFn>(rt.lib.resolve("NDIlib_v6_load"));
+    const NDIlib_v6 *api = loadFn ? loadFn() : NULL;
+    if (!api || !api->initialize) {
+        rt.error = QObject::tr("The NDI runtime library was found but could not be initialized (incompatible version?).");
+        return rt;
+    }
+    if (api->is_supported_CPU && !api->is_supported_CPU()) {
+        rt.error = QObject::tr("This CPU is not supported by the NDI runtime.");
+        return rt;
+    }
+    rt.api = api;
+    return rt;
+}
+} // namespace
+#endif
+
+bool NdiSlideSender::isRuntimeAvailable()
+{
+#ifdef HAS_NDI_SDK
+    return ndiRuntime().api != NULL;
+#else
+    return false;
+#endif
+}
+
+QString NdiSlideSender::runtimeErrorString()
+{
+#ifdef HAS_NDI_SDK
+    return ndiRuntime().error;
+#else
+    return QObject::tr("NDI output is unavailable because this build was compiled without the NDI SDK.");
+#endif
+}
 
 NdiSlideSender::NdiSlideSender(const QString &sourceName, QObject *parent)
     : QObject(parent),
@@ -31,6 +111,7 @@ NdiSlideSender::NdiSlideSender(const QString &sourceName, QObject *parent)
       m_streamingEnabled(false)
 #ifdef HAS_NDI_SDK
     , m_sender(NULL)
+    , m_ndi(NULL)
 #endif
 {
     m_sendTimer->setInterval(33);
@@ -114,7 +195,9 @@ void NdiSlideSender::ensureSender()
         return;
     }
 
-    if (!NDIlib_initialize()) {
+    m_ndi = ndiRuntime().api;
+    if (!m_ndi || !m_ndi->initialize()) {
+        m_ndi = NULL;
         m_isAvailable = false;
         return;
     }
@@ -127,10 +210,10 @@ void NdiSlideSender::ensureSender()
     sendCreate.clock_video = false;
     sendCreate.clock_audio = false;
 
-    m_sender = NDIlib_send_create(&sendCreate);
+    m_sender = m_ndi->send_create(&sendCreate);
     if (!m_sender) {
         m_isAvailable = false;
-        NDIlib_destroy();
+        m_ndi->destroy();
     }
 #else
     m_isAvailable = false;
@@ -144,10 +227,10 @@ void NdiSlideSender::destroySender()
         m_sendTimer->stop();
     }
 
-    if (m_sender) {
-        NDIlib_send_destroy(m_sender);
+    if (m_sender && m_ndi) {
+        m_ndi->send_destroy(m_sender);
         m_sender = NULL;
-        NDIlib_destroy();
+        m_ndi->destroy();
     }
 #endif
 }
@@ -159,11 +242,11 @@ void NdiSlideSender::sendCurrentFrame()
         return;
     }
 
-    if (!m_sender || m_currentFrame.isNull()) {
+    if (!m_sender || !m_ndi || m_currentFrame.isNull()) {
         return;
     }
 
-    if (NDIlib_send_get_no_connections(m_sender, 0) <= 0) {
+    if (m_ndi->send_get_no_connections(m_sender, 0) <= 0) {
         return;
     }
 
@@ -180,6 +263,6 @@ void NdiSlideSender::sendCurrentFrame()
     videoFrame.p_data = const_cast<uint8_t *>(m_currentFrame.constBits());
     videoFrame.line_stride_in_bytes = m_currentFrame.bytesPerLine();
 
-    NDIlib_send_send_video_v2(m_sender, &videoFrame);
+    m_ndi->send_send_video_v2(m_sender, &videoFrame);
 #endif
 }

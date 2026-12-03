@@ -21,6 +21,8 @@
 #include "ui_generalsettingwidget.h"
 #include <QStandardPaths>
 #include <QDir>
+#include <QMessageBox>
+#include "../headers/ndislidesender.hpp"
 
 static QString darkThemeIniPath()
 {
@@ -79,6 +81,12 @@ void GeneralSettingWidget::buildFontControls()
 
     connect(checkUiFontDefault, &QCheckBox::toggled, this, [this]() { updateFontControlsEnabled(); });
     connect(checkPaneFontSame, &QCheckBox::toggled, this, [this]() { updateFontControlsEnabled(); });
+    connect(ui->checkBoxEnableNdiOutput, &QCheckBox::clicked, this, [this](bool checked) {
+        if (checked && !NdiSlideSender::isRuntimeAvailable()) {
+            ui->checkBoxEnableNdiOutput->setChecked(false);
+            QMessageBox::warning(this, tr("NDI unavailable"), NdiSlideSender::runtimeErrorString());
+        }
+    });
 
     ui->verticalLayout->insertWidget(0, box);
 }
@@ -136,6 +144,8 @@ void GeneralSettingWidget::loadSettings()
 #endif
     ui->checkBoxEnableNdiOutput->setChecked(mySettings.ndiOutputEnabled);
 #ifdef HAS_NDI_SDK
+    if (!NdiSlideSender::isRuntimeAvailable())
+        ui->checkBoxEnableNdiOutput->setChecked(false);
     ui->checkBoxEnableNdiOutput->setEnabled(true);
     ui->groupBoxCustomNdiOutputResolution->setEnabled(true);
     ui->checkBoxEnableNdiOutput->setToolTip(tr("When enabled, SoftProjector publishes slide output as an NDI source for receivers such as OBS."));
