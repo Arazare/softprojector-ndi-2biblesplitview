@@ -32,8 +32,8 @@ Windows deployment:
 Windows translations: after building, copy the compiled translations and flag images into a `translations` folder next to `SoftProjector.exe`, otherwise the language list will be empty. From the repository root in PowerShell:
 
 ```
-New-Item -ItemType Directory -Force "<PathToBuiltExeFolder>	ranslations"
-Copy-Item src	ranslations\softpro_*.qm, src	ranslationslag_*.png "<PathToBuiltExeFolder>	ranslations\"
+New-Item -ItemType Directory -Force "<PathToBuiltExeFolder>\translations"
+Copy-Item src\translations\softpro_*.qm, src\translations\flag_*.png "<PathToBuiltExeFolder>\translations\"
 ```
 
 On macOS the CMake build copies these into the app bundle automatically (`Contents/Resources/translations`).
