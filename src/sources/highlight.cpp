@@ -158,9 +158,10 @@ void HighlightSearch::setHighlightText(QString text)
     HighlightingRule rule;
     highlightingRules.clear();
     resultFormat.setForeground(Qt::red);
-    rule.pattern = QRegularExpression(text,QRegularExpression::CaseInsensitiveOption);
+    rule.pattern = QRegularExpression(text,QRegularExpression::CaseInsensitiveOption | QRegularExpression::UseUnicodePropertiesOption);
     rule.format = resultFormat;
     highlightingRules.append(rule);
+    rehighlight(); // new pattern must apply even if the cached text is unchanged
 }
 
 /**********************************************/
@@ -177,13 +178,13 @@ void HighlighterDelegate::drawDisplay(QPainter *painter, const QStyleOptionViewI
 {
     Q_UNUSED(option);
     textDocument->setDocumentMargin(0);
-    textDocument->setPlainText(text);
+    // Only re-layout/re-highlight when the text actually changes
+    if (textDocument->toPlainText() != text)
+        textDocument->setPlainText(text);
 
-    QPixmap pixmap(rect.size());
-    pixmap.fill(Qt::transparent);
-    QPainter p(&pixmap);
-
-    textDocument->drawContents(&p);
-
-    painter->drawPixmap(rect, pixmap);
+    // Draw directly on the painter (vector text, correct on HiDPI screens)
+    painter->save();
+    painter->translate(rect.topLeft());
+    textDocument->drawContents(painter, QRectF(QPointF(0, 0), QSizeF(rect.size())));
+    painter->restore();
 }

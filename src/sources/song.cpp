@@ -28,7 +28,7 @@
 QString clean(QString str)
 {
     //Removes all none alphanumeric characters from the string
-    str.replace(QRegularExpression("[\\W*]")," ");
+    str.replace(QRegularExpression("[\\W*]", QRegularExpression::UseUnicodePropertiesOption)," ");
     str = str.simplified();
     return str;
 }

@@ -376,7 +376,10 @@ void BibleWidget::on_search_button_clicked()
     int range = ui->comboBoxSearchRange->currentIndex();
 
     QRegularExpression rx, rxh;
-    rx.setPatternOptions(QRegularExpression::CaseInsensitiveOption);
+    const QRegularExpression::PatternOptions rxOpts =
+            QRegularExpression::CaseInsensitiveOption | QRegularExpression::UseUnicodePropertiesOption;
+    rx.setPatternOptions(rxOpts);
+    rxh.setPatternOptions(rxOpts);
     search_text.replace(" ","\\W*");
     if(type == 0)
     {
