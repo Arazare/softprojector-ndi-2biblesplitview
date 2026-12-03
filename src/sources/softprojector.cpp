@@ -18,6 +18,8 @@
 ***************************************************************************/
 
 #include <QWidget>
+#include <QWindow>
+#include <QScreen>
 #include "../headers/softprojector.hpp"
 #include "ui_softprojector.h"
 #include "../headers/aboutdialog.hpp"
@@ -43,7 +45,10 @@ bool isOptionalScreenEnabled(int requestedIndex, int screenCount)
 
 QRect compactDisplayGeometry(const QRect &screenGeometry, int offsetIndex)
 {
-    const int margin = 24 + offsetIndex * 28;
+    // Leave room for the native title bar/frame so Windows can place the
+    // frame fully inside the screen (otherwise setGeometry fails and the
+    // window can end up off-screen/hidden).
+    const int margin = 48 + offsetIndex * 28;
     const int maxWidth = qMax(240, screenGeometry.width() - margin * 2);
     const int preferredWidth = qBound(320, screenGeometry.width() / 3, 640);
     const int width = qMin(preferredWidth, maxWidth);
@@ -100,7 +105,7 @@ void configureDisplayWindow(ProjectorDisplayScreen *display, QScreen *screen, co
     if (!display || !screen)
         return;
 
-    const QRect screenGeometry = screen->geometry();
+    const QRect screenGeometry = settings.displayIsCompact ? screen->availableGeometry() : screen->geometry();
     const QSize configuredOutputSize = customOutputSize(settings);
     const QSize outputSize = configuredOutputSize.isValid() ? configuredOutputSize : screenOutputSize(screen);
     const bool compact = settings.displayIsCompact;
@@ -111,7 +116,10 @@ void configureDisplayWindow(ProjectorDisplayScreen *display, QScreen *screen, co
 
     display->setOutputSize(outputSize);
     display->setMinimumSize(compact ? QSize(320, 180) : QSize(0, 0));
+    if (display->windowHandle())
+        display->windowHandle()->setScreen(screen);
     display->setGeometry(displayGeometry);
+    display->setProperty("spTargetGeometry", displayGeometry);
 }
 }
 

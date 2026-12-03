@@ -142,6 +142,12 @@ void ProjectorDisplayScreen::showDisplayWindow()
 
     showNormal();
     show();
+
+    // Re-apply the target geometry once the native window exists; setting it
+    // before the window was created can be rejected by the window manager.
+    const QVariant target = property("spTargetGeometry");
+    if (target.isValid())
+        setGeometry(target.toRect());
 }
 
 void ProjectorDisplayScreen::hideDisplayWindow()
