@@ -567,6 +567,17 @@ void BibleWidget::setShownSplitterState(QByteArray& state)
     shown_splitter_state = state;
 }
 
+QByteArray BibleWidget::getBookSplitterState()
+{
+    return ui->main_splitter->saveState();
+}
+
+void BibleWidget::setBookSplitterState(const QByteArray& state)
+{
+    if(!state.isEmpty())
+        ui->main_splitter->restoreState(state);
+}
+
 BibleHistory BibleWidget::getCurrentVerse()
 {
     BibleHistory b;

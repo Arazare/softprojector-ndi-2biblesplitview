@@ -52,6 +52,8 @@ public slots:
     QByteArray getShownSplitterState();
     void setHiddenSplitterState(QByteArray& state);
     void setShownSplitterState(QByteArray& state);
+    QByteArray getBookSplitterState();
+    void setBookSplitterState(const QByteArray& state);
     void loadBibles(QString initialId);
     void sendToProjector(bool add_to_history);
     void setSettings(BibleVersionSettings& sets);

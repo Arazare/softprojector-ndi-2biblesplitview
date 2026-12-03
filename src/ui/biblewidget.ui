@@ -134,20 +134,25 @@
         </layout>
        </item>
    <item>
-    <layout class="QHBoxLayout" name="mainRowLayout" stretch="0,0,1">
+    <widget class="QSplitter" name="main_splitter">
+     <property name="orientation"><enum>Qt::Horizontal</enum></property>
+     <property name="childrenCollapsible"><bool>false</bool></property>
+     <widget class="QWidget" name="bookPane">
+      <layout class="QVBoxLayout" name="bookPaneLayout">
+<property name="leftMargin"><number>0</number></property><property name="topMargin"><number>0</number></property><property name="rightMargin"><number>0</number></property><property name="bottomMargin"><number>0</number></property>
    <item>
         <layout class="QVBoxLayout" name="verticalLayout_2">
          <item>
           <widget class="QLabel" name="lblBook">
            <property name="minimumSize">
             <size>
-             <width>160</width>
+             <width>100</width>
              <height>0</height>
             </size>
            </property>
            <property name="maximumSize">
             <size>
-             <width>160</width>
+             <width>16777215</width>
              <height>16777215</height>
             </size>
            </property>
@@ -166,13 +171,13 @@
            </property>
            <property name="minimumSize">
             <size>
-             <width>160</width>
+             <width>100</width>
              <height>0</height>
             </size>
            </property>
            <property name="maximumSize">
             <size>
-             <width>160</width>
+             <width>16777215</width>
              <height>16777215</height>
             </size>
            </property>
@@ -191,13 +196,13 @@
            </property>
            <property name="minimumSize">
             <size>
-             <width>160</width>
+             <width>100</width>
              <height>0</height>
             </size>
            </property>
            <property name="maximumSize">
             <size>
-             <width>160</width>
+             <width>16777215</width>
              <height>16777215</height>
             </size>
            </property>
@@ -208,6 +213,11 @@
          </item>
         </layout>
        </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="restPane">
+      <layout class="QHBoxLayout" name="restPaneLayout" stretch="0,1">
+<property name="leftMargin"><number>0</number></property><property name="topMargin"><number>0</number></property><property name="rightMargin"><number>0</number></property><property name="bottomMargin"><number>0</number></property>
    <item>
         <layout class="QVBoxLayout" name="verticalLayout">
          <property name="sizeConstraint">
@@ -567,6 +577,8 @@ Results</string>
     </widget>
    </item>
     </layout>
+     </widget>
+    </widget>
    </item>
   </layout>
  </widget>
