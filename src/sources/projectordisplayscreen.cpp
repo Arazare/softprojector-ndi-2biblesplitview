@@ -569,6 +569,8 @@ void ProjectorDisplayScreen::keyReleaseEvent(QKeyEvent *event)
 void ProjectorDisplayScreen::renderNotText()
 {
     m_hasCurrentVideoSource = false;
+    // Always fade out when clearing text, regardless of the previous content's transition type
+    tranType = TR_FADE;
     setTextPixmap(imGen.generateEmptyImage());
     updateScreen();
     clearNdiFrame();
