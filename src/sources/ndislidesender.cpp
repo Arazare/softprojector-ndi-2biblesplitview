@@ -64,7 +64,7 @@ void NdiSlideSender::submitFrame(const QImage &frame)
         return;
     }
 
-    QImage rgbFrame = frame.convertToFormat(QImage::Format_RGB32);
+    QImage rgbFrame = frame.format() == QImage::Format_RGB32 ? frame : frame.convertToFormat(QImage::Format_RGB32);
     if (rgbFrame.width() % 2 != 0) {
         QImage paddedFrame(rgbFrame.width() + 1, rgbFrame.height(), QImage::Format_RGB32);
         paddedFrame.fill(Qt::black);
@@ -76,13 +76,16 @@ void NdiSlideSender::submitFrame(const QImage &frame)
         rgbFrame = paddedFrame;
     }
 
+    const bool shouldSendImmediately = !m_sendTimer->isActive();
     m_currentFrame = rgbFrame;
     ensureSender();
     if (!m_isAvailable) {
         return;
     }
 
-    sendCurrentFrame();
+    if (shouldSendImmediately) {
+        sendCurrentFrame();
+    }
 
     if (!m_sendTimer->isActive()) {
         m_sendTimer->start();

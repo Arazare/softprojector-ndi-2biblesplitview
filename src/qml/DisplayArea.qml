@@ -36,6 +36,9 @@ Rectangle {
     property int lastPlaybackState: MediaPlayer.StoppedState
 
     property int tranTime: 500
+    property int outputWidth: 1280
+    property int outputHeight: 960
+    property real outputScale: Math.min(width / outputWidth, height / outputHeight)
 
     // Display Conrol signals
     signal exitClicked()
@@ -80,6 +83,17 @@ Rectangle {
         id: playerAudioOutput
         objectName: "playerAudioOutput"
     }
+
+    Item {
+        id: renderSurface
+        objectName: "renderSurface"
+        width: dispArea.outputWidth
+        height: dispArea.outputHeight
+        scale: dispArea.outputScale
+        transformOrigin: Item.TopLeft
+        x: (dispArea.width - width * scale) / 2
+        y: (dispArea.height - height * scale) / 2
+        clip: true
 
     VideoOutput
     {
@@ -150,6 +164,7 @@ Rectangle {
 //            axis {x:0; y:0; z:0}
 //            origin {x:textImage2/2; y:textImage2/2}
 //        }
+    }
     }
 
     Rectangle
@@ -429,32 +444,32 @@ Rectangle {
         }
         else if(tranType === 3)
         {
-            mTox = mx + parent.width
+            mTox = mx + renderSurface.width
             textImage1.y = my
             textImage1.x = mx
             textImage2.y = my
-            textImage2.x = mx - parent.width
+            textImage2.x = mx - renderSurface.width
             textImage1.opacity = 1.0
             textImage2.opacity = 1.0
             moveTextX1to2.start()
         }
         else if(tranType === 4)
         {
-            mTox = mx - parent.width
+            mTox = mx - renderSurface.width
             textImage1.y = my
             textImage1.x = mx
             textImage2.y = my
-            textImage2.x = mx + parent.width
+            textImage2.x = mx + renderSurface.width
             textImage1.opacity = 1.0
             textImage2.opacity = 1.0
             moveTextX1to2.start()
         }
         else if(tranType === 5)
         {
-            mToy = my - parent.height
+            mToy = my - renderSurface.height
             textImage1.y = my
             textImage1.x = mx
-            textImage2.y = my + parent.height
+            textImage2.y = my + renderSurface.height
             textImage2.x = mx
             textImage1.opacity = 1.0
             textImage2.opacity = 1.0
@@ -462,10 +477,10 @@ Rectangle {
         }
         else if(tranType === 6)
         {
-            mToy = my + parent.height
+            mToy = my + renderSurface.height
             textImage1.y = my
             textImage1.x = mx
-            textImage2.y = my - parent.height
+            textImage2.y = my - renderSurface.height
             textImage2.x = mx
             textImage1.opacity = 1.0
             textImage2.opacity = 1.0
@@ -485,10 +500,10 @@ Rectangle {
         {
             textImage1.opacity = 0.0
             textImage2.opacity = 1.0
-            textImage1.x = parent.x
-            textImage1.y = parent.y
-            textImage2.x = parent.x
-            textImage2.y = parent.y
+            textImage1.x = 0
+            textImage1.y = 0
+            textImage2.x = 0
+            textImage2.y = 0
         }
     }
 
@@ -506,9 +521,9 @@ Rectangle {
         }
         else if(tranType === 3)
         {
-            mTox = mx + parent.width
+            mTox = mx + renderSurface.width
             textImage1.y = my
-            textImage1.x = mx - parent.width
+            textImage1.x = mx - renderSurface.width
             textImage2.y = my
             textImage2.x = mx
             textImage1.opacity = 1.0
@@ -517,9 +532,9 @@ Rectangle {
         }
         else if(tranType === 4)
         {
-            mTox = mx - parent.width
+            mTox = mx - renderSurface.width
             textImage1.y = my
-            textImage1.x = mx + parent.width
+            textImage1.x = mx + renderSurface.width
             textImage2.y = my
             textImage2.x = mx
             textImage1.opacity = 1.0
@@ -528,8 +543,8 @@ Rectangle {
         }
         else if(tranType === 5)
         {
-            mToy = my - parent.height
-            textImage1.y = my + parent.height
+            mToy = my - renderSurface.height
+            textImage1.y = my + renderSurface.height
             textImage1.x = mx
             textImage2.y = my
             textImage2.x = mx
@@ -539,8 +554,8 @@ Rectangle {
         }
         else if(tranType === 6)
         {
-            mToy = my + parent.height
-            textImage1.y = my - parent.height
+            mToy = my + renderSurface.height
+            textImage1.y = my - renderSurface.height
             textImage1.x = mx
             textImage2.y = my
             textImage2.x = mx
@@ -562,10 +577,10 @@ Rectangle {
         {
             textImage1.opacity = 1.0
             textImage2.opacity = 0.0
-            textImage1.x = parent.x
-            textImage1.y = parent.y
-            textImage2.x = parent.x
-            textImage2.y = parent.y
+            textImage1.x = 0
+            textImage1.y = 0
+            textImage2.x = 0
+            textImage2.y = 0
         }
     }
 
@@ -578,32 +593,32 @@ Rectangle {
         }
         else if(tranType === 3)
         {
-            mTox = mx + parent.width
+            mTox = mx + renderSurface.width
             backImage1.y = my
             backImage1.x = mx
             backImage2.y = my
-            backImage2.x = mx - parent.width
+            backImage2.x = mx - renderSurface.width
             backImage1.opacity = 1.0
             backImage2.opacity = 1.0
             moveBackX1to2.start()
         }
         else if(tranType === 4)
         {
-            mTox = mx - parent.width
+            mTox = mx - renderSurface.width
             backImage1.y = my
             backImage1.x = mx
             backImage2.y = my
-            backImage2.x = mx + parent.width
+            backImage2.x = mx + renderSurface.width
             backImage1.opacity = 1.0
             backImage2.opacity = 1.0
             moveBackX1to2.start()
         }
         else if(tranType === 5)
         {
-            mToy = my - parent.height
+            mToy = my - renderSurface.height
             backImage1.y = my
             backImage1.x = mx
-            backImage2.y = my + parent.height
+            backImage2.y = my + renderSurface.height
             backImage2.x = mx
             backImage1.opacity = 1.0
             backImage2.opacity = 1.0
@@ -611,10 +626,10 @@ Rectangle {
         }
         else if(tranType === 6)
         {
-            mToy = my + parent.height
+            mToy = my + renderSurface.height
             backImage1.y = my
             backImage1.x = mx
-            backImage2.y = my - parent.height
+            backImage2.y = my - renderSurface.height
             backImage2.x = mx
             backImage1.opacity = 1.0
             backImage2.opacity = 1.0
@@ -624,10 +639,10 @@ Rectangle {
         {
             backImage1.opacity = 0.0
             backImage2.opacity = 1.0
-            backImage1.x = parent.x
-            backImage1.y = parent.y
-            backImage2.x = parent.x
-            backImage2.y = parent.y
+            backImage1.x = 0
+            backImage1.y = 0
+            backImage2.x = 0
+            backImage2.y = 0
         }
     }
 
@@ -640,9 +655,9 @@ Rectangle {
         }
         else if(tranType === 3)
         {
-            mTox = mx + parent.width
+            mTox = mx + renderSurface.width
             backImage1.y = my
-            backImage1.x = mx - parent.width
+            backImage1.x = mx - renderSurface.width
             backImage2.y = my
             backImage2.x = mx
             backImage1.opacity = 1.0
@@ -651,9 +666,9 @@ Rectangle {
         }
         else if(tranType === 4)
         {
-            mTox = mx - parent.width
+            mTox = mx - renderSurface.width
             backImage1.y = my
-            backImage1.x = mx + parent.width
+            backImage1.x = mx + renderSurface.width
             backImage2.y = my
             backImage2.x = mx
             backImage1.opacity = 1.0
@@ -662,8 +677,8 @@ Rectangle {
         }
         else if(tranType === 5)
         {
-            mToy = my - parent.height
-            backImage1.y = my + parent.height
+            mToy = my - renderSurface.height
+            backImage1.y = my + renderSurface.height
             backImage1.x = mx
             backImage2.y = my
             backImage2.x = mx
@@ -673,8 +688,8 @@ Rectangle {
         }
         else if(tranType === 6)
         {
-            mToy = my + parent.height
-            backImage1.y = my - parent.height
+            mToy = my + renderSurface.height
+            backImage1.y = my - renderSurface.height
             backImage1.x = mx
             backImage2.y = my
             backImage2.x = mx
@@ -686,10 +701,10 @@ Rectangle {
         {
             backImage1.opacity = 1.0
             backImage2.opacity = 0.0
-            backImage1.x = parent.x
-            backImage1.y = parent.y
-            backImage2.x = parent.x
-            backImage2.y = parent.y
+            backImage1.x = 0
+            backImage1.y = 0
+            backImage2.x = 0
+            backImage2.y = 0
         }
     }
 

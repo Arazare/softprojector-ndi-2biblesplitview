@@ -64,6 +64,11 @@ void GeneralSettingWidget::setSettings(GeneralSettings settings)
 void GeneralSettingWidget::loadSettings()
 {
     ui->checkBoxDisplayOnTop->setChecked(mySettings.displayIsOnTop);
+    ui->checkBoxDisplayCompact->setChecked(mySettings.displayIsCompact);
+    ui->groupBoxCustomNdiOutputResolution->setChecked(mySettings.customNdiOutputResolutionEnabled);
+    ui->spinBoxCustomNdiOutputWidth->setValue(qBound(1, mySettings.customNdiOutputWidth, ui->spinBoxCustomNdiOutputWidth->maximum()));
+    ui->spinBoxCustomNdiOutputHeight->setValue(qBound(1, mySettings.customNdiOutputHeight, ui->spinBoxCustomNdiOutputHeight->maximum()));
+    ui->spinBoxTransitionDurationMs->setValue(qBound(0, mySettings.transitionDurationMs, ui->spinBoxTransitionDurationMs->maximum()));
 #ifdef Q_OS_WIN
     QSettings settings("HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize", QSettings::NativeFormat);
     if (settings.value("SoftProjectorUseLightTheme") == 0)
@@ -80,10 +85,13 @@ void GeneralSettingWidget::loadSettings()
     ui->checkBoxEnableNdiOutput->setChecked(mySettings.ndiOutputEnabled);
 #ifdef HAS_NDI_SDK
     ui->checkBoxEnableNdiOutput->setEnabled(true);
+    ui->groupBoxCustomNdiOutputResolution->setEnabled(true);
     ui->checkBoxEnableNdiOutput->setToolTip(tr("When enabled, SoftProjector publishes slide output as an NDI source for receivers such as OBS."));
 #else
     ui->checkBoxEnableNdiOutput->setChecked(false);
     ui->checkBoxEnableNdiOutput->setEnabled(false);
+    ui->groupBoxCustomNdiOutputResolution->setChecked(false);
+    ui->groupBoxCustomNdiOutputResolution->setEnabled(false);
     ui->checkBoxEnableNdiOutput->setToolTip(tr("NDI output is unavailable in this build because the NDI SDK was not detected during compilation."));
 #endif
     ui->checkBoxDisplayOnStartUp->setChecked(mySettings.displayOnStartUp);
@@ -204,12 +212,18 @@ void GeneralSettingWidget::loadThemes()
 GeneralSettings GeneralSettingWidget::getSettings()
 {
     mySettings.displayIsOnTop = ui->checkBoxDisplayOnTop->isChecked();
+    mySettings.displayIsCompact = ui->checkBoxDisplayCompact->isChecked();
     mySettings.useDarkTheme = ui->checkBoxUseDarkTheme->isChecked();
 #ifdef HAS_NDI_SDK
     mySettings.ndiOutputEnabled = ui->checkBoxEnableNdiOutput->isChecked();
+    mySettings.customNdiOutputResolutionEnabled = ui->groupBoxCustomNdiOutputResolution->isChecked();
 #else
     mySettings.ndiOutputEnabled = false;
+    mySettings.customNdiOutputResolutionEnabled = false;
 #endif
+    mySettings.customNdiOutputWidth = ui->spinBoxCustomNdiOutputWidth->value();
+    mySettings.customNdiOutputHeight = ui->spinBoxCustomNdiOutputHeight->value();
+    mySettings.transitionDurationMs = ui->spinBoxTransitionDurationMs->value();
     mySettings.displayOnStartUp = ui->checkBoxDisplayOnStartUp->isChecked();
 
     int tmx = ui->comboBoxTheme->currentIndex();

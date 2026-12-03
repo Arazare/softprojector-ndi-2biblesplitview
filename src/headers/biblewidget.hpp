@@ -89,6 +89,7 @@ private slots:
     void addToHistory();
 
 private:
+    void populateBookList(const QStringList &books);
     BibleVersionSettings mySettings;
     Ui::BibleWidget *ui;
     HighlighterDelegate *highlight;

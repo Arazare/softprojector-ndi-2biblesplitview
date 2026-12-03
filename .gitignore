@@ -36,3 +36,9 @@ unknownsys_build/*
 win32_build/*
 unix_build/*
 mac_build/*
+
+# macOS / build artifacts
+.DS_Store
+build-cmake-macos/
+build-macos-silicon/
+*.zip

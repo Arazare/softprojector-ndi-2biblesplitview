@@ -18,6 +18,7 @@
 ***************************************************************************/
 
 #include <QApplication>
+#include <QIcon>
 #include <QMessageBox>
 #include <QtSql>
 #include <QStyleFactory>
@@ -129,6 +130,7 @@ int main(int argc, char *argv[])
     spStartupLog("main: entering");
     QApplication a(argc, argv);
     a.setApplicationName("SoftProjector");
+    a.setWindowIcon(QIcon(":/softprojector.ico"));
     spStartupLog("main: QApplication created");
 
     QPixmap pixmap(":icons/icons/splash.png");

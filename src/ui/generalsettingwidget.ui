@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>412</width>
-    <height>440</height>
+    <height>530</height>
    </rect>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
@@ -22,12 +22,32 @@
     </widget>
    </item>
    <item>
+    <widget class="QCheckBox" name="checkBoxDisplayCompact">
+     <property name="toolTip">
+      <string>Keeps slide and NDI output at the selected screen resolution while showing projection in a smaller resizable window.</string>
+     </property>
+     <property name="text">
+      <string>Use compact resizable display window</string>
+     </property>
+    </widget>
+   </item>
+   <item>
     <widget class="QCheckBox" name="checkBoxUseDarkTheme">
      <property name="toolTip">
       <string>Immediately Updates Registry</string>
      </property>
      <property name="text">
       <string>Use Dark Theme</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="labelDarkThemeInfo">
+     <property name="toolTip">
+      <string/>
+     </property>
+     <property name="text">
+      <string>NOTE: You can customize the settings in 'DarkTheme.ini'</string>
      </property>
     </widget>
    </item>
@@ -42,14 +62,121 @@
     </widget>
    </item>
    <item>
-    <widget class="QLabel" name="labelDarkThemeInfo">
+    <widget class="QGroupBox" name="groupBoxCustomNdiOutputResolution">
      <property name="toolTip">
-      <string/>
+      <string>Use the selected output size for NDI frames. When compact display window is off, the projection window is sized to match this output.</string>
      </property>
-     <property name="text">
-      <string>NOTE: You can customize the settings in 'DarkTheme.ini'</string>
+     <property name="title">
+      <string>Custom NDI output resolution</string>
      </property>
+     <property name="checkable">
+      <bool>true</bool>
+     </property>
+     <property name="checked">
+      <bool>false</bool>
+     </property>
+     <layout class="QHBoxLayout" name="horizontalLayoutCustomNdiOutputResolution">
+      <item>
+       <widget class="QLabel" name="labelCustomNdiOutputWidth">
+        <property name="text">
+         <string>Width:</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QSpinBox" name="spinBoxCustomNdiOutputWidth">
+        <property name="minimum">
+         <number>1</number>
+        </property>
+        <property name="maximum">
+         <number>16384</number>
+        </property>
+        <property name="value">
+         <number>1920</number>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="labelCustomNdiOutputHeight">
+        <property name="text">
+         <string>Height:</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QSpinBox" name="spinBoxCustomNdiOutputHeight">
+        <property name="minimum">
+         <number>1</number>
+        </property>
+        <property name="maximum">
+         <number>16384</number>
+        </property>
+        <property name="value">
+         <number>1080</number>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="horizontalSpacerCustomNdiOutputResolution">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>40</width>
+          <height>20</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+     </layout>
     </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayoutTransitionDuration">
+     <item>
+      <widget class="QLabel" name="labelTransitionDuration">
+       <property name="text">
+        <string>Transition duration:</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QSpinBox" name="spinBoxTransitionDurationMs">
+       <property name="toolTip">
+        <string>Transition duration in milliseconds. Set to 0 for instant changes.</string>
+       </property>
+       <property name="suffix">
+        <string> ms</string>
+       </property>
+       <property name="minimum">
+        <number>0</number>
+       </property>
+       <property name="maximum">
+        <number>10000</number>
+       </property>
+       <property name="singleStep">
+        <number>50</number>
+       </property>
+       <property name="value">
+        <number>500</number>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="horizontalSpacerTransitionDuration">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+    </layout>
    </item>
    <item>
     <layout class="QHBoxLayout" name="horizontalLayout_2">
@@ -435,6 +562,12 @@
  </widget>
  <tabstops>
   <tabstop>checkBoxDisplayOnTop</tabstop>
+  <tabstop>checkBoxDisplayCompact</tabstop>
+  <tabstop>checkBoxEnableNdiOutput</tabstop>
+  <tabstop>groupBoxCustomNdiOutputResolution</tabstop>
+  <tabstop>spinBoxCustomNdiOutputWidth</tabstop>
+  <tabstop>spinBoxCustomNdiOutputHeight</tabstop>
+  <tabstop>spinBoxTransitionDurationMs</tabstop>
   <tabstop>comboBoxTheme</tabstop>
   <tabstop>pushButtonAddTheme</tabstop>
   <tabstop>comboBoxDisplayScreen</tabstop>

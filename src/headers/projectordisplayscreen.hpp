@@ -28,6 +28,8 @@
 #include <QQuickItem>
 #include <QtQml>
 #include <QMediaPlayer>
+#include <QElapsedTimer>
+#include <QImage>
 #include "spimageprovider.hpp"
 #include "imagegenerator.hpp"
 #include "settings.hpp"
@@ -42,6 +44,7 @@ class ProjectorDisplayScreen;
 }
 
 class NdiSlideSender;
+class QTimer;
 
 class ProjectorDisplayScreen : public QWidget
 {
@@ -52,8 +55,12 @@ public:
     ~ProjectorDisplayScreen();
 
 public slots:
+    void showDisplayWindow();
+    void hideDisplayWindow();
     void resetImGenSize();
+    void setOutputSize(const QSize &size);
     void setNdiOutputEnabled(bool enabled);
+    void setTransitionDurationMs(int durationMs);
 
     void renderNotText();
     void renderPassiveText(QPixmap &back,bool useBack);
@@ -82,6 +89,7 @@ private slots:
     void updateScreen();
     void updateNdiFrame();
     void clearNdiFrame();
+    void sendNdiTransitionFrame();
 
     void exitSlideClicked();
     void nextSlideClicked();
@@ -109,11 +117,16 @@ private:
     void connectDisplaySignals();
     void handleDisplayStatusChanged(QQuickView::Status status);
     void syncDisplayToView();
+    void applyOutputSizeToView();
+    void applyTransitionDurationToView();
     void applyBackPixmapToView(const QPixmap &p);
     void applyTextPixmapToView(const QPixmap &p);
+    QImage composeNdiFrame();
+    void submitNdiFrame(const QImage &frame, bool allowTransition);
 
     Ui::ProjectorDisplayScreen *ui;
     QQuickView *dispView;
+    QWidget *displayContainer;
     SpImageProvider *imProvider;
     ImageGenerator imGen;
     bool backImSwitch1, textImSwitch1, backImSwitch2, textImSwitch2;
@@ -121,10 +134,17 @@ private:
     int tranType,backType;
     QColor m_color;
     NdiSlideSender *ndiSender;
+    QTimer *ndiTransitionTimer;
+    QElapsedTimer ndiTransitionElapsed;
+    QImage ndiCurrentFrame;
+    QImage ndiTransitionStartFrame;
+    QImage ndiTransitionTargetFrame;
+    QImage ndiTransitionFrame;
     QPixmap ndiBackPixmap;
     QPixmap ndiTextPixmap;
     QPoint ndiBackOffset;
     bool ndiOutputEnabled;
+    int transitionDurationMs;
     int m_displayIndex;
     bool m_displaySignalsConnected;
     QUrl m_currentVideoSource;

@@ -298,8 +298,13 @@ class GeneralSettings
 public:
     GeneralSettings();
     bool displayIsOnTop;
+    bool displayIsCompact;
     bool useDarkTheme;
     bool ndiOutputEnabled;
+    bool customNdiOutputResolutionEnabled;
+    int customNdiOutputWidth;
+    int customNdiOutputHeight;
+    int transitionDurationMs;
     int displayScreen; // stores primary display screen location
     int displayScreen2; // stores secondary display screen location
     int displayScreen3; // stores Tertiary display screen location

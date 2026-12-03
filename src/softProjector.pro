@@ -35,6 +35,11 @@ TEMPLATE = app
 macx {
     # Build a universal binary for both Intel and Apple Silicon Macs.
     QMAKE_APPLE_DEVICE_ARCHS = x86_64 arm64
+    ICON = icons/softprojector.icns
+
+    # Qt 6.11's qyieldcpu.h can select __yield() with newer Xcode/Clang
+    # without declaring it for the arm64 slice.
+    DEFINES += __yield=__builtin_arm_yield
 }
 
 SOURCES += sources/main.cpp \
@@ -176,6 +181,21 @@ win32-msvc* {
         DEFINES += HAS_NDI_SDK
         INCLUDEPATH += "$$NDI_SDK_ROOT/Include"
         LIBS += "$$NDI_SDK_ROOT/Lib/x64/Processing.NDI.Lib.x64.lib"
+    } else {
+        message(NDI SDK not found at $$NDI_SDK_ROOT. Building without NDI slide output support.)
+    }
+}
+
+macx {
+    NDI_SDK_ROOT = $$(NDI_SDK_ROOT)
+    isEmpty(NDI_SDK_ROOT): NDI_SDK_ROOT = /Library/NDI SDK for Apple
+
+    exists($$NDI_SDK_ROOT/include/Processing.NDI.Lib.h) {
+        message(Enabling NDI slide output support from $$NDI_SDK_ROOT)
+        DEFINES += HAS_NDI_SDK
+        INCLUDEPATH += "$$NDI_SDK_ROOT/include"
+        LIBS += -L"$$NDI_SDK_ROOT/lib/macOS" -lndi
+        QMAKE_RPATHDIR += @executable_path/../Frameworks
     } else {
         message(NDI SDK not found at $$NDI_SDK_ROOT. Building without NDI slide output support.)
     }

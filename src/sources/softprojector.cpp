@@ -40,6 +40,79 @@ bool isOptionalScreenEnabled(int requestedIndex, int screenCount)
 {
     return requestedIndex >= 0 && requestedIndex < screenCount;
 }
+
+QRect compactDisplayGeometry(const QRect &screenGeometry, int offsetIndex)
+{
+    const int margin = 24 + offsetIndex * 28;
+    const int maxWidth = qMax(240, screenGeometry.width() - margin * 2);
+    const int preferredWidth = qBound(320, screenGeometry.width() / 3, 640);
+    const int width = qMin(preferredWidth, maxWidth);
+    const int height = qMin(qMax(180, width * screenGeometry.height() / qMax(1, screenGeometry.width())),
+                            qMax(180, screenGeometry.height() - margin * 2));
+
+    const int x = qMax(screenGeometry.left() + margin,
+                       screenGeometry.left() + screenGeometry.width() - width - margin);
+    const int y = qMin(screenGeometry.top() + margin,
+                       screenGeometry.top() + screenGeometry.height() - height);
+
+    return QRect(x, y, width, height);
+}
+
+QSize screenOutputSize(QScreen *screen)
+{
+    if (!screen)
+        return QSize();
+
+    const QSize logicalSize = screen->geometry().size();
+    const qreal pixelRatio = screen->devicePixelRatio();
+    return QSize(qMax(1, qRound(logicalSize.width() * pixelRatio)),
+                 qMax(1, qRound(logicalSize.height() * pixelRatio)));
+}
+
+QSize customOutputSize(const GeneralSettings &settings)
+{
+    if (!settings.customNdiOutputResolutionEnabled)
+        return QSize();
+
+    return QSize(qMax(1, settings.customNdiOutputWidth),
+                 qMax(1, settings.customNdiOutputHeight));
+}
+
+QSize outputSizeToLogicalWindowSize(const QSize &outputSize, QScreen *screen)
+{
+    if (!outputSize.isValid())
+        return QSize();
+
+    const qreal pixelRatio = screen ? screen->devicePixelRatio() : 1.0;
+    return QSize(qMax(1, qRound(outputSize.width() / pixelRatio)),
+                 qMax(1, qRound(outputSize.height() / pixelRatio)));
+}
+
+QRect centeredDisplayGeometry(const QRect &screenGeometry, const QSize &windowSize)
+{
+    const int x = screenGeometry.left() + (screenGeometry.width() - windowSize.width()) / 2;
+    const int y = screenGeometry.top() + (screenGeometry.height() - windowSize.height()) / 2;
+    return QRect(QPoint(x, y), windowSize);
+}
+
+void configureDisplayWindow(ProjectorDisplayScreen *display, QScreen *screen, const GeneralSettings &settings, int offsetIndex)
+{
+    if (!display || !screen)
+        return;
+
+    const QRect screenGeometry = screen->geometry();
+    const QSize configuredOutputSize = customOutputSize(settings);
+    const QSize outputSize = configuredOutputSize.isValid() ? configuredOutputSize : screenOutputSize(screen);
+    const bool compact = settings.displayIsCompact;
+    const QRect displayGeometry = compact ? compactDisplayGeometry(screenGeometry, offsetIndex)
+                                          : (configuredOutputSize.isValid()
+                                                 ? centeredDisplayGeometry(screenGeometry, outputSizeToLogicalWindowSize(outputSize, screen))
+                                                 : screenGeometry);
+
+    display->setOutputSize(outputSize);
+    display->setMinimumSize(compact ? QSize(320, 180) : QSize(0, 0));
+    display->setGeometry(displayGeometry);
+}
 }
 
 SoftProjector::SoftProjector(QWidget *parent)
@@ -117,8 +190,15 @@ SoftProjector::SoftProjector(QWidget *parent)
     ui->setupUi(this);
     spStartupLog("SoftProjector: ui setup complete");
 
-    // Set up shortcut Ctrl+F1 for turning display on/off
+    // Set up shortcut for turning display on/off.
+    // macOS can reserve function-key shortcuts at the system layer.
+#ifdef Q_OS_MACOS
+    ui->actionCloseDisplay->setShortcut(QKeySequence(Qt::SHIFT | Qt::Key_D));
+    ui->actionCloseDisplay->setToolTip(tr("Turn Display Screen On/Off (Shift+D)"));
+#else
     ui->actionCloseDisplay->setShortcut(QKeySequence(Qt::CTRL | Qt::Key_F1));
+    ui->actionCloseDisplay->setToolTip(tr("Turn Display Screen On/Off (Ctrl+F1)"));
+#endif
     ui->actionCloseDisplay->setShortcutContext(Qt::ApplicationShortcut);
 
     // Create action group for language slections
@@ -270,23 +350,18 @@ SoftProjector::~SoftProjector()
 void SoftProjector::positionDisplayWindow()
 {
     spStartupLog("SoftProjector: positionDisplayWindow start");
-    // Position the display window as needed (including setting "always on top" flag,
-    // showing full screen / normal mode, and positioning it on the right screen)
-
+    // Keep projector outputs as regular windows instead of native macOS
+    // fullscreen Spaces so they can remain in the background for NDI.
+    Qt::WindowFlags displayFlags = Qt::Window;
+    if (!mySettings.general.displayIsCompact)
+        displayFlags |= Qt::FramelessWindowHint;
     if (mySettings.general.displayIsOnTop)
-    {
-        pds1->setWindowFlags(Qt::WindowStaysOnTopHint);
-        pds2->setWindowFlags(Qt::WindowStaysOnTopHint);
-        pds3->setWindowFlags(Qt::WindowStaysOnTopHint);
-        pds4->setWindowFlags(Qt::WindowStaysOnTopHint);
-    }
-    else
-    {
-        // pds1->setWindowFlags(Qt::WindowStaysOnBottomHint); // Do not show always on top
-        // pds2->setWindowFlags(Qt::WindowStaysOnBottomHint); // Do not show always on top
-        // pds3->setWindowFlags(Qt::WindowStaysOnBottomHint); // Do not show always on top
-        // pds4->setWindowFlags(Qt::WindowStaysOnBottomHint); // Do not show always on top
-    }
+        displayFlags |= Qt::WindowStaysOnTopHint;
+
+    pds1->setWindowFlags(displayFlags);
+    pds2->setWindowFlags(displayFlags);
+    pds3->setWindowFlags(displayFlags);
+    pds4->setWindowFlags(displayFlags);
 
     QScreen *primaryScreen = QApplication::primaryScreen();
     if (!primaryScreen)
@@ -315,18 +390,20 @@ void SoftProjector::positionDisplayWindow()
         // if (desktop->isVirtualDesktop())
         {
             // Move the display widget to screen 1 (secondary screen):
-            pds1->setGeometry(screens.at(primaryDisplayIndex)->geometry());
+            configureDisplayWindow(pds1, screens.at(primaryDisplayIndex), mySettings.general, 0);
         }
 
-        pds1->setCursor(Qt::BlankCursor); // Sets a Blank Mouse to the screen
-        pds1->resetImGenSize();
+        if (mySettings.general.displayIsCompact)
+            pds1->unsetCursor();
+        else
+            pds1->setCursor(Qt::BlankCursor); // Sets a Blank Mouse to the screen
         pds1->renderPassiveText(theme.passive.backgroundPix, theme.passive.useBackground);
         pds1->setControlsVisible(false);
         spStartupLog("SoftProjector: primary passive screen prepared");
 
         if (mySettings.general.displayOnStartUp)
         {
-            pds1->showFullScreen();
+            pds1->showDisplayWindow();
 
             ui->actionCloseDisplay->setChecked(true);
             updateCloseDisplayButtons(true);
@@ -339,17 +416,19 @@ void SoftProjector::positionDisplayWindow()
             // if (desktop->isVirtualDesktop())
             {
                 // Move the display widget to screen 1 (secondary screen):
-                pds2->setGeometry(screens.at(mySettings.general.displayScreen2)->geometry());
-                pds2->resetImGenSize();
+                configureDisplayWindow(pds2, screens.at(mySettings.general.displayScreen2), mySettings.general, 1);
             }
 
-            pds2->setCursor(Qt::BlankCursor); // Sets a Blank Mouse to the screen
+            if (mySettings.general.displayIsCompact)
+                pds2->unsetCursor();
+            else
+                pds2->setCursor(Qt::BlankCursor); // Sets a Blank Mouse to the screen
             pds2->renderPassiveText(theme.passive2.backgroundPix, theme.passive2.useBackground);
             pds2->setControlsVisible(false);
             spStartupLog("SoftProjector: secondary passive screen prepared");
             if (mySettings.general.displayOnStartUp)
             {
-                pds2->showFullScreen();
+                pds2->showDisplayWindow();
             }
         }
         else
@@ -357,7 +436,7 @@ void SoftProjector::positionDisplayWindow()
             if (mySettings.general.displayScreen2 >= 0)
                 qWarning() << "Saved secondary display index" << mySettings.general.displayScreen2 << "is invalid. Disabling display 2.";
             hasDisplayScreen2 = false;
-            pds2->hide();
+            pds2->hideDisplayWindow();
         }
 
         // check if to display tertiary display screen
@@ -367,16 +446,18 @@ void SoftProjector::positionDisplayWindow()
             // if (desktop->isVirtualDesktop())
             {
                 // Move the display widget to screen 1 (tertiary screen):
-                pds3->setGeometry(screens.at(mySettings.general.displayScreen3)->geometry());
-                pds3->resetImGenSize();
+                configureDisplayWindow(pds3, screens.at(mySettings.general.displayScreen3), mySettings.general, 2);
             }
-            pds3->setCursor(Qt::BlankCursor); // Sets a Blank Mouse to the screen
+            if (mySettings.general.displayIsCompact)
+                pds3->unsetCursor();
+            else
+                pds3->setCursor(Qt::BlankCursor); // Sets a Blank Mouse to the screen
             pds3->renderPassiveText(theme.passive3.backgroundPix, theme.passive3.useBackground);
             pds3->setControlsVisible(false);
             spStartupLog("SoftProjector: tertiary passive screen prepared");
             if (mySettings.general.displayOnStartUp)
             {
-                pds3->showFullScreen();
+                pds3->showDisplayWindow();
             }
         }
         else
@@ -384,7 +465,7 @@ void SoftProjector::positionDisplayWindow()
             if (mySettings.general.displayScreen3 >= 0)
                 qWarning() << "Saved tertiary display index" << mySettings.general.displayScreen3 << "is invalid. Disabling display 3.";
             hasDisplayScreen3 = false;
-            pds3->hide();
+            pds3->hideDisplayWindow();
         }
 
         // check if to display quaternary display screen
@@ -394,16 +475,18 @@ void SoftProjector::positionDisplayWindow()
             // if (desktop->isVirtualDesktop())
             {
                 // Move the display widget to screen 1 (quaternary screen):
-                pds4->setGeometry(screens.at(mySettings.general.displayScreen4)->geometry());
-                pds4->resetImGenSize();
+                configureDisplayWindow(pds4, screens.at(mySettings.general.displayScreen4), mySettings.general, 3);
             }
-            pds4->setCursor(Qt::BlankCursor); // Sets a Blank Mouse to the screen
+            if (mySettings.general.displayIsCompact)
+                pds4->unsetCursor();
+            else
+                pds4->setCursor(Qt::BlankCursor); // Sets a Blank Mouse to the screen
             pds4->renderPassiveText(theme.passive4.backgroundPix, theme.passive4.useBackground);
             pds4->setControlsVisible(false);
             spStartupLog("SoftProjector: quaternary passive screen prepared");
             if (mySettings.general.displayOnStartUp)
             {
-                pds4->showFullScreen();
+                pds4->showDisplayWindow();
             }
         }
         else
@@ -411,7 +494,7 @@ void SoftProjector::positionDisplayWindow()
             if (mySettings.general.displayScreen4 >= 0)
                 qWarning() << "Saved quaternary display index" << mySettings.general.displayScreen4 << "is invalid. Disabling display 4.";
             hasDisplayScreen4 = false;
-            pds4->hide();
+            pds4->hideDisplayWindow();
         }
 
         // specify that there is more than one diplay screen(monitor) availbale
@@ -422,8 +505,7 @@ void SoftProjector::positionDisplayWindow()
         // Single monitor only: Do not show on strat up.
         // Will be shown only when items were sent to the projector.
         qDebug() << "Setting Primary screen";
-        pds1->setGeometry(screens.at(normalizedScreenIndex(0, screenCount))->geometry());
-        pds1->resetImGenSize();
+        configureDisplayWindow(pds1, screens.at(normalizedScreenIndex(0, screenCount)), mySettings.general, 0);
         showDisplayScreen(false);
         spStartupLog("SoftProjector: single-screen passive setup complete");
         isSingleScreen = true;
@@ -438,13 +520,13 @@ void SoftProjector::showDisplayScreen(bool show)
 {
     if (show)
     {
-        pds1->showFullScreen();
+        pds1->showDisplayWindow();
         pds1->positionControls(mySettings.general.displayControls);
         pds1->setControlsVisible(true);
     }
     else
     {
-        pds1->hide();
+        pds1->hideDisplayWindow();
         QPixmap p;
         pds1->renderPassiveText(p, false);
         ui->actionCloseDisplay->setEnabled(false);
@@ -504,6 +586,10 @@ void SoftProjector::updateSetting(GeneralSettings &g, Theme &t, SlideShowSetting
     pds2->setNdiOutputEnabled(mySettings.general.ndiOutputEnabled);
     pds3->setNdiOutputEnabled(mySettings.general.ndiOutputEnabled);
     pds4->setNdiOutputEnabled(mySettings.general.ndiOutputEnabled);
+    pds1->setTransitionDurationMs(mySettings.general.transitionDurationMs);
+    pds2->setTransitionDurationMs(mySettings.general.transitionDurationMs);
+    pds3->setTransitionDurationMs(mySettings.general.transitionDurationMs);
+    pds4->setTransitionDurationMs(mySettings.general.transitionDurationMs);
 }
 
 void SoftProjector::applySetting(GeneralSettings &g, Theme &t, SlideShowSettings &s,
@@ -1188,34 +1274,34 @@ void SoftProjector::on_actionCloseDisplay_triggered()
 {
     if (ui->actionCloseDisplay->isChecked())
     {
-        pds1->showFullScreen();
+        pds1->showDisplayWindow();
         if (hasDisplayScreen2)
         {
-            pds2->showFullScreen();
+            pds2->showDisplayWindow();
         }
         if (hasDisplayScreen3)
         {
-            pds3->showFullScreen();
+            pds3->showDisplayWindow();
         }
         if (hasDisplayScreen4)
         {
-            pds4->showFullScreen();
+            pds4->showDisplayWindow();
         }
     }
     else
     {
-        pds1->hide();
+        pds1->hideDisplayWindow();
         if (hasDisplayScreen2)
         {
-            pds2->hide();
+            pds2->hideDisplayWindow();
         }
         if (hasDisplayScreen3)
         {
-            pds3->hide();
+            pds3->hideDisplayWindow();
         }
         if (hasDisplayScreen4)
         {
-            pds4->hide();
+            pds4->hideDisplayWindow();
         }
         showing = false;
     }

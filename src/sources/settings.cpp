@@ -732,7 +732,12 @@ GeneralSettings::GeneralSettings()
 {
     // Apply General Defauls
     displayIsOnTop = false;
+    displayIsCompact = false;
     ndiOutputEnabled = false;
+    customNdiOutputResolutionEnabled = false;
+    customNdiOutputWidth = 1920;
+    customNdiOutputHeight = 1080;
+    transitionDurationMs = 500;
     displayScreen = 0;
     displayScreen2 = -1; // interger "-1" mean "None" or not to display
     displayScreen3 = -1;
@@ -809,8 +814,18 @@ void Settings::loadSettings()
                 v = set.at(1).trimmed();
                 if(n == "displayIsOnTop")
                     general.displayIsOnTop = (v=="true");
+                else if(n == "displayIsCompact")
+                    general.displayIsCompact = (v=="true");
                 else if (n == "ndiOutputEnabled")
                     general.ndiOutputEnabled = (v == "true");
+                else if (n == "customNdiOutputResolutionEnabled")
+                    general.customNdiOutputResolutionEnabled = (v == "true");
+                else if (n == "customNdiOutputWidth")
+                    general.customNdiOutputWidth = qMax(1, v.toInt());
+                else if (n == "customNdiOutputHeight")
+                    general.customNdiOutputHeight = qMax(1, v.toInt());
+                else if (n == "transitionDurationMs")
+                    general.transitionDurationMs = qBound(0, v.toInt(), 10000);
                 else if(n == "displayOnStartUp")
                     general.displayOnStartUp = (v=="true");
                 else if(n == "currentThemeId")
@@ -975,10 +990,21 @@ void Settings::saveSettings()
         gset = "displayIsOnTop = true";
     else
         gset = "displayIsOnTop = false";
+    if(general.displayIsCompact)
+        gset += "\ndisplayIsCompact = true";
+    else
+        gset += "\ndisplayIsCompact = false";
     if (general.ndiOutputEnabled)
         gset += "\nndiOutputEnabled = true";
     else
         gset += "\nndiOutputEnabled = false";
+    if (general.customNdiOutputResolutionEnabled)
+        gset += "\ncustomNdiOutputResolutionEnabled = true";
+    else
+        gset += "\ncustomNdiOutputResolutionEnabled = false";
+    gset += "\ncustomNdiOutputWidth = " + QString::number(general.customNdiOutputWidth);
+    gset += "\ncustomNdiOutputHeight = " + QString::number(general.customNdiOutputHeight);
+    gset += "\ntransitionDurationMs = " + QString::number(general.transitionDurationMs);
     if(general.displayOnStartUp)
         gset += "\ndisplayOnStartUp = true";
     else

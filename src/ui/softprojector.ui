@@ -690,7 +690,10 @@
     <string>On / Off</string>
    </property>
    <property name="toolTip">
-    <string>Turn Display Screen On/Off (Ctrl+F1)</string>
+    <string>Turn Display Screen On/Off (Shift+D)</string>
+   </property>
+   <property name="shortcut">
+    <string>Shift+D</string>
    </property>
   </action>
  </widget>

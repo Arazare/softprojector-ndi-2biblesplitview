@@ -76,6 +76,10 @@ void SettingsDialog::loadSettings(GeneralSettings &sets, Theme &thm, SlideShowSe
 
     // remember main display window setting if they will be changed
     is_always_on_top = gsettings.displayIsOnTop;
+    is_compact_display = gsettings.displayIsCompact;
+    is_custom_ndi_output_resolution = gsettings.customNdiOutputResolutionEnabled;
+    custom_ndi_output_width = gsettings.customNdiOutputWidth;
+    custom_ndi_output_height = gsettings.customNdiOutputHeight;
     current_display_screen = gsettings.displayScreen;
     currentDisplayScreen2 = gsettings.displayScreen2;
     currentDisplayScreen3 = gsettings.displayScreen3;
@@ -163,6 +167,10 @@ void SettingsDialog::applySettings()
 
     // Update <display_on_top> only when changed, or when screen location has been changed
     if(is_always_on_top!=gsettings.displayIsOnTop
+            || is_compact_display!=gsettings.displayIsCompact
+            || is_custom_ndi_output_resolution!=gsettings.customNdiOutputResolutionEnabled
+            || custom_ndi_output_width!=gsettings.customNdiOutputWidth
+            || custom_ndi_output_height!=gsettings.customNdiOutputHeight
             || current_display_screen!=gsettings.displayScreen
             || currentDisplayScreen2!=gsettings.displayScreen2
             || currentDisplayScreen3!=gsettings.displayScreen3
@@ -179,6 +187,10 @@ void SettingsDialog::applySettings()
 
     // reset display holders
     is_always_on_top = gsettings.displayIsOnTop;
+    is_compact_display = gsettings.displayIsCompact;
+    is_custom_ndi_output_resolution = gsettings.customNdiOutputResolutionEnabled;
+    custom_ndi_output_width = gsettings.customNdiOutputWidth;
+    custom_ndi_output_height = gsettings.customNdiOutputHeight;
     current_display_screen = gsettings.displayScreen;
     currentDisplayScreen2 = gsettings.displayScreen2;
     currentDisplayScreen3 = gsettings.displayScreen3;

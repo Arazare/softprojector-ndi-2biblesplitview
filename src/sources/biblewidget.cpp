@@ -22,6 +22,27 @@
 #include "../headers/song.hpp"
 //#include <time.h>
 
+namespace {
+bool isRussianWisdomBook(const QString &book)
+{
+    const QString normalized = book.trimmed();
+    return normalized == QString::fromUtf8("Псалтырь")
+            || normalized == QString::fromUtf8("Псалтирь")
+            || normalized == QString::fromUtf8("Притчи")
+            || normalized == QString::fromUtf8("Екклесиаст")
+            || normalized == QString::fromUtf8("Песни Песней");
+}
+
+bool isRussianGospelBook(const QString &book)
+{
+    const QString normalized = book.trimmed();
+    return normalized == QString::fromUtf8("От Матфея")
+            || normalized == QString::fromUtf8("От Марка")
+            || normalized == QString::fromUtf8("От Луки")
+            || normalized == QString::fromUtf8("От Иоанна");
+}
+}
+
 //double diffclock(clock_t clock1,clock_t clock2)
 //{
 //        double diffticks=clock1-clock2;
@@ -89,9 +110,34 @@ void BibleWidget::loadBibles(QString initialId)
     {
         bible.setBiblesId(mySettings.operatorBible);
         bible.loadOperatorBible();
-        ui->listBook->clear();
-        ui->listBook->addItems(bible.getBooks());
+        populateBookList(bible.getBooks());
         ui->listBook->setCurrentRow(0);
+    }
+}
+
+void BibleWidget::populateBookList(const QStringList &books)
+{
+    ui->listBook->clear();
+
+    const QColor bronzeBackground(82, 55, 24);
+    const QColor bronzeForeground(255, 248, 231);
+    const QColor gospelBackground(92, 19, 19);
+    const QColor gospelForeground(255, 238, 238);
+
+    for (int i = 0; i < books.count(); ++i)
+    {
+        QListWidgetItem *item = new QListWidgetItem(books.at(i));
+        if (isRussianWisdomBook(books.at(i)))
+        {
+            item->setBackground(QBrush(bronzeBackground));
+            item->setForeground(QBrush(bronzeForeground));
+        }
+        else if (isRussianGospelBook(books.at(i)))
+        {
+            item->setBackground(QBrush(gospelBackground));
+            item->setForeground(QBrush(gospelForeground));
+        }
+        ui->listBook->addItem(item);
     }
 }
 
@@ -241,8 +287,7 @@ void BibleWidget::on_lineEditBook_textChanged(QString text)
         if( ui->listBook->count() != all_books.count() )
         {
             // This is an important optimization
-            ui->listBook->clear();
-            ui->listBook->addItems(all_books);
+            populateBookList(all_books);
         }
     }
     else
@@ -278,8 +323,7 @@ void BibleWidget::on_lineEditBook_textChanged(QString text)
         {
             // This is an important optimization
             // FIXME don't just check the count; check values
-            ui->listBook->clear();
-            ui->listBook->addItems(filtered_books);
+            populateBookList(filtered_books);
         }
     }
 
@@ -421,8 +465,7 @@ void BibleWidget::on_search_results_list_currentRowChanged(int currentRow)
 
         if(ui->listBook->count() != all_books.count())
         {
-            ui->listBook->clear();
-            ui->listBook->addItems(all_books);
+            populateBookList(all_books);
         }
 
         int row = all_books.indexOf(search_results.at(currentRow).book);
@@ -474,8 +517,7 @@ void BibleWidget::setSelectedHistory(BibleHistory &b)
     QStringList all_books = bible.getBooks();
     if(ui->listBook->count()!=all_books.count())
     {
-        ui->listBook->clear();
-        ui->listBook->addItems(all_books);
+        populateBookList(all_books);
     }
     QString bk;
     int ch,vr,vrl;

@@ -29,15 +29,15 @@
 
 QString spStartupLogDirectory()
 {
-    QString dataRoot = QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation);
+    QString dataRoot = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
     if (dataRoot.isEmpty())
-        dataRoot = QDir::homePath();
+        dataRoot = QDir::homePath() + QDir::separator() + "SoftProjector";
 
     QDir dataDir(dataRoot);
     if (!dataDir.exists())
         dataDir.mkpath(".");
 
-    QString logDirPath = dataDir.filePath("SoftProjector/Logs");
+    QString logDirPath = dataDir.filePath("Logs");
     QDir logDir(logDirPath);
     if (!logDir.exists())
         logDir.mkpath(".");

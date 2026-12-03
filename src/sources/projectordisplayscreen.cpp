@@ -24,6 +24,7 @@
 #include <QImage>
 #include <QPainter>
 #include <QQmlError>
+#include <QTimer>
 
 namespace {
 int g_projectorDisplayCounter = 0;
@@ -35,6 +36,37 @@ QObject *displayRootObject(QQuickView *view)
 
     return view->rootObject();
 }
+
+void blendRgb32Frames(const QImage &startFrame, const QImage &targetFrame, qreal progress, QImage &outFrame)
+{
+    if (startFrame.size() != targetFrame.size() || startFrame.isNull() || targetFrame.isNull())
+        return;
+
+    if (outFrame.size() != startFrame.size() || outFrame.format() != QImage::Format_RGB32)
+        outFrame = QImage(startFrame.size(), QImage::Format_RGB32);
+
+    const int alpha = qBound(0, qRound(progress * 256.0), 256);
+    const int invAlpha = 256 - alpha;
+    const int width = startFrame.width();
+    const int height = startFrame.height();
+
+    for (int y = 0; y < height; ++y)
+    {
+        const QRgb *startLine = reinterpret_cast<const QRgb *>(startFrame.constScanLine(y));
+        const QRgb *targetLine = reinterpret_cast<const QRgb *>(targetFrame.constScanLine(y));
+        QRgb *outLine = reinterpret_cast<QRgb *>(outFrame.scanLine(y));
+
+        for (int x = 0; x < width; ++x)
+        {
+            const QRgb startPixel = startLine[x];
+            const QRgb targetPixel = targetLine[x];
+            const int r = ((qRed(startPixel) * invAlpha) + (qRed(targetPixel) * alpha)) >> 8;
+            const int g = ((qGreen(startPixel) * invAlpha) + (qGreen(targetPixel) * alpha)) >> 8;
+            const int b = ((qBlue(startPixel) * invAlpha) + (qBlue(targetPixel) * alpha)) >> 8;
+            outLine[x] = qRgb(r, g, b);
+        }
+    }
+}
 }
 
 ProjectorDisplayScreen::ProjectorDisplayScreen(QWidget *parent) :
@@ -43,13 +75,14 @@ ProjectorDisplayScreen::ProjectorDisplayScreen(QWidget *parent) :
 {
     ui->setupUi(this);
     dispView = new QQuickView;
+    dispView->setResizeMode(QQuickView::SizeRootObjectToView);
     imProvider = new SpImageProvider;
     dispView->engine()->addImageProvider(QLatin1String("improvider"),imProvider);
-    QWidget *w = QWidget::createWindowContainer(dispView,this);
+    displayContainer = QWidget::createWindowContainer(dispView,this);
     connect(dispView, &QQuickView::statusChanged,
             this, &ProjectorDisplayScreen::handleDisplayStatusChanged);
     dispView->setSource(QUrl("qrc:/qml/qml/DisplayArea.qml"));
-    ui->verticalLayout->addWidget(w);
+    ui->verticalLayout->addWidget(displayContainer);
 
     backImSwitch1 = backImSwitch2 = textImSwitch1 = textImSwitch2 = false;
     back1to2 = text1to2 = isNewBack = true;
@@ -58,12 +91,17 @@ ProjectorDisplayScreen::ProjectorDisplayScreen(QWidget *parent) :
     m_color.setRgb(0,0,0,0);// = QColor(QColor::black());
     ndiBackOffset = QPoint(0, 0);
     ndiOutputEnabled = false;
+    transitionDurationMs = 500;
     m_displayIndex = ++g_projectorDisplayCounter;
     m_displaySignalsConnected = false;
     m_hasCurrentVideoSource = false;
     m_currentVideoFillMode = int(Qt::KeepAspectRatio);
     m_currentVideoLoops = int(QMediaPlayer::Once);
     ndiSender = new NdiSlideSender(QString("SoftProjector Slides %1").arg(m_displayIndex), this);
+    ndiTransitionTimer = new QTimer(this);
+    ndiTransitionTimer->setInterval(33);
+    connect(ndiTransitionTimer, &QTimer::timeout,
+            this, &ProjectorDisplayScreen::sendNdiTransitionFrame);
     handleDisplayStatusChanged(dispView->status());
 }
 
@@ -75,7 +113,49 @@ ProjectorDisplayScreen::~ProjectorDisplayScreen()
 
 void ProjectorDisplayScreen::resetImGenSize()
 {
-    imGen.setScreenSize(this->size());
+    setOutputSize(this->size());
+}
+
+void ProjectorDisplayScreen::setOutputSize(const QSize &size)
+{
+    if (!size.isValid())
+        return;
+
+    ndiTransitionTimer->stop();
+    ndiCurrentFrame = QImage();
+    ndiTransitionStartFrame = QImage();
+    ndiTransitionTargetFrame = QImage();
+    ndiTransitionFrame = QImage();
+    imGen.setScreenSize(size);
+    applyOutputSizeToView();
+}
+
+void ProjectorDisplayScreen::showDisplayWindow()
+{
+    if (displayContainer)
+        displayContainer->show();
+    if (dispView)
+        dispView->show();
+
+    if (windowState() & Qt::WindowFullScreen)
+        setWindowState(windowState() & ~Qt::WindowFullScreen);
+
+    showNormal();
+    show();
+}
+
+void ProjectorDisplayScreen::hideDisplayWindow()
+{
+    if (dispView)
+        dispView->hide();
+    if (displayContainer)
+        displayContainer->hide();
+
+    if (windowState() & Qt::WindowFullScreen)
+        setWindowState(windowState() & ~Qt::WindowFullScreen);
+    showNormal();
+
+    hide();
 }
 
 void ProjectorDisplayScreen::setNdiOutputEnabled(bool enabled)
@@ -83,13 +163,25 @@ void ProjectorDisplayScreen::setNdiOutputEnabled(bool enabled)
     ndiOutputEnabled = enabled;
     ndiSender->setStreamingEnabled(enabled);
 
-    if (!ndiOutputEnabled)
+    if (!ndiOutputEnabled) {
+        ndiTransitionTimer->stop();
+        ndiCurrentFrame = QImage();
+        ndiTransitionStartFrame = QImage();
+        ndiTransitionTargetFrame = QImage();
+        ndiTransitionFrame = QImage();
         return;
+    }
 
     if (backType == B_VIDEO)
         clearNdiFrame();
     else if (!ndiBackPixmap.isNull() || !ndiTextPixmap.isNull())
         updateNdiFrame();
+}
+
+void ProjectorDisplayScreen::setTransitionDurationMs(int durationMs)
+{
+    transitionDurationMs = qBound(0, durationMs, 10000);
+    applyTransitionDurationToView();
 }
 
 void ProjectorDisplayScreen::connectDisplaySignals()
@@ -118,6 +210,8 @@ void ProjectorDisplayScreen::handleDisplayStatusChanged(QQuickView::Status statu
     if (status == QQuickView::Ready) {
         spStartupLog(QString("ProjectorDisplayScreen %1: QML ready").arg(m_displayIndex));
         connectDisplaySignals();
+        applyOutputSizeToView();
+        applyTransitionDurationToView();
         syncDisplayToView();
         return;
     }
@@ -143,6 +237,9 @@ void ProjectorDisplayScreen::syncDisplayToView()
     if (!root)
         return;
 
+    applyOutputSizeToView();
+    applyTransitionDurationToView();
+
     if (!ndiBackPixmap.isNull())
         applyBackPixmapToView(ndiBackPixmap);
 
@@ -160,6 +257,26 @@ void ProjectorDisplayScreen::syncDisplayToView()
     }
 
     updateScreen();
+}
+
+void ProjectorDisplayScreen::applyOutputSizeToView()
+{
+    QObject *root = displayRootObject(dispView);
+    if (!root)
+        return;
+
+    const QSize outputSize = imGen.getScreenSize();
+    root->setProperty("outputWidth", outputSize.width());
+    root->setProperty("outputHeight", outputSize.height());
+}
+
+void ProjectorDisplayScreen::applyTransitionDurationToView()
+{
+    QObject *root = displayRootObject(dispView);
+    if (!root)
+        return;
+
+    root->setProperty("tranTime", transitionDurationMs);
 }
 
 void ProjectorDisplayScreen::applyBackPixmapToView(const QPixmap &p)
@@ -454,6 +571,7 @@ void ProjectorDisplayScreen::renderNotText()
 void ProjectorDisplayScreen::renderPassiveText(QPixmap &back, bool useBack)
 {
     m_hasCurrentVideoSource = false;
+    tranType = TR_FADE;
     setTextPixmap(imGen.generateEmptyImage());
     if(useBack)
     {
@@ -467,7 +585,7 @@ void ProjectorDisplayScreen::renderPassiveText(QPixmap &back, bool useBack)
     }
 
     updateScreen();
-    clearNdiFrame();
+    updateNdiFrame();
 }
 
 void ProjectorDisplayScreen::renderBibleText(Verse bVerse, BibleSettings &bSets)
@@ -676,9 +794,14 @@ void ProjectorDisplayScreen::updateNdiFrame()
     if(!ndiOutputEnabled)
         return;
 
+    submitNdiFrame(composeNdiFrame(), true);
+}
+
+QImage ProjectorDisplayScreen::composeNdiFrame()
+{
     QSize frameSize = imGen.getScreenSize();
     if(!frameSize.isValid())
-        return;
+        return QImage();
 
     QImage frame(frameSize, QImage::Format_RGB32);
     frame.fill(Qt::black);
@@ -690,7 +813,76 @@ void ProjectorDisplayScreen::updateNdiFrame()
         painter.drawPixmap(0, 0, ndiTextPixmap);
     painter.end();
 
-    ndiSender->submitFrame(frame);
+    return frame;
+}
+
+void ProjectorDisplayScreen::submitNdiFrame(const QImage &frame, bool allowTransition)
+{
+    if(!ndiOutputEnabled || frame.isNull())
+        return;
+
+    if(ndiTransitionTimer->isActive()
+            && !ndiTransitionStartFrame.isNull()
+            && !ndiTransitionTargetFrame.isNull())
+    {
+        const qreal progress = qBound<qreal>(0.0,
+                                             qreal(ndiTransitionElapsed.elapsed()) / qMax(1, transitionDurationMs),
+                                             1.0);
+        blendRgb32Frames(ndiTransitionStartFrame, ndiTransitionTargetFrame, progress, ndiTransitionFrame);
+        ndiCurrentFrame = ndiTransitionFrame;
+        ndiTransitionTimer->stop();
+    }
+    else if(ndiTransitionTimer->isActive())
+    {
+        ndiTransitionTimer->stop();
+    }
+
+    const bool canTransition = allowTransition
+            && tranType == TR_FADE
+            && transitionDurationMs > 0
+            && !ndiCurrentFrame.isNull()
+            && ndiCurrentFrame.size() == frame.size();
+
+    if(!canTransition)
+    {
+        ndiCurrentFrame = frame;
+        ndiTransitionStartFrame = QImage();
+        ndiTransitionTargetFrame = QImage();
+        ndiTransitionFrame = QImage();
+        ndiSender->submitFrame(frame);
+        return;
+    }
+
+    ndiTransitionStartFrame = ndiCurrentFrame;
+    ndiTransitionTargetFrame = frame;
+    ndiTransitionElapsed.restart();
+    sendNdiTransitionFrame();
+    ndiTransitionTimer->start();
+}
+
+void ProjectorDisplayScreen::sendNdiTransitionFrame()
+{
+    if(!ndiOutputEnabled || ndiTransitionStartFrame.isNull() || ndiTransitionTargetFrame.isNull())
+    {
+        ndiTransitionTimer->stop();
+        return;
+    }
+
+    const qreal progress = qBound<qreal>(0.0,
+                                         qreal(ndiTransitionElapsed.elapsed()) / qMax(1, transitionDurationMs),
+                                         1.0);
+
+    blendRgb32Frames(ndiTransitionStartFrame, ndiTransitionTargetFrame, progress, ndiTransitionFrame);
+    ndiSender->submitFrame(ndiTransitionFrame);
+
+    if(progress >= 1.0)
+    {
+        ndiTransitionTimer->stop();
+        ndiCurrentFrame = ndiTransitionTargetFrame;
+        ndiTransitionStartFrame = QImage();
+        ndiTransitionTargetFrame = QImage();
+        ndiTransitionFrame = QImage();
+    }
 }
 
 void ProjectorDisplayScreen::clearNdiFrame()
@@ -698,7 +890,14 @@ void ProjectorDisplayScreen::clearNdiFrame()
     if(!ndiOutputEnabled)
         return;
 
-    ndiSender->clearFrame(imGen.getScreenSize(), Qt::black);
+    ndiTransitionTimer->stop();
+    QSize frameSize = imGen.getScreenSize();
+    if(!frameSize.isValid())
+        return;
+
+    QImage frame(frameSize, QImage::Format_RGB32);
+    frame.fill(Qt::black);
+    submitNdiFrame(frame, false);
 }
 
 void ProjectorDisplayScreen::positionControls(DisplayControlsSettings &dSettings)
