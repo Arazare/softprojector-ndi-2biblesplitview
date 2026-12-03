@@ -573,7 +573,8 @@ void ProjectorDisplayScreen::renderNotText()
     tranType = TR_FADE;
     setTextPixmap(imGen.generateEmptyImage());
     updateScreen();
-    clearNdiFrame();
+    // Fade the NDI output too (the window's QML transition doesn't render while minimized)
+    updateNdiFrame();
 }
 
 void ProjectorDisplayScreen::renderPassiveText(QPixmap &back, bool useBack)
