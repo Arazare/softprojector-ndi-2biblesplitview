@@ -277,8 +277,27 @@ void ImageGenerator::drawBibleText(QPainter *painter, bool isShadow)
     }
 
     // Adjust tops for 2nd and 3rd translations
-    int top2 = top + maxh;
-    int top3 = top + maxh + maxh;
+    // Order of rendering (top to bottom): 0:P,S,T 1:P,T,S 2:S,P,T 3:S,T,P 4:T,P,S 5:T,S,P
+    // Only the Bibles that are in use take a slot.
+    static const int orders[6][3] = {{0,1,2},{0,2,1},{1,0,2},{1,2,0},{2,0,1},{2,1,0}};
+    int ro = m_bSets.versions.renderOrder;
+    if(ro < 0 || ro > 5)
+        ro = 0;
+    const bool present[3] = {havePrimary, haveSecondary, haveTrinary};
+    int slotTop[3] = {top, top, top};
+    int slot = 0;
+    for(int k = 0; k < 3; ++k)
+    {
+        int v = orders[ro][k];
+        if(present[v])
+        {
+            slotTop[v] = top + slot * maxh;
+            ++slot;
+        }
+    }
+    int top1 = slotTop[0];
+    int top2 = slotTop[1];
+    int top3 = slotTop[2];
 
     // Rects for storing the position of the text and caption drawing:
     QRect trect1, crect1, trect2, crect2, trect3, crect3;
@@ -319,7 +338,7 @@ void ImageGenerator::drawBibleText(QPainter *painter, bool isShadow)
                 // Prepare primary version
                 // Figure out how much space the drawing will take at the current font size:
                 drawBibleTextToRect(painter,trect1,crect1,m_verse.primary_text,m_verse.primary_caption,
-                                    tflags,cflags,top,left,w,maxh);
+                                    tflags,cflags,top1,left,w,maxh);
 
                 // Make sure that all fits into the screen
                 exit1 = ((trect1.height()+crect1.height())<=maxh);

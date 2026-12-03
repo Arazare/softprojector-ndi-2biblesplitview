@@ -777,6 +777,7 @@ BibleVersionSettings::BibleVersionSettings()
     secondaryBible = "none";
     trinaryBible = "none";
     operatorBible = "same";
+    renderOrder = 0;
     settingsChanged = false;
 }
 
@@ -921,6 +922,14 @@ void Settings::loadSettings()
                     bibleSets.trinaryBible = v;
                 else if (n == "operator")
                     bibleSets.operatorBible = v;
+                else if (n == "renderorder")
+                {
+                    int ro = v.toInt();
+                    bibleSets.renderOrder = (ro >= 0 && ro <= 5) ? ro : 0;
+                    bibleSets2.renderOrder = bibleSets.renderOrder;
+                    bibleSets3.renderOrder = bibleSets.renderOrder;
+                    bibleSets4.renderOrder = bibleSets.renderOrder;
+                }
             }
         }
         else if(t == "bible2")
@@ -1069,6 +1078,7 @@ void Settings::saveSettings()
     b1set += "\nsecondary = " + bibleSets.secondaryBible;
     b1set += "\ntrinary = " + bibleSets.trinaryBible;
     b1set += "\noperator = " + bibleSets.operatorBible;
+    b1set += "\nrenderorder = " + QString::number(bibleSets.renderOrder);
 
     // **** prepare screen 2 bible versions
     b2set = "primary = " + bibleSets2.primaryBible;

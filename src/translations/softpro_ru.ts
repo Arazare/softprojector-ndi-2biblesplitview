@@ -347,6 +347,38 @@ Copyright:</source>
         <translation>Библия оператора:</translation>
     </message>
     <message>
+        <source>Order of the Bible Rendering:</source>
+        <translation>Порядок Отрисовки Библии:</translation>
+    </message>
+    <message>
+        <source>Choose which Bible is shown on top, in the middle and at the bottom of the projected screen</source>
+        <translation>Выберите, какая Библия отображается сверху, посередине и снизу на экране проекции</translation>
+    </message>
+    <message>
+        <source>Primary, Secondary, Trinary (top to bottom)</source>
+        <translation>Основная, Вторая, Третья (сверху вниз)</translation>
+    </message>
+    <message>
+        <source>Primary, Trinary, Secondary (top to bottom)</source>
+        <translation>Основная, Третья, Вторая (сверху вниз)</translation>
+    </message>
+    <message>
+        <source>Secondary, Primary, Trinary (top to bottom)</source>
+        <translation>Вторая, Основная, Третья (сверху вниз)</translation>
+    </message>
+    <message>
+        <source>Secondary, Trinary, Primary (top to bottom)</source>
+        <translation>Вторая, Третья, Основная (сверху вниз)</translation>
+    </message>
+    <message>
+        <source>Trinary, Primary, Secondary (top to bottom)</source>
+        <translation>Третья, Основная, Вторая (сверху вниз)</translation>
+    </message>
+    <message>
+        <source>Trinary, Secondary, Primary (top to bottom)</source>
+        <translation>Третья, Вторая, Основная (сверху вниз)</translation>
+    </message>
+    <message>
         <source>Color...</source>
         <translation>Цвет...</translation>
     </message>

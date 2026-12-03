@@ -201,6 +201,13 @@ void BibleSettingWidget::getBibleVersions(BibleVersionSettings &bver, BibleVersi
         bversion.trinaryBible = "none";
         bversion.operatorBible = "same";
     }
+    {
+        int rox = ui->comboBoxRenderOrder->currentIndex();
+        bversion.renderOrder = (rox >= 0 && rox <= 5) ? rox : 0;
+        bversion2.renderOrder = bversion.renderOrder;
+        bversion3.renderOrder = bversion.renderOrder;
+        bversion4.renderOrder = bversion.renderOrder;
+    }
 
     // Get Bible versions for secondary screen
     pbx = ui->comboBoxPrimaryBible2->currentIndex();
@@ -581,6 +588,16 @@ void BibleSettingWidget::loadBibleVersions()
     else
         ui->comboBoxOperatorBible->setCurrentIndex(bible_id_list.indexOf(bversion.operatorBible) + 1);
     updateOperatorBibleMenu();
+
+    // Order of the Bible rendering (top / middle / bottom)
+    ui->comboBoxRenderOrder->clear();
+    ui->comboBoxRenderOrder->addItem(tr("Primary, Secondary, Trinary (top to bottom)"));
+    ui->comboBoxRenderOrder->addItem(tr("Primary, Trinary, Secondary (top to bottom)"));
+    ui->comboBoxRenderOrder->addItem(tr("Secondary, Primary, Trinary (top to bottom)"));
+    ui->comboBoxRenderOrder->addItem(tr("Secondary, Trinary, Primary (top to bottom)"));
+    ui->comboBoxRenderOrder->addItem(tr("Trinary, Primary, Secondary (top to bottom)"));
+    ui->comboBoxRenderOrder->addItem(tr("Trinary, Secondary, Primary (top to bottom)"));
+    ui->comboBoxRenderOrder->setCurrentIndex(qBound(0, bversion.renderOrder, 5));
 }
 
 void BibleSettingWidget::updateSecondaryBibleMenu()

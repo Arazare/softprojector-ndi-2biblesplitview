@@ -197,6 +197,10 @@ public:
     QString secondaryBible;
     QString trinaryBible;
     QString operatorBible;
+    // Vertical order of Bibles on the projected screen (top to bottom):
+    // 0: P,S,T  1: P,T,S  2: S,P,T  3: S,T,P  4: T,P,S  5: T,S,P
+    // (P = primary, S = secondary, T = trinary)
+    int renderOrder;
     bool settingsChanged;
 };
 
