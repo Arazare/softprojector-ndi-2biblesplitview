@@ -180,13 +180,17 @@ win32-msvc* {
         message(Enabling NDI slide output support from $$NDI_SDK_ROOT)
         DEFINES += HAS_NDI_SDK
         INCLUDEPATH += "$$NDI_SDK_ROOT/Include"
-        LIBS += "$$NDI_SDK_ROOT/Lib/x64/Processing.NDI.Lib.x64.lib"
+        # The NDI runtime is loaded dynamically (QLibrary); do not link the import library here.
     } else {
         message(NDI SDK not found at $$NDI_SDK_ROOT. Building without NDI slide output support.)
     }
 }
 
 macx {
+    OBJECTIVE_SOURCES += sources/macwindowutils.mm
+    HEADERS += headers/macwindowutils.hpp
+    LIBS += -framework AppKit
+
     NDI_SDK_ROOT = $$(NDI_SDK_ROOT)
     isEmpty(NDI_SDK_ROOT): NDI_SDK_ROOT = /Library/NDI SDK for Apple
 
@@ -194,7 +198,7 @@ macx {
         message(Enabling NDI slide output support from $$NDI_SDK_ROOT)
         DEFINES += HAS_NDI_SDK
         INCLUDEPATH += "$$NDI_SDK_ROOT/include"
-        LIBS += -L"$$NDI_SDK_ROOT/lib/macOS" -lndi
+        # The NDI runtime is loaded dynamically (QLibrary); do not link libndi here.
         QMAKE_RPATHDIR += @executable_path/../Frameworks
     } else {
         message(NDI SDK not found at $$NDI_SDK_ROOT. Building without NDI slide output support.)

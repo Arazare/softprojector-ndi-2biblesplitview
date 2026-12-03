@@ -10,6 +10,10 @@ endif()
 
 project(SoftProjector VERSION 2.0 LANGUAGES CXX)
 
+if(APPLE)
+    enable_language(OBJCXX)
+endif()
+
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS ON)
@@ -170,12 +174,12 @@ if(APPLE)
     set(SOFTPROJECTOR_COPY_TRANSLATION_COMMANDS)
     foreach(translation_file IN LISTS SOFTPROJECTOR_TRANSLATION_FILES)
         list(APPEND SOFTPROJECTOR_COPY_TRANSLATION_COMMANDS
-            COMMAND "${CMAKE_COMMAND}" -E copy_if_different "${translation_file}" "$<TARGET_BUNDLE_DIR:SoftProjector>/Contents/MacOS/translations"
+            COMMAND "${CMAKE_COMMAND}" -E copy_if_different "${translation_file}" "$<TARGET_BUNDLE_DIR:SoftProjector>/Contents/Resources/translations"
         )
     endforeach()
 
     add_custom_command(TARGET SoftProjector POST_BUILD
-        COMMAND "${CMAKE_COMMAND}" -E make_directory "$<TARGET_BUNDLE_DIR:SoftProjector>/Contents/MacOS/translations"
+        COMMAND "${CMAKE_COMMAND}" -E make_directory "$<TARGET_BUNDLE_DIR:SoftProjector>/Contents/Resources/translations"
         ${SOFTPROJECTOR_COPY_TRANSLATION_COMMANDS}
         VERBATIM
     )
@@ -183,6 +187,14 @@ endif()
 
 if(WIN32)
     target_sources(SoftProjector PRIVATE src/softprojector.rc)
+endif()
+
+if(APPLE)
+    target_sources(SoftProjector PRIVATE
+        src/sources/macwindowutils.mm
+        src/headers/macwindowutils.hpp
+    )
+    target_link_libraries(SoftProjector PRIVATE "-framework AppKit")
 endif()
 
 target_include_directories(SoftProjector PRIVATE
@@ -268,6 +280,16 @@ set_target_properties(SoftProjector PROPERTIES
     MACOSX_BUNDLE_BUNDLE_NAME "SoftProjector"
     MACOSX_BUNDLE_EXECUTABLE_NAME "SoftProjector"
     MACOSX_BUNDLE_ICON_FILE "softprojector.icns"
+    MACOSX_BUNDLE_BUNDLE_VERSION "${PROJECT_VERSION}"
+    MACOSX_BUNDLE_SHORT_VERSION_STRING "${PROJECT_VERSION}"
 )
+
+if(APPLE)
+    # Custom Info.plist: adds NSHighResolutionCapable and the local-network /
+    # Bonjour keys that NDI discovery needs on macOS 15+.
+    set_target_properties(SoftProjector PROPERTIES
+        MACOSX_BUNDLE_INFO_PLIST "${CMAKE_CURRENT_SOURCE_DIR}/src/macos/Info.plist.in"
+    )
+endif()
 
 qt_finalize_executable(SoftProjector)

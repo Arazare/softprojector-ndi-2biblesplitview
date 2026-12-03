@@ -129,6 +129,11 @@ int main(int argc, char *argv[])
 {
     spStartupLog("main: entering");
     QApplication a(argc, argv);
+#ifdef Q_OS_MACOS
+    // An app launched from Finder starts with "/" as its working directory, so file
+    // dialogs that default to "." would open at the disk root. Use the home folder.
+    QDir::setCurrent(QDir::homePath());
+#endif
     a.setApplicationName("SoftProjector");
     a.setWindowIcon(QIcon(":/softprojector.ico"));
     spStartupLog("main: QApplication created");

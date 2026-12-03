@@ -139,8 +139,8 @@ void GeneralSettingWidget::loadSettings()
 #else
     ui->checkBoxUseDarkTheme->setChecked(false);
     ui->checkBoxUseDarkTheme->setEnabled(false);
-    ui->checkBoxUseDarkTheme->setToolTip(tr("Custom dark theme currently uses Windows-specific settings."));
-    ui->labelDarkThemeInfo->setToolTip(tr("DarkTheme.ini is stored in the per-user application data folder on Windows builds."));
+    ui->checkBoxUseDarkTheme->setToolTip(tr("On this platform the application follows the system Light/Dark appearance."));
+    ui->labelDarkThemeInfo->setToolTip(tr("The custom DarkTheme.ini is only used on Windows builds."));
 #endif
     ui->checkBoxEnableNdiOutput->setChecked(mySettings.ndiOutputEnabled);
 #ifdef HAS_NDI_SDK
@@ -489,7 +489,7 @@ void GeneralSettingWidget::on_checkBoxUseDarkTheme_clicked()
 #ifdef Q_OS_WIN
     msgBox.setText("Re-launch the application for the changes to take place.");
 #else
-    msgBox.setText(tr("Custom dark theme is currently only supported on Windows builds."));
+    msgBox.setText(tr("The custom dark theme is only used on Windows builds. On this platform the application follows the system Light/Dark appearance."));
 #endif
     msgBox.exec();
 }

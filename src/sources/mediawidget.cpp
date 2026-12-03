@@ -20,6 +20,10 @@
 #include <QMediaPlayer>
 #include <QMediaMetaData>
 #include <QAudioOutput>
+#include <QMessageBox>
+#include <QFileInfo>
+#include <QStandardPaths>
+#include <QFileDialog>
 
 #include "../headers/mediawidget.hpp"
 #include "ui_mediawidget.h"
@@ -153,11 +157,109 @@ void MediaWidget::loadMediaLibrary()
     sq.exec("SELECT * FROM Media");
     while (sq.next())
     {
-        mediaFilePaths.append(sq.value(0).toString());
+        // Keep the stored path as-is: it may be a path from another OS (e.g. C:\Music\a.mp3)
+        const QString rawPath = sq.value(0).toString();
+        mediaRawPaths.append(rawPath);
+        mediaFilePaths.append(QUrl::fromLocalFile(rawPath));
         mediaFileNames.append(sq.value(1).toString());
-        ui->listWidgetMediaFiles->clear();
-        ui->listWidgetMediaFiles->addItems(mediaFileNames);
     }
+    refreshMediaList();
+}
+
+void MediaWidget::refreshMediaList()
+{
+    const bool blocked = ui->listWidgetMediaFiles->blockSignals(true);
+    ui->listWidgetMediaFiles->clear();
+    for (int i = 0; i < mediaFileNames.count(); ++i)
+    {
+        QListWidgetItem *item = new QListWidgetItem(mediaFileNames.at(i));
+        if (!QFileInfo::exists(mediaRawPaths.at(i)))
+        {
+            item->setForeground(Qt::red);
+            item->setToolTip(tr("File not found: %1\nSelect it to locate the file.").arg(mediaRawPaths.at(i)));
+        }
+        else
+        {
+            item->setToolTip(mediaRawPaths.at(i));
+        }
+        ui->listWidgetMediaFiles->addItem(item);
+    }
+    ui->listWidgetMediaFiles->blockSignals(blocked);
+}
+
+static QString normalizedMediaPath(const QString &p)
+{
+    // Treat both separators the same so Windows paths can be compared on macOS/Linux
+    QString n = p;
+    n.replace('\\', '/');
+    return n;
+}
+
+bool MediaWidget::relinkMissingMedia(int row)
+{
+    if (row < 0 || row >= mediaRawPaths.count())
+        return false;
+
+    const QString oldPath = mediaRawPaths.at(row);
+    if (QMessageBox::question(this, tr("Media file not found"),
+                              tr("The file could not be found:\n%1\n\nDo you want to locate it?").arg(oldPath))
+        != QMessageBox::Yes)
+        return false;
+
+    QString startDir = QFileInfo(normalizedMediaPath(oldPath)).path();
+    if (!QFileInfo(startDir).isDir())
+        startDir = QStandardPaths::writableLocation(QStandardPaths::MoviesLocation);
+
+    const QString newPath = QFileDialog::getOpenFileName(this, tr("Locate %1").arg(mediaFileNames.at(row)), startDir,
+                                                         tr("Media Files (%1)").arg(audioExt + " " + videoExt));
+    if (newPath.isEmpty())
+        return false;
+
+    // Compute folder mapping (old folder -> new folder) to relink the other missing files too
+    const QString oldNorm = normalizedMediaPath(oldPath);
+    const QString oldDir = oldNorm.left(qMax(0, oldNorm.lastIndexOf('/')));
+    const QString newDir = QFileInfo(newPath).absolutePath();
+
+    auto updateEntry = [this](int i, const QString &path)
+    {
+        QSqlQuery sq;
+        sq.prepare("UPDATE Media SET long_path = :newp, short_path = :name WHERE long_path = :oldp");
+        sq.bindValue(":newp", path);
+        sq.bindValue(":name", QFileInfo(path).fileName());
+        sq.bindValue(":oldp", mediaRawPaths.at(i));
+        sq.exec();
+        mediaRawPaths[i] = path;
+        mediaFilePaths[i] = QUrl::fromLocalFile(path);
+        mediaFileNames[i] = QFileInfo(path).fileName();
+    };
+
+    updateEntry(row, newPath);
+
+    int relinked = 0;
+    if (!oldDir.isEmpty())
+    {
+        for (int i = 0; i < mediaRawPaths.count(); ++i)
+        {
+            if (i == row || QFileInfo::exists(mediaRawPaths.at(i)))
+                continue;
+            const QString norm = normalizedMediaPath(mediaRawPaths.at(i));
+            if (!norm.startsWith(oldDir + "/"))
+                continue;
+            const QString candidate = newDir + norm.mid(oldDir.length());
+            if (QFileInfo::exists(candidate))
+            {
+                updateEntry(i, candidate);
+                ++relinked;
+            }
+        }
+    }
+
+    refreshMediaList();
+    ui->listWidgetMediaFiles->setCurrentRow(row);
+    if (relinked > 0)
+        QMessageBox::information(this, tr("Media files relinked"),
+                                 tr("%n other missing file(s) were found in the same folder and relinked.", "", relinked));
+    return true;
 }
 
 void MediaWidget::statusChanged(QMediaPlayer::MediaStatus status)
@@ -367,9 +469,13 @@ void MediaWidget::insertFiles(QStringList &files)
         QFileInfo f(file);
         mediaFileNames.append(f.fileName());
         mediaFilePaths.append(QUrl::fromLocalFile(file));
-        sq.exec(QString("INSERT INTO Media (long_Path, short_path) VALUES('%1', '%2')").arg(file).arg(f.fileName()));
-        ui->listWidgetMediaFiles->addItem(f.fileName());
+        mediaRawPaths.append(file);
+        sq.prepare("INSERT INTO Media (long_path, short_path) VALUES(:lp, :sp)");
+        sq.bindValue(":lp", file);
+        sq.bindValue(":sp", f.fileName());
+        sq.exec();
     }
+    refreshMediaList();
 }
 
 void MediaWidget::hasVideoChanged(bool bHasVideo)
@@ -431,14 +537,15 @@ void MediaWidget::removeFromLibrary()
     if (cm >= 0)
     {
         QSqlQuery sq;
-        sq.exec("DELETE FROM Media WHERE short_path = '" + mediaFileNames.at(cm) + "'");
+        sq.prepare("DELETE FROM Media WHERE long_path = :lp");
+        sq.bindValue(":lp", mediaRawPaths.at(cm));
+        sq.exec();
         mediaFilePaths.removeAt(cm);
+        mediaRawPaths.removeAt(cm);
         mediaFileNames.removeAt(cm);
 
         ui->listWidgetMediaFiles->setCurrentRow(-1);
-        ui->listWidgetMediaFiles->clear();
-        if (mediaFileNames.count() > 0)
-            ui->listWidgetMediaFiles->addItems(mediaFileNames);
+        refreshMediaList();
         player->stop();
 
         hasVideoChanged(false);
@@ -450,8 +557,14 @@ void MediaWidget::removeFromLibrary()
 void MediaWidget::on_listWidgetMediaFiles_itemSelectionChanged()
 {
     int cRow = ui->listWidgetMediaFiles->currentRow();
-    if (cRow >= 0)
+    if (cRow >= 0 && cRow < mediaFilePaths.count())
     {
+        if (!QFileInfo::exists(mediaRawPaths.at(cRow)))
+        {
+            // Defer so the dialog doesn't run inside the selection-change handler
+            QTimer::singleShot(0, this, [this, cRow]() { relinkMissingMedia(cRow); });
+            return;
+        }
         playFile(mediaFilePaths.at(cRow));
     }
 }

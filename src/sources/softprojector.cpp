@@ -228,7 +228,12 @@ SoftProjector::SoftProjector(QWidget *parent)
     retranslateFontActions();
 
     // Create action group for language slections
+#ifdef Q_OS_MACOS
+    // Inside the app bundle, data files belong in Contents/Resources (Contents/MacOS is for executables only)
+    languagePath = QDir::cleanPath(qApp->applicationDirPath() + "/../Resources/translations") + "/";
+#else
     languagePath = qApp->applicationDirPath() + QString(QDir::separator()) + "translations" + QString(QDir::separator());
+#endif
     createLanguageActions();
 
     // Always place the "Settings" menu item under the application
@@ -1638,7 +1643,7 @@ void SoftProjector::on_actionAbout_triggered()
 void SoftProjector::on_action_Help_triggered()
 {
     // helpDialog->show();
-    QDesktopServices::openUrl(QUrl("http://softprojector.org/help/index.html"));
+    QDesktopServices::openUrl(QUrl("https://softprojector.org/help/index.html"));
 }
 
 void SoftProjector::newSong()

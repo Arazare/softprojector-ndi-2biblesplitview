@@ -20,6 +20,7 @@
 #include "../headers/projectordisplayscreen.hpp"
 #include "../headers/ndislidesender.hpp"
 #include "../headers/startuplogger.hpp"
+#include "../headers/macwindowutils.hpp"
 #include "ui_projectordisplayscreen.h"
 #include <QImage>
 #include <QPainter>
@@ -148,6 +149,13 @@ void ProjectorDisplayScreen::showDisplayWindow()
     const QVariant target = property("spTargetGeometry");
     if (target.isValid())
         setGeometry(target.toRect());
+
+#ifdef Q_OS_MACOS
+    // Cover the menu bar and Dock when projecting full screen (non-compact mode)
+    spSetMacWindowAboveMenuBar(this,
+                               (windowFlags() & Qt::FramelessWindowHint) != 0,
+                               (windowFlags() & Qt::WindowStaysOnTopHint) != 0);
+#endif
 }
 
 void ProjectorDisplayScreen::hideDisplayWindow()

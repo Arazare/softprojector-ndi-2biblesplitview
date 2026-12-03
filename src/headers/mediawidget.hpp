@@ -68,6 +68,8 @@ private slots:
 
     void handleDrop(QDropEvent *e);
     void loadMediaLibrary();
+    void refreshMediaList();
+    bool relinkMissingMedia(int row);
     void statusChanged(QMediaPlayer::MediaStatus status);
     void displayErrorMessage();
 
@@ -99,6 +101,7 @@ private:
     QString videoExt;
     QList<QUrl> mediaFilePaths;
     QStringList mediaFileNames;
+    QStringList mediaRawPaths; // paths exactly as stored in the database
     QUrl currentMediaUrl;
 
     bool isReadyToPlay;

@@ -1864,21 +1864,21 @@ void ManageDataDialog::on_pushButtonDownBible_clicked()
 {
     downType = "bible";
     importType = "down";
-    downloadModList(QUrl("http://softprojector.org/bibles/bible.xml"));
+    downloadModList(QUrl("https://softprojector.org/bibles/bible.xml"));
 }
 
 void ManageDataDialog::on_pushButtonDownSong_clicked()
 {
     downType = "song";
     importType = "down";
-    downloadModList(QUrl("http://softprojector.org/songbooks/songbooks.xml"));
+    downloadModList(QUrl("https://softprojector.org/songbooks/songbooks.xml"));
 }
 
 void ManageDataDialog::on_pushButtonDownTheme_clicked()
 {
     downType = "theme";
     importType = "down";
-    downloadModList(QUrl("http://softprojector.org/themes/themes.xml"));
+    downloadModList(QUrl("https://softprojector.org/themes/themes.xml"));
 }
 
 void ManageDataDialog::downloadModList(QUrl url)
