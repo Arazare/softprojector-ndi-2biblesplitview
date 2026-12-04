@@ -74,6 +74,9 @@ public slots:
     bool isVerseSelected();
     void setBibleBookActive();
     void setBibleSearchActive();
+    // Open a reference in the main Bible. bibleId empty = keep the current main Bible.
+    // verseStart <= 0 opens the whole chapter; show = also send the verse(s) live.
+    bool openReference(const QString &bibleId, int bookNumber, int chapter, int verseStart, int verseEnd, bool show);
 
 protected:
     virtual void changeEvent(QEvent *e);
@@ -133,6 +136,7 @@ private:
     int chapterColumns = 1;
     bool chapterCollapsed = false;
     void populateBookList(const QStringList &books);
+    void switchMainBible(const QString &bibleId);
     BibleVersionSettings mySettings;
     Ui::BibleWidget *ui;
     HighlighterDelegate *highlight;

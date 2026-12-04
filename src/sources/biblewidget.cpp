@@ -1100,6 +1100,84 @@ bool BibleWidget::isVerseSelected()
         return false;
 }
 
+void BibleWidget::switchMainBible(const QString &bibleId)
+{
+    const QString oldMain = mySettings.operatorBible;
+    if (bibleId.isEmpty() || bibleId == oldMain)
+        return;
+
+    mySettings.operatorBible = bibleId;
+    QString idCopy = bibleId;
+    bible.setBiblesId(idCopy);
+    bible.loadOperatorBible();
+    currentBook.clear();
+    currentChapter = 0;
+
+    // A Bible cannot be both main and secondary: hand the old main over as secondary
+    if (getSecondaryBibleId() == bibleId) {
+        {
+            QSignalBlocker blocker(ui->comboSecondaryBible);
+            const int idx = ui->comboSecondaryBible->findData(oldMain);
+            ui->comboSecondaryBible->setCurrentIndex(idx < 0 ? 0 : idx);
+        }
+        applySecondary();
+    }
+
+    search_results.clear();
+    ui->search_results_list->clear();
+    {
+        QSignalBlocker blocker(ui->lineEditBook);
+        ui->lineEditBook->clear();
+    }
+    populateBookList(bible.getBooks());
+    updateMainBibleLabel();
+    emit bibleVersionsChanged(mySettings.operatorBible, getSecondaryBibleId());
+}
+
+bool BibleWidget::openReference(const QString &bibleId, int bookNumber, int chapter,
+                                int verseStart, int verseEnd, bool show)
+{
+    switchMainBible(bibleId);
+
+    int bookRow = -1;
+    for (int i = 0; i < bible.books.count(); ++i)
+        if (bible.books.at(i).bookId.toInt() == bookNumber) { bookRow = i; break; }
+    if (bookRow < 0 || bookRow >= ui->listBook->count())
+        return false;
+
+    ui->listBook->setCurrentRow(bookRow);
+    if (chapter < 1 || chapter > chapterTotal)
+        return false;
+    selectChapter(chapter);   // fills the verse preview list
+
+    if (verseStart <= 0)
+        return true;   // chapter only: just open it
+
+    if (verseEnd < verseStart)
+        verseEnd = verseStart;
+    int first = -1, last = -1;
+    for (int i = 0; i < bible.verseList.count(); ++i) {
+        const int v = bible.verseList.at(i).section('.', 0, 0).toInt();
+        if (v >= verseStart && v <= verseEnd) {
+            if (first < 0) first = i;
+            last = i;
+        }
+    }
+    if (first < 0 || first >= ui->chapter_preview_list->count())
+        return false;
+
+    QListWidget *list = ui->chapter_preview_list;
+    list->clearSelection();
+    list->setCurrentRow(first);
+    for (int i = first; i <= last && i < list->count(); ++i)
+        list->item(i)->setSelected(true);
+    list->scrollToItem(list->item(first), QAbstractItemView::PositionAtTop);
+
+    if (show)
+        sendToProjector(true);
+    return true;
+}
+
 void BibleWidget::setBibleBookActive()
 {
     ui->lineEditBook->setFocus();

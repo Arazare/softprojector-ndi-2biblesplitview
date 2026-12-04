@@ -38,6 +38,8 @@
 #include "slideshow.hpp"
 #include "mediawidget.hpp"
 #include "videoinfo.hpp"
+#include "aidetectionwidget.hpp"
+#include "rhemareceiver.hpp"
 #include "slideshoweditor.hpp"
 #include "schedule.hpp"
 
@@ -66,6 +68,8 @@ public:
     ~SoftProjector();
     SongWidget *songWidget;
     BibleWidget *bibleWidget;
+    AIDetectionWidget *aiDetectionWidget;
+    RhemaReceiver *rhemaReceiver;
     AnnounceWidget *announceWidget;
     ManageDataDialog *manageDialog;
     EditWidget *editWidget;
@@ -149,6 +153,7 @@ private:
     QDir appDataDir;
 
 private slots:
+    void onAIReferenceActivated(const RhemaReference &ref, bool show);
     void showDisplayScreen(bool show);
 
     void applySetting(GeneralSettings &g, Theme &t, SlideShowSettings &s,

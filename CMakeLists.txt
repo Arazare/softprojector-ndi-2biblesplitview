@@ -90,9 +90,15 @@ qt_add_executable(SoftProjector
     src/sources/mediacontrol.cpp
     src/sources/ndislidesender.cpp
     src/sources/startuplogger.cpp
+    src/sources/biblekeymap.cpp
+    src/sources/rhemareceiver.cpp
+    src/sources/aidetectionwidget.cpp
     src/headers/softprojector.hpp
     src/headers/songwidget.hpp
     src/headers/biblewidget.hpp
+    src/headers/biblekeymap.hpp
+    src/headers/rhemareceiver.hpp
+    src/headers/aidetectionwidget.hpp
     src/headers/editwidget.hpp
     src/headers/song.hpp
     src/headers/bible.hpp

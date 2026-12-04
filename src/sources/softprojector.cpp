@@ -128,6 +128,8 @@ SoftProjector::SoftProjector(QWidget *parent)
     : QMainWindow(parent),
       songWidget(NULL),
       bibleWidget(NULL),
+      aiDetectionWidget(NULL),
+      rhemaReceiver(NULL),
       announceWidget(NULL),
       manageDialog(NULL),
       editWidget(NULL),
@@ -284,6 +286,16 @@ SoftProjector::SoftProjector(QWidget *parent)
     ui->projectTab->addTab(mediaPlayer, QIcon(":/icons/icons/video.png"), tr("Media"));
     ui->projectTab->addTab(announceWidget, QIcon(":/icons/icons/announce.png"), tr("Announcements (F8)"));
     ui->projectTab->setCurrentIndex(0);
+
+    // AI Detection pane: verses received from Rhema ("Send to App") are stacked here
+    aiDetectionWidget = new AIDetectionWidget(ui->tabAIDetection);
+    ui->verticalLayoutAIDetection->addWidget(aiDetectionWidget);
+    rhemaReceiver = new RhemaReceiver(this);
+    rhemaReceiver->start();
+    connect(rhemaReceiver, &RhemaReceiver::referenceReceived,
+            aiDetectionWidget, &AIDetectionWidget::addReference);
+    connect(aiDetectionWidget, &AIDetectionWidget::referenceActivated,
+            this, &SoftProjector::onAIReferenceActivated);
 
     connect(bibleWidget, SIGNAL(goLive(QStringList, QString, QItemSelection)),
             this, SLOT(setChapterList(QStringList, QString, QItemSelection)));
@@ -596,6 +608,14 @@ void SoftProjector::showDisplayScreen(bool show)
         pds1->renderPassiveText(p, false);
         ui->actionCloseDisplay->setEnabled(false);
     }
+}
+
+void SoftProjector::onAIReferenceActivated(const RhemaReference &ref, bool show)
+{
+    ui->projectTab->setCurrentWidget(bibleWidget);
+    // Chapter-only references are opened, never shown
+    bibleWidget->openReference(ref.bibleId, ref.bookNumber, ref.chapter,
+                               ref.verseStart, ref.verseEnd, show && ref.verseStart > 0);
 }
 
 void SoftProjector::onBibleVersionsChanged(QString mainId, QString secondaryId)
