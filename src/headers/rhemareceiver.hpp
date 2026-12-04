@@ -29,7 +29,9 @@ class RhemaReceiver : public QObject
     Q_OBJECT
 public:
     explicit RhemaReceiver(QObject *parent = nullptr);
-    bool start(const QString &serverName = QStringLiteral("softprojector2"));
+    // Windows/Linux: local socket name "softprojector2" (named pipe on Windows).
+    // macOS: fixed Unix socket path /tmp/softprojector2.sock
+    bool start(const QString &name = QStringLiteral("softprojector2"));
     BibleKeyMap &keyMap() { return m_keyMap; }
 
 signals:

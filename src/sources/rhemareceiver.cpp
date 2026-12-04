@@ -14,8 +14,15 @@ RhemaReceiver::RhemaReceiver(QObject *parent)
     connect(m_server, &QLocalServer::newConnection, this, &RhemaReceiver::onNewConnection);
 }
 
-bool RhemaReceiver::start(const QString &serverName)
+bool RhemaReceiver::start(const QString &name)
 {
+    QString serverName = name;
+#ifdef Q_OS_MACOS
+    // On macOS a bare name maps to a socket under the per-user $TMPDIR, which other
+    // apps cannot predict. Use a fixed, documented path instead: /tmp/<name>.sock
+    if (!serverName.contains('/'))
+        serverName = QStringLiteral("/tmp/") + serverName + QStringLiteral(".sock");
+#endif
     QLocalServer::removeServer(serverName);   // clear a stale socket
     if (!m_server->listen(serverName)) {
         qWarning() << "Rhema receiver: cannot listen on" << serverName << m_server->errorString();
