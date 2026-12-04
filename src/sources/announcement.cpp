@@ -17,6 +17,7 @@
 //
 ***************************************************************************/
 
+#include "../headers/fontutil.hpp"
 #include <QtSql>
 #include <QDebug>
 #include "../headers/announcement.hpp"
@@ -48,7 +49,7 @@ void Announcement::readData()
     slideTimer = sq.value(5).toInt();
     useBackground = sq.value(6).toBool();
     backgroundPath = sq.value(7).toString().trimmed();
-    font.fromString(sq.value(8).toString().trimmed());
+    loadFontString(font, sq.value(8).toString().trimmed());
     color = QColor(sq.value(9).toUInt());
     QString str = sq.value(10).toString().trimmed();
     QStringList l = str.split(",");

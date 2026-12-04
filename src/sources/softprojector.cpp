@@ -17,6 +17,7 @@
 //
 ***************************************************************************/
 
+#include "../headers/fontutil.hpp"
 #include <QWidget>
 #include <QWindow>
 #include <QScreen>
@@ -2099,7 +2100,7 @@ void SoftProjector::applyAppFonts()
 void SoftProjector::retranslateUis()
 {
     qApp->removeTranslator(&translator);
-    if (cur_locale != "en")
+    if (!cur_locale.isEmpty() && cur_locale != "en")
     {
         if (!translator.load("softpro_" + cur_locale + ".qm", QDir(languagePath).absolutePath()))
             qWarning() << "Failed to load translation for locale:" << cur_locale;
@@ -3041,11 +3042,11 @@ void SoftProjector::openScheduleItem(QSqlQuery &q, const int scid, Song &s)
     s.alignmentV = r.field("alignV").value().toInt();
     s.alignmentH = r.field("alignH").value().toInt();
     s.color = QColor::fromRgb(r.field("color").value().toUInt());
-    s.font.fromString(r.field("font").value().toString());
+    loadFontString(s.font, r.field("font").value().toString());
     s.infoColor = QColor::fromRgb(r.field("infoColor").value().toUInt());
-    s.infoFont.fromString(r.field("infoFont").value().toString());
+    loadFontString(s.infoFont, r.field("infoFont").value().toString());
     s.endingColor = QColor::fromRgb(r.field("endingColor").value().toUInt());
-    s.endingFont.fromString(r.field("endingFont").value().toString());
+    loadFontString(s.endingFont, r.field("endingFont").value().toString());
     s.useBackground = r.field("useBack").value().toBool();
     s.background.loadFromData(r.field("backImage").value().toByteArray());
     s.backgroundName = r.field("backName").value().toString();
@@ -3096,7 +3097,7 @@ void SoftProjector::openScheduleItem(QSqlQuery &q, const int scid, Announcement 
     a.useAutoNext = q.value(4).toBool();
     a.loop = q.value(5).toBool();
     a.slideTimer = q.value(6).toInt();
-    a.font.fromString(q.value(7).toString());
+    loadFontString(a.font, q.value(7).toString());
     a.color = QColor::fromRgb(q.value(8).toUInt());
     a.useBackground = q.value(9).toBool();
     //    a.backImage = QPixmap

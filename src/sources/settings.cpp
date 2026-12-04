@@ -17,6 +17,7 @@
 //
 ***************************************************************************/
 
+#include "../headers/fontutil.hpp"
 #include "../headers/settings.hpp"
 #include "../headers/biblekeymap.hpp"
 
@@ -175,7 +176,7 @@ void TextSettingsBase::loadBase(QSqlQuery &sq)
     {
         n = sq.value(0).toString();
         if(n == "textFont")
-            textFont.fromString(sq.value(1).toString());
+            loadFontString(textFont, sq.value(1).toString());
         else if(n == "textColor")
             textColor = QColor(sq.value(1).toUInt());
         else if(n == "textShadowColor")
@@ -452,7 +453,7 @@ void BibleSettings::load(QSqlQuery &sq)
     {
         n = sq.value(0).toString();
         if(n == "captionFont")
-            captionFont.fromString(sq.value(1).toString());
+            loadFontString(captionFont, sq.value(1).toString());
         else if(n == "isNotSameFont")
             isNotSameFont = sq.value(1).toBool();
         else if(n == "captionColor")
@@ -588,7 +589,7 @@ void SongSettings::load(QSqlQuery &sq)
         else if(n == "showSongEnding")
             showSongEnding = sq.value(1).toBool();
         else if(n == "infoFont")
-            infoFont.fromString(sq.value(1).toString());
+            loadFontString(infoFont, sq.value(1).toString());
         else if(n == "infoColor")
             infoColor = QColor(sq.value(1).toUInt());
         else if(n == "infoShadowColor")
@@ -600,7 +601,7 @@ void SongSettings::load(QSqlQuery &sq)
         else if(n == "infoAling")
             infoAling = sq.value(1).toInt();
         else if(n == "endingFont")
-            endingFont.fromString(sq.value(1).toString());
+            loadFontString(endingFont, sq.value(1).toString());
         else if(n == "endingColor")
             endingColor = QColor(sq.value(1).toUInt());
         else if(n == "endingShadowColor")

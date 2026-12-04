@@ -17,6 +17,7 @@
 //
 ***************************************************************************/
 
+#include "../headers/fontutil.hpp"
 #include "../headers/theme.hpp"
 /*
 PassiveSettings::PassiveSettings()
@@ -466,11 +467,11 @@ void Theme::loadBible(int screen, BibleSettings &settings)
     settings.useBackground = sr.field("use_background").value().toBool();
     settings.backgroundName = sr.field("background_name").value().toString();
     settings.backgroundPix.loadFromData(sr.field("background").value().toByteArray());
-    settings.textFont.fromString(sr.field("text_font").value().toString());
+    loadFontString(settings.textFont, sr.field("text_font").value().toString());
     settings.textColor = QColor::fromRgb(sr.field("text_color").value().toUInt());
     settings.textAlignmentV = sr.field("text_align_v").value().toInt();
     settings.textAlignmentH = sr.field("text_align_h").value().toInt();
-    settings.captionFont.fromString(sr.field("caption_font").value().toString());
+    loadFontString(settings.captionFont, sr.field("caption_font").value().toString());
     settings.captionColor = QColor::fromRgb(sr.field("caption_color").value().toUInt());
     settings.captionAlignment = sr.field("caption_align").value().toInt();
     settings.captionPosition = sr.field("caption_position").value().toInt();
@@ -497,17 +498,17 @@ void Theme::loadSong(int screen, SongSettings &settings)
     settings.showSongKey = sr.field("show_key").value().toBool();
     settings.showSongNumber = sr.field("show_number").value().toBool();
     settings.infoColor = QColor::fromRgb(sr.field("info_color").value().toUInt());
-    settings.infoFont.fromString(sr.field("info_font").value().toString());
+    loadFontString(settings.infoFont, sr.field("info_font").value().toString());
     settings.infoAling = sr.field("info_align").value().toInt();
     settings.showSongEnding = sr.field("show_song_ending").value().toBool();
     settings.endingColor = QColor::fromRgb(sr.field("ending_color").value().toUInt());
-    settings.endingFont.fromString(sr.field("ending_font").value().toString());
+    loadFontString(settings.endingFont, sr.field("ending_font").value().toString());
     settings.endingType = sr.field("ending_type").value().toInt();
     settings.endingPosition = sr.field("ending_position").value().toInt();
     settings.useBackground = sr.field("use_background").value().toBool();
     settings.backgroundName = sr.field("background_name").value().toString();
     settings.backgroundPix.loadFromData(sr.field("background").value().toByteArray());
-    settings.textFont.fromString(sr.field("text_font").value().toString());
+    loadFontString(settings.textFont, sr.field("text_font").value().toString());
     settings.textColor = QColor::fromRgb(sr.field("text_color").value().toUInt());
     settings.textAlignmentV = sr.field("text_align_v").value().toInt();
     settings.textAlignmentH = sr.field("text_align_h").value().toInt();
@@ -532,7 +533,7 @@ void Theme::loadAnnounce(int screen, TextSettings &settings)
     settings.useBackground = sr.field("use_background").value().toBool();
     settings.backgroundName = sr.field("background_name").value().toString();
     settings.backgroundPix.loadFromData(sr.field("background").value().toByteArray());
-    settings.textFont.fromString(sr.field("text_font").value().toString());
+    loadFontString(settings.textFont, sr.field("text_font").value().toString());
     settings.textColor = QColor::fromRgb(sr.field("text_color").value().toUInt());
     settings.textAlignmentV = sr.field("text_align_v").value().toInt();
     settings.textAlignmentH = sr.field("text_align_h").value().toInt();

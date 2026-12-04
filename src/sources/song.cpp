@@ -16,6 +16,7 @@
 //    along with this program.  If not, see <http://www.gnu.org/licenses/>.
 //
 ***************************************************************************/
+#include "../headers/fontutil.hpp"
 #include <algorithm>
 #include "../headers/song.hpp"
 #include <QDebug>
@@ -234,15 +235,15 @@ void Song::readData()
     if(!sq.value(12).isNull())
         color = QColor::fromRgb(sq.value(12).toUInt());
     if(!sq.value(13).isNull())
-        font.fromString(sq.value(13).toString());
+        loadFontString(font, sq.value(13).toString());
     if(!sq.value(14).isNull())
         infoColor = QColor::fromRgb(sq.value(14).toUInt());
     if(!sq.value(15).isNull())
-        infoFont.fromString(sq.value(15).toString());
+        loadFontString(infoFont, sq.value(15).toString());
     if(!sq.value(16).isNull())
         endingColor = QColor::fromRgb(sq.value(16).toUInt());
     if(!sq.value(17).isNull())
-        endingFont.fromString(sq.value(17).toString());
+        loadFontString(endingFont, sq.value(17).toString());
     useBackground = sq.value(18).toBool();
     backgroundName = sq.value(19).toString();
     background.loadFromData(sq.value(20).toByteArray());
@@ -763,15 +764,15 @@ QList<Song> SongDatabase::getSongs()
         if(!sq.value(13).isNull())
             song.color = QColor::fromRgb(sq.value(13).toUInt());
         if(!sq.value(14).isNull())
-            song.font.fromString(sq.value(14).toString());
+            loadFontString(song.font, sq.value(14).toString());
         if(!sq.value(15).isNull())
             song.infoColor = QColor::fromRgb(sq.value(15).toUInt());
         if(!sq.value(16).isNull())
-            song.infoFont.fromString(sq.value(16).toString());
+            loadFontString(song.infoFont, sq.value(16).toString());
         if(!sq.value(17).isNull())
             song.endingColor = QColor::fromRgb(sq.value(17).toUInt());
         if(!sq.value(18).isNull())
-            song.endingFont.fromString(sq.value(18).toString());
+            loadFontString(song.endingFont, sq.value(18).toString());
         song.useBackground = sq.value(19).toBool();
         song.backgroundName = sq.value(20).toString();
         song.background.loadFromData(sq.value(21).toByteArray());
