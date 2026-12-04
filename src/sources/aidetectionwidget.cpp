@@ -47,6 +47,7 @@ public:
         m_clear->setFocusPolicy(Qt::NoFocus);
         m_clear->setToolTip(tr("Clear"));
         m_clear->setFixedSize(20, 20);
+        m_clear->setStyleSheet("QPushButton { color: #b2b2b2; }");   // 70% of white
 
         top->addWidget(abbrLabel);
         top->addStretch();
