@@ -5,26 +5,35 @@
 #include <QString>
 #include <QStringList>
 
-// Maps the translation key sent by an external app (e.g. Rhema's "SYNO") to an installed
-// SoftProjector Bible (BibleVersions.id). Matching is case-insensitive.
-// Resolution order: installed abbreviation == key, then each alias of the key, then Bible name.
-// The alias table is meant to be edited from a future settings tab (see setAliases / aliases).
+// Maps the translation key sent by an external app (e.g. Rhema's "SYNO") to exactly one
+// installed SoftProjector Bible (BibleVersions.id). Matching is case-insensitive.
+// A key with no entry, or whose Bible is "none", resolves to an empty id (no guessing at
+// lookup time). The table is edited in Settings > AI Detection and saved in
+// GeneralSettings::bibleAliases; guesses for newly installed Bibles are made by withGuesses().
 class BibleKeyMap
 {
 public:
-    BibleKeyMap();
-
-    // Returns the BibleVersions.id for the key, or an empty string if nothing matches.
+    // Returns the BibleVersions.id for the key, or an empty string for "none"/unknown.
     QString resolve(const QString &key) const;
 
-    // key (any case) -> alternative installed abbreviations to try, in order
-    QHash<QString, QStringList> aliases() const { return m_aliases; }
-    void setAliases(const QHash<QString, QStringList> &aliases);
-    void setAlias(const QString &key, const QStringList &abbreviations);
+    // key (lower case) -> BibleVersions.id (empty = none)
+    void setMap(const QHash<QString, QString> &map);
+    QHash<QString, QString> map() const { return m_map; }
+
+    // Text form used for saving: "key:id|key2:id2" (id empty = none; no '=' or newlines)
+    static QString toText(const QHash<QString, QString> &map);
+    static QHash<QString, QString> fromText(const QString &text);
+
+    // Translation keys Rhema is known to send (shipped in the default table, all "none")
+    static QStringList knownRhemaKeys();
+    static QString defaultText();
+
+    // Drops mappings to Bibles that are no longer installed (-> none) and adds guessed keys
+    // for installed Bibles that no key points to yet. Never overrides existing keys.
+    static QHash<QString, QString> withGuesses(const QHash<QString, QString> &map);
 
 private:
-    QHash<QString, QStringList> m_aliases;   // keys stored lower case
-    static QString findByAbbreviation(const QString &abbr);
+    QHash<QString, QString> m_map;
 };
 
 #endif // BIBLEKEYMAP_HPP

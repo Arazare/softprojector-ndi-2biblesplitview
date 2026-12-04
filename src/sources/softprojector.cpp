@@ -291,6 +291,10 @@ SoftProjector::SoftProjector(QWidget *parent)
     aiDetectionWidget = new AIDetectionWidget(ui->tabAIDetection);
     ui->verticalLayoutAIDetection->addWidget(aiDetectionWidget);
     rhemaReceiver = new RhemaReceiver(this);
+    // Complete the shipped table with guesses for installed Bibles; saved on the next settings save
+    mySettings.general.bibleAliases = BibleKeyMap::toText(
+        BibleKeyMap::withGuesses(BibleKeyMap::fromText(mySettings.general.bibleAliases)));
+    rhemaReceiver->keyMap().setMap(BibleKeyMap::fromText(mySettings.general.bibleAliases));
     rhemaReceiver->start();
     connect(rhemaReceiver, &RhemaReceiver::referenceReceived,
             aiDetectionWidget, &AIDetectionWidget::addReference);
@@ -346,6 +350,13 @@ SoftProjector::SoftProjector(QWidget *parent)
     ui->toolBarEdit->addAction(ui->actionEdit);
     ui->toolBarEdit->addAction(ui->actionCopy);
     ui->toolBarEdit->addAction(ui->actionDelete);
+    {
+        QAction *clearAI = new QAction(QIcon(":/icons/icons/bibleHistoryDelete.png"),
+                                       tr("Clear AI Detection List"), this);
+        clearAI->setToolTip(tr("Clear AI Detection List"));
+        connect(clearAI, &QAction::triggered, aiDetectionWidget, &AIDetectionWidget::clearAll);
+        ui->toolBarEdit->addAction(clearAI);
+    }
     ui->toolBarEdit->addSeparator();
     ui->toolBarEdit->addAction(ui->actionSettings);
     ui->toolBarEdit->addSeparator();
@@ -614,8 +625,14 @@ void SoftProjector::onAIReferenceActivated(const RhemaReference &ref, bool show)
 {
     ui->projectTab->setCurrentWidget(bibleWidget);
     // Chapter-only references are opened, never shown
-    bibleWidget->openReference(ref.bibleId, ref.bookNumber, ref.chapter,
-                               ref.verseStart, ref.verseEnd, show && ref.verseStart > 0);
+    const bool doShow = show && ref.verseStart > 0;
+    const bool opened = bibleWidget->openReference(ref.bibleId, ref.bookNumber, ref.chapter,
+                                                   ref.verseStart, ref.verseEnd, doShow);
+    if (opened && doShow && pType == BIBLE) {
+        // Make sure the verse is actually on the presentation display
+        showing = true;
+        updateScreen();
+    }
 }
 
 void SoftProjector::onBibleVersionsChanged(QString mainId, QString secondaryId)
@@ -671,6 +688,8 @@ void SoftProjector::updateSetting(GeneralSettings &g, Theme &t, SlideShowSetting
                                   BibleVersionSettings &bsets3, BibleVersionSettings &bsets4)
 {
     mySettings.general = g;
+    if (rhemaReceiver)
+        rhemaReceiver->keyMap().setMap(BibleKeyMap::fromText(g.bibleAliases));
     mySettings.slideSets = ssets;
     mySettings.bibleSets = bsets;
     mySettings.bibleSets2 = bsets2;

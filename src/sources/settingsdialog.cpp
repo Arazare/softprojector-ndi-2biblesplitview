@@ -40,6 +40,11 @@ SettingsDialog::SettingsDialog(QWidget *parent) :
     ui->scrollAreaPicture->setWidget(pictureSettingWidget);
     ui->scrollAreaAnnouncementSettings->setWidget(announcementSettingswidget);
 
+    // AI Detection category (added in code, after Announcements)
+    aiDetectionSettingWidget = new AIDetectionSettingWidget;
+    ui->listWidget->addItem(new QListWidgetItem(QIcon(":/icons/icons/softprojector.png"), tr("AI Detection")));
+    ui->stackedWidget->addWidget(aiDetectionSettingWidget);
+
     btnOk = new QPushButton(tr("OK"));
     btnCancel = new QPushButton(tr("Cancel"));
     btnApply = new QPushButton(tr("Apply"));
@@ -87,6 +92,7 @@ void SettingsDialog::loadSettings(GeneralSettings &sets, Theme &thm, SlideShowSe
 
     // Set individual items
     generalSettingswidget->setSettings(gsettings);
+    aiDetectionSettingWidget->setAliasText(gsettings.bibleAliases);   // adds guesses for newly installed Bibles
     bibleSettingswidget->setBibleVersions(bsettings,bsettings2,bsettings3,bsettings4);
     pictureSettingWidget->setSettings(ssettings);
     setThemes();
@@ -158,6 +164,7 @@ void SettingsDialog::on_buttonBox_clicked(QAbstractButton *button)
 void SettingsDialog::applySettings()
 {
     gsettings = generalSettingswidget->getSettings();
+    gsettings.bibleAliases = aiDetectionSettingWidget->aliasText();
     bibleSettingswidget->getBibleVersions(bsettings,bsettings2,bsettings3,bsettings4);
     pictureSettingWidget->getSettings(ssettings);
     getThemes();

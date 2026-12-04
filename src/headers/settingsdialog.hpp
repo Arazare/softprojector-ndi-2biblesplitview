@@ -29,6 +29,7 @@
 #include "songsettingwidget.hpp"
 #include "announcementsettingwidget.hpp"
 #include "picturesettingwidget.hpp"
+#include "aidetectionsettingwidget.hpp"
 
 namespace Ui {
 class SettingsDialog;
@@ -82,6 +83,7 @@ private:
     SongSettingWidget *songSettingswidget;
     PictureSettingWidget *pictureSettingWidget;
     AnnouncementSettingWidget *announcementSettingswidget;
+    AIDetectionSettingWidget *aiDetectionSettingWidget;
 
     QPushButton *btnOk;
     QPushButton *btnCancel;

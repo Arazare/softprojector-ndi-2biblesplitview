@@ -6,6 +6,7 @@
 #include <QLabel>
 #include <QPushButton>
 #include <QTimer>
+#include <QMouseEvent>
 #include <QSqlQuery>
 
 namespace {
@@ -27,13 +28,17 @@ public:
         QFont f = abbrLabel->font();
         f.setBold(true);
         abbrLabel->setFont(f);
-        if (!installed)
-            abbrLabel->setToolTip(tr("This Bible is not installed; the current main Bible is used"));
+        if (!installed)   // key maps to "none" in Settings > AI Detection
+            abbrLabel->setStyleSheet("QLabel { background-color: #c62828; color: white; "
+                                     "border-radius: 3px; padding: 0px 4px; }");
 
         m_yes = new QPushButton(tr("Yes?"));
         m_yes->setCursor(Qt::PointingHandCursor);
         m_yes->setFocusPolicy(Qt::NoFocus);
-        m_yes->setStyleSheet("QPushButton { border: 2px solid #e0189b; border-radius: 3px; padding: 1px 6px; }");
+        m_yes->setStyleSheet("QPushButton { background-color: #d0d0d0; color: #202020; border: 1px solid #808080; "
+                             "border-radius: 3px; padding: 0px 6px; }"
+                             "QPushButton:hover { background-color: #c0c0c0; }");
+        m_yes->setFixedHeight(20);
         m_yes->hide();
 
         m_clear = new QPushButton(QStringLiteral("✖"));
@@ -41,7 +46,7 @@ public:
         m_clear->setCursor(Qt::PointingHandCursor);
         m_clear->setFocusPolicy(Qt::NoFocus);
         m_clear->setToolTip(tr("Clear"));
-        m_clear->setFixedSize(26, 26);
+        m_clear->setFixedSize(20, 20);
 
         top->addWidget(abbrLabel);
         top->addStretch();
@@ -53,12 +58,12 @@ public:
         loc->setAlignment(Qt::AlignCenter);
         loc->setWordWrap(true);
         QFont lf = loc->font();
-        lf.setPointSizeF(lf.pointSizeF() * 1.5);
+        lf.setPointSizeF(lf.pointSizeF() * 1.2);
         loc->setFont(lf);
 
         auto *lay = new QVBoxLayout(this);
-        lay->setContentsMargins(8, 4, 4, 6);
-        lay->setSpacing(2);
+        lay->setContentsMargins(6, 1, 2, 2);
+        lay->setSpacing(0);
         lay->addLayout(top);
         lay->addWidget(loc);
 
@@ -74,6 +79,16 @@ public:
 
 signals:
     void confirmed();
+    void doubleClicked();
+
+protected:
+    // The row widget sits on top of the list item, so handle the double click here
+    // instead of relying on it propagating to the list.
+    void mouseDoubleClickEvent(QMouseEvent *event) override
+    {
+        event->accept();
+        emit doubleClicked();
+    }
 
 private:
     QPushButton *m_yes;
@@ -130,10 +145,16 @@ void AIDetectionWidget::addReference(const RhemaReference &ref)
     m_list->insertItem(0, item);   // newest on top
     m_list->setItemWidget(item, w);
     connect(w, &AIVerseItemWidget::confirmed, this, [this, item]() { removeItem(item); });
+    connect(w, &AIVerseItemWidget::doubleClicked, this, [this, item]() { onItemDoubleClicked(item); });
 
     while (m_list->count() > MaxItems)
         delete m_list->takeItem(m_list->count() - 1);
     m_list->scrollToTop();
+}
+
+void AIDetectionWidget::clearAll()
+{
+    m_list->clear();
 }
 
 void AIDetectionWidget::removeItem(QListWidgetItem *item)
@@ -166,14 +187,23 @@ static RhemaReference referenceFromItem(QListWidgetItem *item)
 
 void AIDetectionWidget::onItemClicked(QListWidgetItem *item)
 {
+    // Qt also emits clicked on the release that ends a double click; ignore it so the
+    // "open only" request does not follow the "open and show" one.
+    if (m_doubleClickTimer.isValid() && m_doubleClickTimer.elapsed() < 500)
+        return;
     if (item)
         emit referenceActivated(referenceFromItem(item), false);
 }
 
 void AIDetectionWidget::onItemDoubleClicked(QListWidgetItem *item)
 {
-    if (item)
-        emit referenceActivated(referenceFromItem(item), true);
+    if (!item)
+        return;
+    m_doubleClickTimer.start();
+    const RhemaReference r = referenceFromItem(item);
+    if (r.bibleId.isEmpty())
+        return;   // key maps to "none": never put it on the projector
+    emit referenceActivated(r, true);
 }
 
 #include "aidetectionwidget.moc"

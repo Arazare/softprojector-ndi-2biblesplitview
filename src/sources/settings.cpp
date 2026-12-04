@@ -18,6 +18,7 @@
 ***************************************************************************/
 
 #include "../headers/settings.hpp"
+#include "../headers/biblekeymap.hpp"
 
 TextSettingsBase::TextSettingsBase()
 {
@@ -748,6 +749,7 @@ GeneralSettings::GeneralSettings()
     uiFontFamily = "";
     paneFontFamily = "";
     paneFontPointSize = 0;
+    bibleAliases = BibleKeyMap::defaultText();   // shipped defaults; installed Bibles are matched by BibleKeyMap::withGuesses
     settingsChangedAll = false;
     settingsChangedMulti = false;
     settingsChangedSingle = false;
@@ -843,6 +845,8 @@ void Settings::loadSettings()
                     general.uiFontFamily = v;
                 else if (n == "paneFontFamily")
                     general.paneFontFamily = v;
+                else if (n == "bibleAliases")
+                    general.bibleAliases = v;
                 else if (n == "paneFontPointSize")
                     general.paneFontPointSize = qBound(0, v.toInt(), 72);
                 else if(n == "currentThemeId")
@@ -1051,6 +1055,7 @@ void Settings::saveSettings()
     gset += "\nuiFontFamily = " + general.uiFontFamily;
     gset += "\npaneFontFamily = " + general.paneFontFamily;
     gset += "\npaneFontPointSize = " + QString::number(general.paneFontPointSize);
+    gset += "\nbibleAliases = " + general.bibleAliases;
     gset += "\ncurrentThemeId = " + QString::number(general.currentThemeId);
     gset += "\ndisplayScreen = " + QString::number(general.displayScreen);
     gset += "\ndisplayScreen2 = " + QString::number(general.displayScreen2);

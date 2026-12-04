@@ -81,6 +81,7 @@ qt_add_executable(SoftProjector
     src/sources/announcement.cpp
     src/sources/schedule.cpp
     src/sources/picturesettingwidget.cpp
+    src/sources/aidetectionsettingwidget.cpp
     src/sources/moduledownloaddialog.cpp
     src/sources/moduleprogressdialog.cpp
     src/sources/displaysetting.cpp
@@ -132,6 +133,7 @@ qt_add_executable(SoftProjector
     src/headers/announcement.hpp
     src/headers/schedule.hpp
     src/headers/picturesettingwidget.hpp
+    src/headers/aidetectionsettingwidget.hpp
     src/headers/moduledownloaddialog.hpp
     src/headers/moduleprogressdialog.hpp
     src/headers/displaysetting.hpp
