@@ -44,6 +44,7 @@
 #include "schedule.hpp"
 
 class QActionGroup;
+class QSplitter;
 
 namespace Ui
 {
@@ -78,6 +79,7 @@ public:
     ProjectorDisplayScreen *pds3;
     ProjectorDisplayScreen *pds4;
     QWidget *outputPreview; // 16:9 live preview of pds1 output, shown in the right panel
+    QSplitter *outerSplitter; // [tool bars + schedule/library] | live panel
     PictureWidget *pictureWidget;
     MediaWidget *mediaPlayer;
     MediaControl *mediaControls;
@@ -265,6 +267,7 @@ private slots:
     void on_actionCloseDisplay_triggered();
     void updateCloseDisplayButtons(bool isOn);
     bool isNdiOnlyOutput() const;
+    void moveToolBarsIntoLeftPane();
 
 protected:
     void closeEvent(QCloseEvent *event);

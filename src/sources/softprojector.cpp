@@ -25,6 +25,10 @@
 #include <QPainter>
 #include <QImage>
 #include <QSizePolicy>
+#include <QSplitter>
+#include <QToolBar>
+#include <QHBoxLayout>
+#include <QVBoxLayout>
 #include "../headers/softprojector.hpp"
 #include "ui_softprojector.h"
 #include "../headers/aboutdialog.hpp"
@@ -216,6 +220,7 @@ SoftProjector::SoftProjector(QWidget *parent)
       pds3(NULL),
       pds4(NULL),
       outputPreview(NULL),
+      outerSplitter(NULL),
       pictureWidget(NULL),
       mediaPlayer(NULL),
       mediaControls(NULL),
@@ -278,6 +283,7 @@ SoftProjector::SoftProjector(QWidget *parent)
     spStartupLog("SoftProjector: child widgets created");
 
     ui->setupUi(this);
+    moveToolBarsIntoLeftPane();
     spStartupLog("SoftProjector: ui setup complete");
 
     // Set up shortcut for turning display on/off.
@@ -761,6 +767,7 @@ void SoftProjector::saveSettings()
 {
     // Save splitter states
     mySettings.spMain.spSplitter = ui->splitter->saveState();
+    mySettings.spMain.spOuterSplitter = outerSplitter->saveState();
     mySettings.spMain.bibleHiddenSplitter = bibleWidget->getHiddenSplitterState();
     mySettings.spMain.bibleShowSplitter = bibleWidget->getShownSplitterState();
     mySettings.spMain.bibleBookSplitter = bibleWidget->getBookSplitterState();
@@ -837,6 +844,55 @@ void SoftProjector::updateSetting(GeneralSettings &g, Theme &t, SlideShowSetting
         ui->actionCloseDisplay->setEnabled(false);
 }
 
+void SoftProjector::moveToolBarsIntoLeftPane()
+{
+    // The tool bars used to span the whole window width, leaving empty space
+    // above the live panel. Put them above the schedule/library panes only,
+    // so the live panel (with the output preview) reaches up to the menu bar:
+    //
+    //   outerSplitter: [ leftPane: tool bar row / ui->splitter ] | layoutWidget1
+    QWidget *leftPane = new QWidget;
+    QVBoxLayout *leftLayout = new QVBoxLayout(leftPane);
+    leftLayout->setContentsMargins(0, 0, 0, 0);
+    leftLayout->setSpacing(2);
+
+    QHBoxLayout *toolRow = new QHBoxLayout;
+    toolRow->setContentsMargins(0, 0, 0, 0);
+    toolRow->setSpacing(0);
+    const QList<QToolBar *> bars = QList<QToolBar *>()
+            << ui->toolBarFile << ui->toolBarSchedule << ui->toolBarEdit << ui->toolBarShow;
+    for (QToolBar *bar : bars)
+    {
+        const QSize iconSize = bar->iconSize();
+        const Qt::ToolButtonStyle buttonStyle = bar->toolButtonStyle();
+        removeToolBar(bar);
+        bar->setMovable(false);
+        bar->setFloatable(false);
+        bar->setIconSize(iconSize);
+        bar->setToolButtonStyle(buttonStyle);
+        // Display controls sit at the right end of the row, next to the live panel
+        if (bar == ui->toolBarShow)
+            toolRow->addStretch(1);
+        toolRow->addWidget(bar);
+        bar->show();
+    }
+    leftLayout->addLayout(toolRow);
+
+    outerSplitter = new QSplitter(Qt::Horizontal);
+    outerSplitter->setHandleWidth(ui->splitter->handleWidth());
+    outerSplitter->setChildrenCollapsible(ui->splitter->childrenCollapsible());
+    delete ui->gridLayout->replaceWidget(ui->splitter, outerSplitter);
+
+    outerSplitter->addWidget(leftPane);
+    outerSplitter->addWidget(ui->layoutWidget1); // moves the live panel out of ui->splitter
+    leftLayout->addWidget(ui->splitter, 1);
+    ui->splitter->show();
+    ui->layoutWidget1->show();
+
+    outerSplitter->setStretchFactor(0, 1);
+    outerSplitter->setStretchFactor(1, 0);
+}
+
 bool SoftProjector::isNdiOnlyOutput() const
 {
     return mySettings.general.ndiOutputEnabled && mySettings.general.ndiOnlyOutput;
@@ -850,6 +906,9 @@ void SoftProjector::applySetting(GeneralSettings &g, Theme &t, SlideShowSettings
 
     // Apply splitter states
     ui->splitter->restoreState(mySettings.spMain.spSplitter);
+    if (mySettings.spMain.spOuterSplitter.isEmpty()
+            || !outerSplitter->restoreState(mySettings.spMain.spOuterSplitter))
+        outerSplitter->setSizes(QList<int>() << 1600 << 340);
     bibleWidget->setHiddenSplitterState(mySettings.spMain.bibleHiddenSplitter);
     bibleWidget->setShownSplitterState(mySettings.spMain.bibleShowSplitter);
     bibleWidget->setBookSplitterState(mySettings.spMain.bibleBookSplitter);

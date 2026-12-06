@@ -346,6 +346,7 @@ class SpSettings
 public:
     SpSettings();
     QByteArray spSplitter;
+    QByteArray spOuterSplitter; // left pane | live panel
     QByteArray bibleHiddenSplitter;
     QByteArray bibleShowSplitter;
     QByteArray songSplitter;

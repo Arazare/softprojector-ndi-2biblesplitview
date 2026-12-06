@@ -894,6 +894,8 @@ void Settings::loadSettings()
                 // Values are written with toHex(), so they must be read with fromHex()
                 if(n=="spSplitter")
                     spMain.spSplitter = QByteArray::fromHex(v.toUtf8());
+                else if(n=="spOuterSplitter")
+                    spMain.spOuterSplitter = QByteArray::fromHex(v.toUtf8());
                 else if(n=="bibleHiddenSplitter")
                     spMain.bibleHiddenSplitter = QByteArray::fromHex(v.toUtf8());
                 else if(n=="bibleShowSplitter")
@@ -1082,6 +1084,7 @@ void Settings::saveSettings()
 
     // **** prepare softProjector main settings
     spset += "spSplitter = " + spMain.spSplitter.toHex();
+    spset += "\nspOuterSplitter = " + spMain.spOuterSplitter.toHex();
     spset += "\nbibleHiddenSplitter = " + spMain.bibleHiddenSplitter.toHex();
     spset += "\nbibleShowSplitter = " + spMain.bibleShowSplitter.toHex();
     spset += "\nbibleBookSplitter = " + spMain.bibleBookSplitter.toHex();
