@@ -22,6 +22,9 @@
 #include <QMessageBox>
 #include <QtSql>
 #include <QStyleFactory>
+#include <QProxyStyle>
+#include <QStyleOptionSlider>
+#include <QPainter>
 #include "../headers/softprojector.hpp"
 #include <QStandardPaths>
 #include <QDir>
@@ -33,6 +36,34 @@
 // xxx - Official sub realeas. ex: 201 - for SoftProjector 2.01
 // 990xxx - Development release. ex: 990206 - for SoftProjector 2 Development Build 6 (2db6)
 int const dbVer = 2;
+
+// Fusion-based style for the dark theme: scroll bar groove (background track)
+// is drawn darker than the handle and arrow buttons, and pure black on hover.
+class DarkScrollBarStyle : public QProxyStyle
+{
+public:
+    using QProxyStyle::QProxyStyle;
+
+    void drawComplexControl(ComplexControl control, const QStyleOptionComplex *option,
+                            QPainter *painter, const QWidget *widget = nullptr) const override
+    {
+        if (control == CC_ScrollBar) {
+            if (const auto *sb = qstyleoption_cast<const QStyleOptionSlider *>(option)) {
+                QStyleOptionSlider opt(*sb);
+                if (opt.subControls & SC_ScrollBarGroove) {
+                    const QRect groove = subControlRect(CC_ScrollBar, &opt, SC_ScrollBarGroove, widget);
+                    const bool hovered = opt.state & State_MouseOver;
+                    painter->fillRect(groove, hovered ? QColor(Qt::black)
+                                                      : opt.palette.color(QPalette::Window).darker(160));
+                    opt.subControls &= ~SC_ScrollBarGroove;
+                }
+                QProxyStyle::drawComplexControl(control, &opt, painter, widget);
+                return;
+            }
+        }
+        QProxyStyle::drawComplexControl(control, option, painter, widget);
+    }
+};
 
 static QString darkThemeIniPath()
 {
@@ -236,7 +267,7 @@ int main(int argc, char *argv[])
 
         // Apply settings to palette
         QPalette darkPalette;
-        qApp->setStyle(QStyleFactory::create("Fusion"));
+        qApp->setStyle(new DarkScrollBarStyle(QStyleFactory::create("Fusion")));
         darkPalette.setColor(QPalette::Window, darkColor);
         darkPalette.setColor(QPalette::WindowText, WindowText);
         darkPalette.setColor(QPalette::Base, Base);
