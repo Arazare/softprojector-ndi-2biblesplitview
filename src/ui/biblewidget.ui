@@ -560,7 +560,7 @@ Results</string>
            <item>
             <spacer name="spacerBeforeSecondary">
              <property name="orientation"><enum>Qt::Horizontal</enum></property>
-             <property name="sizeType"><enum>QSizePolicy::Fixed</enum></property>
+             <property name="sizeType"><enum>QSizePolicy::Expanding</enum></property>
              <property name="sizeHint" stdset="0"><size><width>28</width><height>0</height></size></property>
             </spacer>
            </item>
@@ -587,7 +587,7 @@ Results</string>
               <widget class="QLabel" name="lblMainBible">
                <property name="sizePolicy">
                 <sizepolicy hsizetype="Ignored" vsizetype="Preferred">
-                 <horstretch>1</horstretch>
+                 <horstretch>0</horstretch>
                  <verstretch>0</verstretch>
                 </sizepolicy>
                </property>
@@ -609,12 +609,13 @@ Results</string>
                <item>
                 <widget class="QComboBox" name="comboSecondaryBible">
                  <property name="sizePolicy">
-                  <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
-                   <horstretch>1</horstretch>
+                  <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+                   <horstretch>0</horstretch>
                    <verstretch>0</verstretch>
                   </sizepolicy>
                  </property>
                  <property name="minimumSize"><size><width>80</width><height>0</height></size></property>
+                 <property name="sizeAdjustPolicy"><enum>QComboBox::AdjustToContents</enum></property>
                  <property name="toolTip"><string>Secondary Bible version shown side by side with the main one</string></property>
                 </widget>
                </item>

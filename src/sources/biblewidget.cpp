@@ -202,9 +202,7 @@ void BibleWidget::applySecondary()
     ui->btnSwapBibles->setVisible(!secondaryCollapsed);
     ui->comboSecondaryBible->setVisible(!secondaryCollapsed);
     ui->btnSecondaryToggle->setText(secondaryCollapsed ? ">" : "<");
-    // When collapsed, an expanding spacer keeps Go Live at the right edge
-    ui->horizontalSpacerSecondary->changeSize(0, 0,
-            secondaryCollapsed ? QSizePolicy::Expanding : QSizePolicy::Minimum, QSizePolicy::Minimum);
+    // spacerBeforeSecondary (expanding) keeps the secondary controls and Go Live at the right edge
     ui->horizontalLayout->invalidate();
     ui->secondary_preview_list->setVisible(secondaryActive);
     ui->btnSwapBibles->setEnabled(secondaryActive);
