@@ -1123,8 +1123,8 @@ Zkuste změnit hlavní Bibli a otevřete soubor s projektem znovu.</translation>
         <translation>Zachovat</translation>
     </message>
     <message>
-        <source>Keep the book names of the current main Bible, even after the main Bible changes or is swapped, until switched off.</source>
-        <translation>Zachovat názvy knih aktuální hlavní Bible, i když se hlavní Bible změní nebo se prohodí, dokud se funkce nevypne.</translation>
+        <source>Book names language: click to switch between English and Russian names, whatever the main Bible is.</source>
+        <translation>Jazyk názvů knih: kliknutím přepnete mezi anglickými a ruskými názvy bez ohledu na hlavní Bibli.</translation>
     </message>
     <message>
         <source>Search (F9):</source>
@@ -1795,6 +1795,22 @@ Verš 2
 </context>
 <context>
     <name>GeneralSettingWidget</name>
+    <message>
+        <source>Show output preview in main window</source>
+        <translation>Zobrazit náhled výstupu v hlavním okně</translation>
+    </message>
+    <message>
+        <source>Shows a 16:9 live preview of the display output at the top of the main window's right panel.</source>
+        <translation>Zobrazí živý náhled výstupu v poměru 16:9 v horní části pravého panelu hlavního okna.</translation>
+    </message>
+    <message>
+        <source>NDI only (no screen presentation)</source>
+        <translation>Pouze NDI (bez promítání na obrazovku)</translation>
+    </message>
+    <message>
+        <source>Output slides over NDI only and never open a projection window on a screen. Works whether the compact display window option is on or off.</source>
+        <translation>Výstup snímků pouze přes NDI, bez otevření promítacího okna na obrazovce. Funguje bez ohledu na to, zda je kompaktní okno zobrazení zapnuto, či vypnuto.</translation>
+    </message>
     <message>
         <source>Form</source>
         <translation type="obsolete">Formulář</translation>
@@ -5233,6 +5249,13 @@ Můžete zkusit povýšit svou verzi softProjectoru.</translation>
         <location filename="../managedata.cpp" line="255"/>
         <source>Comments</source>
         <translation>Poznámky</translation>
+    </message>
+</context>
+<context>
+    <name>QObject</name>
+    <message>
+        <source>Display output preview</source>
+        <translation>Náhled výstupu</translation>
     </message>
 </context>
 </TS>

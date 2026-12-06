@@ -1034,8 +1034,8 @@ results.</source>
         <translation>Зберегти</translation>
     </message>
     <message>
-        <source>Keep the book names of the current main Bible, even after the main Bible changes or is swapped, until switched off.</source>
-        <translation>Зберігати назви книг поточної основної Біблії, навіть якщо основну Біблію змінено або поміняно місцями, доки функцію не вимкнено.</translation>
+        <source>Book names language: click to switch between English and Russian names, whatever the main Bible is.</source>
+        <translation>Мова назв книг: натисніть, щоб перемикатися між англійськими та російськими назвами, незалежно від основної Біблії.</translation>
     </message>
     <message>
         <source>Search (F9):</source>
@@ -1697,6 +1697,22 @@ Verse 2
 </context>
 <context>
     <name>GeneralSettingWidget</name>
+    <message>
+        <source>Show output preview in main window</source>
+        <translation>Показувати попередній перегляд виводу в головному вікні</translation>
+    </message>
+    <message>
+        <source>Shows a 16:9 live preview of the display output at the top of the main window's right panel.</source>
+        <translation>Показує живий попередній перегляд виводу у форматі 16:9 у верхній частині правої панелі головного вікна.</translation>
+    </message>
+    <message>
+        <source>NDI only (no screen presentation)</source>
+        <translation>Лише NDI (без показу на екрані)</translation>
+    </message>
+    <message>
+        <source>Output slides over NDI only and never open a projection window on a screen. Works whether the compact display window option is on or off.</source>
+        <translation>Виводити слайди лише через NDI і ніколи не відкривати вікно проєкції на екрані. Працює незалежно від того, увімкнено чи вимкнено компактний режим вікна показу.</translation>
+    </message>
     <message>
         <source>Form</source>
         <translation type="obsolete">Форма</translation>
@@ -5014,6 +5030,13 @@ You may try upgrading your version of softProjector.</source>
         <location filename="../managedata.cpp" line="255"/>
         <source>Comments</source>
         <translation>Коментар</translation>
+    </message>
+</context>
+<context>
+    <name>QObject</name>
+    <message>
+        <source>Display output preview</source>
+        <translation>Попередній перегляд виводу</translation>
     </message>
 </context>
 </TS>

@@ -578,8 +578,8 @@ Results</source>
         <translation>Պահել</translation>
     </message>
     <message>
-        <source>Keep the book names of the current main Bible, even after the main Bible changes or is swapped, until switched off.</source>
-        <translation>Պահել ընթացիկ հիմնական Աստվածաշնչի գրքերի անվանումները, նույնիսկ եթե հիմնական Աստվածաշունչը փոխվի կամ տեղափոխվի, մինչև ֆունկցիան անջատվի։</translation>
+        <source>Book names language: click to switch between English and Russian names, whatever the main Bible is.</source>
+        <translation>Գրքերի անվանումների լեզուն. սեղմեք՝ անգլերեն և ռուսերեն անվանումների միջև փոխարկելու համար՝ անկախ հիմնական Աստվածաշնչից։</translation>
     </message>
     <message>
         <source>Search (F9):</source>
@@ -1769,6 +1769,22 @@ Verse-Հատված 2
 </context>
 <context>
     <name>GeneralSettingWidget</name>
+    <message>
+        <source>Show output preview in main window</source>
+        <translation>Ցույց տալ ելքի նախադիտումը հիմնական պատուհանում</translation>
+    </message>
+    <message>
+        <source>Shows a 16:9 live preview of the display output at the top of the main window's right panel.</source>
+        <translation>Ցույց է տալիս ելքի 16:9 ուղիղ նախադիտումը հիմնական պատուհանի աջ վահանակի վերևում։</translation>
+    </message>
+    <message>
+        <source>NDI only (no screen presentation)</source>
+        <translation>Միայն NDI (առանց էկրանին ցուցադրման)</translation>
+    </message>
+    <message>
+        <source>Output slides over NDI only and never open a projection window on a screen. Works whether the compact display window option is on or off.</source>
+        <translation>Սլայդները ցուցադրել միայն NDI-ով և երբեք չբացել պրոյեկցիայի պատուհան էկրանին։ Աշխատում է՝ անկախ նրանից՝ սեղմ ցուցադրման պատուհանի ընտրանքը միացված է, թե անջատված։</translation>
+    </message>
     <message>
         <source>Top</source>
         <translation>Վերեւ</translation>
@@ -3267,6 +3283,13 @@ We recommend to resize images to display screen size.</source>
     <message>
         <source>English</source>
         <translation>Հայերեն</translation>
+    </message>
+</context>
+<context>
+    <name>QObject</name>
+    <message>
+        <source>Display output preview</source>
+        <translation>Ելքի նախադիտում</translation>
     </message>
 </context>
 </TS>

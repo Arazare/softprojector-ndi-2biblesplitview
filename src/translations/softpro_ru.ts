@@ -514,8 +514,8 @@ Copyright:</source>
         <translation>Сохранить</translation>
     </message>
     <message>
-        <source>Keep the book names of the current main Bible, even after the main Bible changes or is swapped, until switched off.</source>
-        <translation>Сохранять названия книг текущей основной Библии, даже если основная Библия изменена или поменяна местами, пока функция не отключена.</translation>
+        <source>Book names language: click to switch between English and Russian names, whatever the main Bible is.</source>
+        <translation>Язык названий книг: нажмите, чтобы переключаться между английскими и русскими названиями, независимо от основной Библии.</translation>
     </message>
     <message>
         <source>Current Chapter</source>
@@ -1125,6 +1125,22 @@ Verse 2
 </context>
 <context>
     <name>GeneralSettingWidget</name>
+    <message>
+        <source>Show output preview in main window</source>
+        <translation>Показывать предпросмотр вывода в главном окне</translation>
+    </message>
+    <message>
+        <source>Shows a 16:9 live preview of the display output at the top of the main window's right panel.</source>
+        <translation>Показывает живой предпросмотр вывода в формате 16:9 в верхней части правой панели главного окна.</translation>
+    </message>
+    <message>
+        <source>NDI only (no screen presentation)</source>
+        <translation>Только NDI (без показа на экране)</translation>
+    </message>
+    <message>
+        <source>Output slides over NDI only and never open a projection window on a screen. Works whether the compact display window option is on or off.</source>
+        <translation>Выводить слайды только через NDI и никогда не открывать окно проекции на экране. Работает независимо от того, включён ли компактный режим окна экрана.</translation>
+    </message>
     <message>
         <source>Top</source>
         <translation>Верх</translation>
@@ -3321,6 +3337,13 @@ Please try again with different file name.</source>
     <message>
         <source>Comments</source>
         <translation>Комментарий</translation>
+    </message>
+</context>
+<context>
+    <name>QObject</name>
+    <message>
+        <source>Display output preview</source>
+        <translation>Предпросмотр вывода</translation>
     </message>
 </context>
 </TS>

@@ -1107,8 +1107,8 @@ results.</source>
         <translation>Behalten</translation>
     </message>
     <message>
-        <source>Keep the book names of the current main Bible, even after the main Bible changes or is swapped, until switched off.</source>
-        <translation>Die Buchnamen der aktuellen Hauptbibel behalten, auch wenn die Hauptbibel gewechselt oder getauscht wird, bis die Funktion ausgeschaltet wird.</translation>
+        <source>Book names language: click to switch between English and Russian names, whatever the main Bible is.</source>
+        <translation>Sprache der Buchnamen: Klicken, um zwischen englischen und russischen Namen zu wechseln, unabhängig von der Hauptbibel.</translation>
     </message>
     <message>
         <source>Search (F9):</source>
@@ -1761,6 +1761,22 @@ Vers 2
 </context>
 <context>
     <name>GeneralSettingWidget</name>
+    <message>
+        <source>Show output preview in main window</source>
+        <translation>Ausgabevorschau im Hauptfenster anzeigen</translation>
+    </message>
+    <message>
+        <source>Shows a 16:9 live preview of the display output at the top of the main window's right panel.</source>
+        <translation>Zeigt oben im rechten Bereich des Hauptfensters eine 16:9-Live-Vorschau der Anzeigeausgabe.</translation>
+    </message>
+    <message>
+        <source>NDI only (no screen presentation)</source>
+        <translation>Nur NDI (keine Bildschirmpräsentation)</translation>
+    </message>
+    <message>
+        <source>Output slides over NDI only and never open a projection window on a screen. Works whether the compact display window option is on or off.</source>
+        <translation>Folien nur über NDI ausgeben und nie ein Projektionsfenster auf einem Bildschirm öffnen. Funktioniert unabhängig davon, ob das kompakte Anzeigefenster ein- oder ausgeschaltet ist.</translation>
+    </message>
     <message>
         <source>Form</source>
         <translation type="obsolete">Form</translation>
@@ -5145,6 +5161,13 @@ Bitte versuchen Sie, ein Upgrade Ihrer Version von softProjector zu machen.</tra
         <location filename="../managedata.cpp" line="255"/>
         <source>Comments</source>
         <translation>Kommentare</translation>
+    </message>
+</context>
+<context>
+    <name>QObject</name>
+    <message>
+        <source>Display output preview</source>
+        <translation>Vorschau der Ausgabe</translation>
     </message>
 </context>
 </TS>
