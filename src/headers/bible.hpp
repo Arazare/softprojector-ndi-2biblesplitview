@@ -87,6 +87,8 @@ public:
     QStringList previewIdList; // Verses that are in the preview (chapter) list
     QStringList currentIdList; // Verses that are in the show list
     QList<BibleBook> books;
+    // Fixed book name for canonical book number 1..66 in "en" or "ru"; empty outside 1..66
+    static QString standardBookName(int bookNumber, const QString &lang);
 public slots:
     QList<BibleSearch> searchBible(bool begins, QRegularExpression searchExp);
     QList<BibleSearch> searchBible(bool allWords, QRegularExpression searchExp, int book);

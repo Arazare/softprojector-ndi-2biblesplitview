@@ -19,6 +19,8 @@ public:
 public slots:
     void addReference(const RhemaReference &ref);
     void clearAll();
+    // Book names in the list: "en" or "ru" (follows the Bible tab's En/Ru button)
+    void setBookNamingLang(const QString &lang);
 
 signals:
     // show == true when the entry was double clicked
@@ -30,6 +32,8 @@ private slots:
 
 private:
     QString bookNameFor(const RhemaReference &ref) const;
+    QString locationFor(const RhemaReference &ref) const;
+    QString m_bookNamingLang = "en";
     void removeItem(QListWidgetItem *item);
     QListWidget *m_list;
     QElapsedTimer m_doubleClickTimer;

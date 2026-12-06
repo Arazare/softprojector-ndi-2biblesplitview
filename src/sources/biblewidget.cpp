@@ -548,44 +548,31 @@ void BibleWidget::populateBookList(const QStringList &books)
 
 QString BibleWidget::displayBookName(const QString &mainName)
 {
-    // Keep ON: names stay as they were in the Bible that was main when Keep was switched on
-    if (keptNames.isEmpty() || bible.books.isEmpty())
+    // Book names always shown in the chosen language (En/Ru), whatever the main Bible is
+    if (bible.books.isEmpty())
         return mainName;
-    const QString bookId = bible.books.at(bible.getCurrentBookRow(mainName)).bookId;
-    return keptNames.value(bookId, mainName);
+    const int row = bible.getCurrentBookRow(mainName);
+    if (row < 0 || row >= bible.books.count())
+        return mainName;
+    const QString name = Bible::standardBookName(bible.books.at(row).bookId.toInt(), bookNamingLang);
+    return name.isEmpty() ? mainName : name;   // e.g. deuterocanonical books: keep the Bible's own name
 }
 
-void BibleWidget::setKeptNamingId(const QString &id)
+void BibleWidget::setBookNamingLang(const QString &lang)
 {
-    keptNames.clear();
-    keptNamingId = "none";
-    if (!id.isEmpty() && id != "none") {
-        Bible snapshot;
-        if (id == bible.getBibleId()) {
-            snapshot = bible;
-        } else {
-            QString idCopy = id;
-            snapshot.setBiblesId(idCopy);
-            snapshot.loadOperatorBible();
-        }
-        for (const BibleBook &b : snapshot.books)
-            if (!b.book.trimmed().isEmpty())
-                keptNames.insert(b.bookId, b.book);
-        if (!keptNames.isEmpty())
-            keptNamingId = id;
-    }
+    bookNamingLang = (lang == "ru") ? QString("ru") : QString("en");
     refreshBookNaming();
+    emit bookNamingLangChanged(bookNamingLang);
 }
 
 void BibleWidget::on_btnBookNaming_clicked()
 {
-    setKeptNamingId(ui->btnBookNaming->isChecked() ? bible.getBibleId() : QString("none"));
+    setBookNamingLang(bookNamingLang == "ru" ? QString("en") : QString("ru"));
 }
 
 void BibleWidget::refreshBookNaming()
 {
-    QSignalBlocker buttonBlocker(ui->btnBookNaming);
-    ui->btnBookNaming->setChecked(keptNamingId != "none");
+    ui->btnBookNaming->setText(bookNamingLang == "ru" ? QString("Ru") : QString("En"));
     // Rebuild the (filtered) list with the new names, keeping the selected book
     const QString keep = ui->listBook->currentItem() ? getCurrentBook() : QString();
     {

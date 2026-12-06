@@ -351,7 +351,7 @@ public:
     int bibleChapterColumns;
     bool bibleChapterCollapsed;
     bool bibleSecondaryCollapsed;
-    QString bibleKeepNamingId;   // "none" = Keep off
+    QString bibleBookNamingLang;   // Bible book list names: "en" or "ru"
     QByteArray windowGeometry;
     bool isWindowMaximized;
     QString uiTranslation;

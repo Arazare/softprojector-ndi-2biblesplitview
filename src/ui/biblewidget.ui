@@ -148,9 +148,8 @@
            <item>
             <widget class="QPushButton" name="btnBookNaming">
              <property name="minimumSize"><size><width>64</width><height>0</height></size></property>
-             <property name="toolTip"><string>Keep the book names of the current main Bible, even after the main Bible changes or is swapped, until switched off.</string></property>
-             <property name="checkable"><bool>true</bool></property>
-             <property name="text"><string>Keep</string></property>
+             <property name="toolTip"><string>Book names language: click to switch between English and Russian names, whatever the main Bible is.</string></property>
+             <property name="text"><string notr="true">En</string></property>
             </widget>
            </item>
            <item>

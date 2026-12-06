@@ -51,8 +51,8 @@ public:
     QString getSecondaryBibleId() const;
     bool isSecondaryCollapsed() const { return secondaryCollapsed; }
     void setSecondaryCollapsed(bool collapsed);
-    QString getKeptNamingId() const { return keptNamingId; }   // "none" when Keep is off
-    void setKeptNamingId(const QString &id);
+    QString getBookNamingLang() const { return bookNamingLang; }   // "en" or "ru"
+    void setBookNamingLang(const QString &lang);
 
 public slots:
     QByteArray getHiddenSplitterState();
@@ -89,6 +89,8 @@ signals:
     void goLive(QStringList chapter_list, QString caption, QItemSelection selectItems);
     // User changed the main/secondary versions here (swap or picker): keep Settings and projection in sync
     void bibleVersionsChanged(QString mainId, QString secondaryId);
+    // Book naming language ("en"/"ru") changed: the AI Detection list follows it
+    void bookNamingLangChanged(const QString &lang);
 
 private slots:
     void on_history_listWidget_doubleClicked(QModelIndex index);
@@ -113,8 +115,7 @@ private slots:
     void on_btnBookNaming_clicked();
 
 private:
-    QString keptNamingId = "none";        // Bible whose book names are kept (Keep ON)
-    QHash<QString, QString> keptNames;    // bookId -> kept name
+    QString bookNamingLang = "en";        // book list naming language: "en" or "ru"
     QString displayBookName(const QString &mainName);
     void refreshBookNaming();
     bool secondaryActive = false;      // a version is chosen and the section is not collapsed

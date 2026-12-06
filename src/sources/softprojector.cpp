@@ -301,6 +301,10 @@ SoftProjector::SoftProjector(QWidget *parent)
             aiDetectionWidget, &AIDetectionWidget::addReference);
     connect(aiDetectionWidget, &AIDetectionWidget::referenceActivated,
             this, &SoftProjector::onAIReferenceActivated);
+    // AI Detection list uses the same En/Ru book names as the Bible tab
+    connect(bibleWidget, &BibleWidget::bookNamingLangChanged,
+            aiDetectionWidget, &AIDetectionWidget::setBookNamingLang);
+    aiDetectionWidget->setBookNamingLang(bibleWidget->getBookNamingLang());
 
     connect(bibleWidget, SIGNAL(goLive(QStringList, QString, QItemSelection)),
             this, SLOT(setChapterList(QStringList, QString, QItemSelection)));
@@ -658,7 +662,7 @@ void SoftProjector::saveSettings()
     mySettings.spMain.bibleChapterColumns = bibleWidget->getChapterColumns();
     mySettings.spMain.bibleChapterCollapsed = bibleWidget->isChapterCollapsed();
     mySettings.spMain.bibleSecondaryCollapsed = bibleWidget->isSecondaryCollapsed();
-    mySettings.spMain.bibleKeepNamingId = bibleWidget->getKeptNamingId();
+    mySettings.spMain.bibleBookNamingLang = bibleWidget->getBookNamingLang();
     mySettings.spMain.songSplitter = songWidget->getSplitterState();
 
     // Save window position/size (includes maximized/screen info) and maximized state
@@ -730,7 +734,7 @@ void SoftProjector::applySetting(GeneralSettings &g, Theme &t, SlideShowSettings
     bibleWidget->setChapterPaneState(mySettings.spMain.bibleChapterColumns,
                                      mySettings.spMain.bibleChapterCollapsed);
     bibleWidget->setSecondaryCollapsed(mySettings.spMain.bibleSecondaryCollapsed);
-    bibleWidget->setKeptNamingId(mySettings.spMain.bibleKeepNamingId);
+    bibleWidget->setBookNamingLang(mySettings.spMain.bibleBookNamingLang);
     songWidget->setSplitterState(mySettings.spMain.songSplitter);
 
     // Apply window maximized

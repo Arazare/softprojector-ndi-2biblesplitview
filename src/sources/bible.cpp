@@ -19,6 +19,42 @@
 
 #include "../headers/bible.hpp"
 
+namespace {
+// Fixed book names by canonical book number (1..66), used by the En/Ru naming button
+const char *const kEnglishBookNames[66] = {
+    "Genesis", "Exodus", "Leviticus", "Numbers", "Deuteronomy", "Joshua", "Judges", "Ruth",
+    "1 Samuel", "2 Samuel", "1 Kings", "2 Kings", "1 Chronicles", "2 Chronicles", "Ezra",
+    "Nehemiah", "Esther", "Job", "Psalms", "Proverbs", "Ecclesiastes", "Song of Solomon",
+    "Isaiah", "Jeremiah", "Lamentations", "Ezekiel", "Daniel", "Hosea", "Joel", "Amos",
+    "Obadiah", "Jonah", "Micah", "Nahum", "Habakkuk", "Zephaniah", "Haggai", "Zechariah",
+    "Malachi", "Matthew", "Mark", "Luke", "John", "Acts", "Romans", "1 Corinthians",
+    "2 Corinthians", "Galatians", "Ephesians", "Philippians", "Colossians", "1 Thessalonians",
+    "2 Thessalonians", "1 Timothy", "2 Timothy", "Titus", "Philemon", "Hebrews", "James",
+    "1 Peter", "2 Peter", "1 John", "2 John", "3 John", "Jude", "Revelation"
+};
+
+const char *const kRussianBookNames[66] = {
+    "Бытие", "Исход", "Левит", "Числа", "Второзаконие", "Иисус Навин", "Судьи", "Руфь",
+    "1 Царств", "2 Царств", "3 Царств", "4 Царств", "1 Паралипоменон", "2 Паралипоменон", "Ездра",
+    "Неемия", "Есфирь", "Иов", "Псалтирь", "Притчи", "Екклесиаст", "Песни Песней",
+    "Исаия", "Иеремия", "Плач Иеремии", "Иезекииль", "Даниил", "Осия", "Иоиль", "Амос",
+    "Авдий", "Иона", "Михей", "Наум", "Аввакум", "Софония", "Аггей", "Захария",
+    "Малахия", "От Матфея", "От Марка", "От Луки", "От Иоанна", "Деяния", "К Римлянам", "1 Коринфянам",
+    "2 Коринфянам", "К Галатам", "К Ефесянам", "К Филиппийцам", "К Колоссянам", "1 Фессалоникийцам",
+    "2 Фессалоникийцам", "1 Тимофею", "2 Тимофею", "К Титу", "К Филимону", "К Евреям", "Иакова",
+    "1 Петра", "2 Петра", "1 Иоанна", "2 Иоанна", "3 Иоанна", "Иуды", "Откровение"
+};
+}
+
+QString Bible::standardBookName(int bookNumber, const QString &lang)
+{
+    if (bookNumber < 1 || bookNumber > 66)
+        return QString();
+    if (lang == "ru")
+        return QString::fromUtf8(kRussianBookNames[bookNumber - 1]);
+    return QString::fromLatin1(kEnglishBookNames[bookNumber - 1]);
+}
+
 Bible::Bible()
 {
 }

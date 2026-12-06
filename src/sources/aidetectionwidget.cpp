@@ -7,7 +7,7 @@
 #include <QPushButton>
 #include <QTimer>
 #include <QMouseEvent>
-#include <QSqlQuery>
+#include "../headers/bible.hpp"
 
 namespace {
 const int RefRole = Qt::UserRole + 1;
@@ -54,19 +54,19 @@ public:
         top->addWidget(m_yes);
         top->addWidget(m_clear);
 
-        auto *loc = new QLabel(location);
-        loc->setAttribute(Qt::WA_TransparentForMouseEvents);
-        loc->setAlignment(Qt::AlignCenter);
-        loc->setWordWrap(true);
-        QFont lf = loc->font();
+        m_loc = new QLabel(location);
+        m_loc->setAttribute(Qt::WA_TransparentForMouseEvents);
+        m_loc->setAlignment(Qt::AlignCenter);
+        m_loc->setWordWrap(true);
+        QFont lf = m_loc->font();
         lf.setPointSizeF(lf.pointSizeF() * 1.2);
-        loc->setFont(lf);
+        m_loc->setFont(lf);
 
         auto *lay = new QVBoxLayout(this);
         lay->setContentsMargins(6, 1, 2, 2);
         lay->setSpacing(0);
         lay->addLayout(top);
-        lay->addWidget(loc);
+        lay->addWidget(m_loc);
 
         m_timer.setSingleShot(true);
         m_timer.setInterval(5000);
@@ -77,6 +77,8 @@ public:
         });
         connect(m_yes, &QPushButton::clicked, this, &AIVerseItemWidget::confirmed);
     }
+
+    void setLocation(const QString &location) { m_loc->setText(location); }
 
 signals:
     void confirmed();
@@ -92,6 +94,7 @@ protected:
     }
 
 private:
+    QLabel *m_loc;
     QPushButton *m_yes;
     QPushButton *m_clear;
     QTimer m_timer;
@@ -112,19 +115,12 @@ AIDetectionWidget::AIDetectionWidget(QWidget *parent)
 
 QString AIDetectionWidget::bookNameFor(const RhemaReference &ref) const
 {
-    // Name in the resolved Bible's language; fall back to the English label from the sender
-    if (!ref.bibleId.isEmpty()) {
-        QSqlQuery sq;
-        sq.prepare("SELECT book_name FROM BibleBooks WHERE bible_id = ? AND id = ?");
-        sq.addBindValue(ref.bibleId);
-        sq.addBindValue(ref.bookNumber);
-        if (sq.exec() && sq.next() && !sq.value(0).toString().trimmed().isEmpty())
-            return sq.value(0).toString().trimmed();
-    }
-    return ref.bookName;
+    // Name in the chosen En/Ru language; fall back to the label from the sender
+    const QString name = Bible::standardBookName(ref.bookNumber, m_bookNamingLang);
+    return name.isEmpty() ? ref.bookName : name;
 }
 
-void AIDetectionWidget::addReference(const RhemaReference &ref)
+QString AIDetectionWidget::locationFor(const RhemaReference &ref) const
 {
     QString location = QString("%1 %2").arg(bookNameFor(ref)).arg(ref.chapter);
     if (ref.verseStart > 0) {
@@ -132,6 +128,12 @@ void AIDetectionWidget::addReference(const RhemaReference &ref)
         if (ref.verseEnd > ref.verseStart)
             location += QString("-%1").arg(ref.verseEnd);
     }
+    return location;
+}
+
+void AIDetectionWidget::addReference(const RhemaReference &ref)
+{
+    const QString location = locationFor(ref);
 
     auto *item = new QListWidgetItem;
     item->setData(RefRole, QVariant::fromValue(QVariantMap{
@@ -156,6 +158,19 @@ void AIDetectionWidget::addReference(const RhemaReference &ref)
 void AIDetectionWidget::clearAll()
 {
     m_list->clear();
+}
+
+static RhemaReference referenceFromItem(QListWidgetItem *item);
+
+void AIDetectionWidget::setBookNamingLang(const QString &lang)
+{
+    m_bookNamingLang = (lang == "ru") ? QString("ru") : QString("en");
+    // Relabel the entries already in the list
+    for (int i = 0; i < m_list->count(); ++i) {
+        QListWidgetItem *item = m_list->item(i);
+        if (auto *w = qobject_cast<AIVerseItemWidget *>(m_list->itemWidget(item)))
+            w->setLocation(locationFor(referenceFromItem(item)));
+    }
 }
 
 void AIDetectionWidget::removeItem(QListWidgetItem *item)
