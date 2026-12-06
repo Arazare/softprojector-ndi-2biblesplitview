@@ -3354,4 +3354,22 @@ Please try again with different file name.</source>
         <translation>Предпросмотр вывода</translation>
     </message>
 </context>
+<context>
+    <name>AIDetectionWidget</name>
+    <message>
+        <source>Direct</source>
+        <translation>Прямые</translation>
+    </message>
+    <message>
+        <source>Semantic</source>
+        <translation>Смысловые</translation>
+    </message>
+</context>
+<context>
+    <name>AIVerseItemWidget</name>
+    <message>
+        <source>Confidence</source>
+        <translation>Уверенность</translation>
+    </message>
+</context>
 </TS>

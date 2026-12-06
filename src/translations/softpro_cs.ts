@@ -5266,4 +5266,22 @@ Můžete zkusit povýšit svou verzi softProjectoru.</translation>
         <translation>Náhled výstupu</translation>
     </message>
 </context>
+<context>
+    <name>AIDetectionWidget</name>
+    <message>
+        <source>Direct</source>
+        <translation>Přímé</translation>
+    </message>
+    <message>
+        <source>Semantic</source>
+        <translation>Sémantické</translation>
+    </message>
+</context>
+<context>
+    <name>AIVerseItemWidget</name>
+    <message>
+        <source>Confidence</source>
+        <translation>Jistota</translation>
+    </message>
+</context>
 </TS>

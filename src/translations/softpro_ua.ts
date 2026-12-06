@@ -5047,4 +5047,22 @@ You may try upgrading your version of softProjector.</source>
         <translation>Попередній перегляд виводу</translation>
     </message>
 </context>
+<context>
+    <name>AIDetectionWidget</name>
+    <message>
+        <source>Direct</source>
+        <translation>Прямі</translation>
+    </message>
+    <message>
+        <source>Semantic</source>
+        <translation>Смислові</translation>
+    </message>
+</context>
+<context>
+    <name>AIVerseItemWidget</name>
+    <message>
+        <source>Confidence</source>
+        <translation>Впевненість</translation>
+    </message>
+</context>
 </TS>

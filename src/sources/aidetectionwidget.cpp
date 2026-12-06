@@ -7,6 +7,7 @@
 #include <QPushButton>
 #include <QTimer>
 #include <QMouseEvent>
+#include <QSplitter>
 #include "../headers/bible.hpp"
 
 namespace {
@@ -18,16 +19,14 @@ class AIVerseItemWidget : public QWidget
 {
     Q_OBJECT
 public:
-    AIVerseItemWidget(const QString &abbr, const QString &location, bool installed, QWidget *parent = nullptr)
+    AIVerseItemWidget(const QString &abbr, const QString &location, bool installed,
+                      int confidence = -1, QWidget *parent = nullptr)
         : QWidget(parent)
     {
         auto *top = new QHBoxLayout;
         top->setContentsMargins(0, 0, 0, 0);
         auto *abbrLabel = new QLabel(abbr);
         abbrLabel->setAttribute(Qt::WA_TransparentForMouseEvents);
-        QFont f = abbrLabel->font();
-        f.setBold(true);
-        abbrLabel->setFont(f);
         if (!installed)   // key maps to "none" in Settings > AI Detection
             abbrLabel->setStyleSheet("QLabel { background-color: #c62828; color: white; "
                                      "border-radius: 3px; padding: 0px 4px; }");
@@ -50,6 +49,13 @@ public:
         m_clear->setStyleSheet("QPushButton { color: #b2b2b2; }");   // 70% of white
 
         top->addWidget(abbrLabel);
+        if (confidence >= 0) {   // semantic guess: show how sure Rhema is
+            auto *conf = new QLabel(QString("%1%").arg(confidence));
+            conf->setAttribute(Qt::WA_TransparentForMouseEvents);
+            conf->setToolTip(tr("Confidence"));
+            conf->setStyleSheet("QLabel { color: #e6e6e6; font-weight: bold; padding-left: 6px; }");   // 90% of white
+            top->addWidget(conf);
+        }
         top->addStretch();
         top->addWidget(m_yes);
         top->addWidget(m_clear);
@@ -67,6 +73,11 @@ public:
         lay->setSpacing(0);
         lay->addLayout(top);
         lay->addWidget(m_loc);
+
+        // Thin gray frame around each entry (scoped by object name so child widgets keep their style)
+        setObjectName("aiVerseItem");
+        setAttribute(Qt::WA_StyledBackground);
+        setStyleSheet("#aiVerseItem { border: 1px solid #808080; border-radius: 3px; }");
 
         m_timer.setSingleShot(true);
         m_timer.setInterval(5000);
@@ -101,16 +112,46 @@ private:
 };
 
 AIDetectionWidget::AIDetectionWidget(QWidget *parent)
-    : QWidget(parent), m_list(new QListWidget(this))
+    : QWidget(parent)
 {
+    m_directList = createList();
+    m_semanticList = createList();
+
+    auto makeSection = [](const QString &title, QListWidget *list) {
+        auto *section = new QWidget;
+        auto *v = new QVBoxLayout(section);
+        v->setContentsMargins(0, 0, 0, 0);
+        v->setSpacing(2);
+        auto *label = new QLabel(title);
+        QFont f = label->font();
+        f.setBold(true);
+        label->setFont(f);
+        v->addWidget(label);
+        v->addWidget(list);
+        return section;
+    };
+
+    auto *splitter = new QSplitter(Qt::Vertical, this);
+    splitter->setChildrenCollapsible(false);
+    splitter->addWidget(makeSection(tr("Direct"), m_directList));
+    splitter->addWidget(makeSection(tr("Semantic"), m_semanticList));
+    splitter->setStretchFactor(0, 1);
+    splitter->setStretchFactor(1, 1);
+
     auto *lay = new QVBoxLayout(this);
     lay->setContentsMargins(0, 0, 0, 0);
-    lay->addWidget(m_list);
-    m_list->setSpacing(1);
-    m_list->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    m_list->setVerticalScrollMode(QAbstractItemView::ScrollPerPixel);
-    connect(m_list, &QListWidget::itemClicked, this, &AIDetectionWidget::onItemClicked);
-    connect(m_list, &QListWidget::itemDoubleClicked, this, &AIDetectionWidget::onItemDoubleClicked);
+    lay->addWidget(splitter);
+}
+
+QListWidget *AIDetectionWidget::createList()
+{
+    auto *list = new QListWidget;
+    list->setSpacing(1);
+    list->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    list->setVerticalScrollMode(QAbstractItemView::ScrollPerPixel);
+    connect(list, &QListWidget::itemClicked, this, &AIDetectionWidget::onItemClicked);
+    connect(list, &QListWidget::itemDoubleClicked, this, &AIDetectionWidget::onItemDoubleClicked);
+    return list;
 }
 
 QString AIDetectionWidget::bookNameFor(const RhemaReference &ref) const
@@ -141,23 +182,31 @@ void AIDetectionWidget::addReference(const RhemaReference &ref)
         {"versification", ref.versification}, {"book", ref.bookName},
         {"bookNumber", ref.bookNumber}, {"chapter", ref.chapter},
         {"verseStart", ref.verseStart}, {"verseEnd", ref.verseEnd},
-        {"text", ref.text}, {"requestId", ref.requestId}, {"bibleId", ref.bibleId}}));
+        {"text", ref.text}, {"requestId", ref.requestId}, {"bibleId", ref.bibleId},
+        {"detection", ref.detection}, {"confidence", ref.confidence}}));
 
-    auto *w = new AIVerseItemWidget(ref.translationKey, location, !ref.bibleId.isEmpty());
+    // Semantic guesses go to the bottom list; direct detections and manual sends to the top
+    const bool semantic = ref.isSemantic();
+    QListWidget *list = semantic ? m_semanticList : m_directList;
+    const int maxItems = semantic ? MaxSemanticItems : MaxDirectItems;
+
+    auto *w = new AIVerseItemWidget(ref.translationKey, location, !ref.bibleId.isEmpty(),
+                                    semantic ? ref.confidence : -1);
     item->setSizeHint(w->sizeHint());
-    m_list->insertItem(0, item);   // newest on top
-    m_list->setItemWidget(item, w);
+    list->insertItem(0, item);   // newest on top
+    list->setItemWidget(item, w);
     connect(w, &AIVerseItemWidget::confirmed, this, [this, item]() { removeItem(item); });
     connect(w, &AIVerseItemWidget::doubleClicked, this, [this, item]() { onItemDoubleClicked(item); });
 
-    while (m_list->count() > MaxItems)
-        delete m_list->takeItem(m_list->count() - 1);
-    m_list->scrollToTop();
+    while (list->count() > maxItems)   // drop the oldest
+        delete list->takeItem(list->count() - 1);
+    list->scrollToTop();
 }
 
 void AIDetectionWidget::clearAll()
 {
-    m_list->clear();
+    m_directList->clear();
+    m_semanticList->clear();
 }
 
 static RhemaReference referenceFromItem(QListWidgetItem *item);
@@ -166,20 +215,28 @@ void AIDetectionWidget::setBookNamingLang(const QString &lang)
 {
     m_bookNamingLang = (lang == "ru") ? QString("ru") : QString("en");
     // Relabel the entries already in the list
-    for (int i = 0; i < m_list->count(); ++i) {
-        QListWidgetItem *item = m_list->item(i);
-        if (auto *w = qobject_cast<AIVerseItemWidget *>(m_list->itemWidget(item)))
-            w->setLocation(locationFor(referenceFromItem(item)));
+    for (QListWidget *list : {m_directList, m_semanticList}) {
+        for (int i = 0; i < list->count(); ++i) {
+            QListWidgetItem *item = list->item(i);
+            if (auto *w = qobject_cast<AIVerseItemWidget *>(list->itemWidget(item)))
+                w->setLocation(locationFor(referenceFromItem(item)));
+        }
     }
 }
 
 void AIDetectionWidget::removeItem(QListWidgetItem *item)
 {
-    // Called from a signal of the item's own widget: delete after control returns to the event loop
+    // Called from a signal of the item's own widget: delete after control returns to the event loop.
+    // Find the item by pointer only, since it may already have been trimmed or cleared meanwhile.
     QMetaObject::invokeMethod(this, [this, item]() {
-        const int row = m_list->row(item);
-        if (row >= 0)
-            delete m_list->takeItem(row);
+        for (QListWidget *list : {m_directList, m_semanticList}) {
+            for (int row = 0; row < list->count(); ++row) {
+                if (list->item(row) == item) {
+                    delete list->takeItem(row);
+                    return;
+                }
+            }
+        }
     }, Qt::QueuedConnection);
 }
 
@@ -198,6 +255,8 @@ static RhemaReference referenceFromItem(QListWidgetItem *item)
     r.text = m["text"].toString();
     r.requestId = m["requestId"].toString();
     r.bibleId = m["bibleId"].toString();
+    r.detection = m["detection"].toString();
+    r.confidence = m.value("confidence", -1).toInt();
     return r;
 }
 

@@ -3300,4 +3300,22 @@ We recommend to resize images to display screen size.</source>
         <translation>Ելքի նախադիտում</translation>
     </message>
 </context>
+<context>
+    <name>AIDetectionWidget</name>
+    <message>
+        <source>Direct</source>
+        <translation>Ուղղակի</translation>
+    </message>
+    <message>
+        <source>Semantic</source>
+        <translation>Իմաստային</translation>
+    </message>
+</context>
+<context>
+    <name>AIVerseItemWidget</name>
+    <message>
+        <source>Confidence</source>
+        <translation>Վստահություն</translation>
+    </message>
+</context>
 </TS>

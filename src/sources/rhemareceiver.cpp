@@ -105,6 +105,10 @@ void RhemaReceiver::handleLine(QLocalSocket *socket, const QByteArray &line)
     ref.bookName = o.value("book").toString();
     ref.text = o.value("text").toString();
     ref.requestId = requestId;
+    // Optional, only on automatic sends: how the verse was found and how sure Rhema is
+    ref.detection = o.value("detection").toString();
+    if (o.contains("confidence"))
+        ref.confidence = qBound(0, qRound(o.value("confidence").toDouble()), 100);
     // Not installed is not a failure: the verse is still listed and opens in the current Bible
     ref.bibleId = m_keyMap.resolve(ref.translationKey);
 

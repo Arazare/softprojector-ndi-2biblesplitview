@@ -20,6 +20,9 @@ struct RhemaReference
     QString text;
     QString requestId;
     QString bibleId;          // resolved BibleVersions.id, empty when not installed
+    QString detection;        // "direct", "semantic", or empty (manual send)
+    int confidence = -1;      // 0..100 on automatic sends, -1 when not given
+    bool isSemantic() const { return detection == QLatin1String("semantic"); }
 };
 
 // Listens on a local socket (Windows named pipe / Unix socket) for one JSON line per
