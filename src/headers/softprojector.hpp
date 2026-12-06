@@ -264,6 +264,7 @@ private slots:
 
     void on_actionCloseDisplay_triggered();
     void updateCloseDisplayButtons(bool isOn);
+    bool isNdiOnlyOutput() const;
 
 protected:
     void closeEvent(QCloseEvent *event);

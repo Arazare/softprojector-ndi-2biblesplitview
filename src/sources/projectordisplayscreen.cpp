@@ -95,6 +95,7 @@ ProjectorDisplayScreen::ProjectorDisplayScreen(QWidget *parent) :
     ndiBackOffset = QPoint(0, 0);
     ndiOutputEnabled = false;
     previewEnabled = false;
+    m_windowSuppressed = false;
     transitionDurationMs = 500;
     m_displayIndex = ++g_projectorDisplayCounter;
     m_displaySignalsConnected = false;
@@ -136,6 +137,11 @@ void ProjectorDisplayScreen::setOutputSize(const QSize &size)
 
 void ProjectorDisplayScreen::showDisplayWindow()
 {
+    // NDI-only mode: content is still rendered and streamed, but no window
+    // is ever presented on a screen.
+    if (m_windowSuppressed)
+        return;
+
     if (displayContainer)
         displayContainer->show();
     if (dispView)
@@ -163,6 +169,10 @@ void ProjectorDisplayScreen::showDisplayWindow()
 
 void ProjectorDisplayScreen::hideDisplayWindow()
 {
+    // showNormal() below would briefly map a never-shown window
+    if (m_windowSuppressed && !isVisible())
+        return;
+
     if (dispView)
         dispView->hide();
     if (displayContainer)
@@ -193,6 +203,13 @@ void ProjectorDisplayScreen::setNdiOutputEnabled(bool enabled)
         clearNdiFrame();
     else if (!ndiBackPixmap.isNull() || !ndiTextPixmap.isNull())
         updateNdiFrame();
+}
+
+void ProjectorDisplayScreen::setWindowSuppressed(bool suppressed)
+{
+    m_windowSuppressed = suppressed;
+    if (m_windowSuppressed && isVisible())
+        hideDisplayWindow();
 }
 
 void ProjectorDisplayScreen::setPreviewEnabled(bool enabled)

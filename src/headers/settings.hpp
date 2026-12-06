@@ -305,6 +305,7 @@ public:
     bool displayIsCompact;
     bool useDarkTheme;
     bool ndiOutputEnabled;
+    bool ndiOnlyOutput; // stream over NDI only, never show a projection window
     bool showOutputPreview; // show live output preview inside the main window
     bool customNdiOutputResolutionEnabled;
     int customNdiOutputWidth;

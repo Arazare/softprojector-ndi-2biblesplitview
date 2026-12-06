@@ -61,6 +61,7 @@ public slots:
     void setOutputSize(const QSize &size);
     void setNdiOutputEnabled(bool enabled);
     void setPreviewEnabled(bool enabled);
+    void setWindowSuppressed(bool suppressed); // NDI-only: never show the window
     void setTransitionDurationMs(int durationMs);
 
     void renderNotText();
@@ -150,6 +151,7 @@ private:
     QPoint ndiBackOffset;
     bool ndiOutputEnabled;
     bool previewEnabled;
+    bool m_windowSuppressed;
     int transitionDurationMs;
     int m_displayIndex;
     bool m_displaySignalsConnected;

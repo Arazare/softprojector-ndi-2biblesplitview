@@ -737,6 +737,7 @@ GeneralSettings::GeneralSettings()
     displayIsCompact = false;
     ndiOutputEnabled = false;
     showOutputPreview = true;
+    ndiOnlyOutput = false;
     customNdiOutputResolutionEnabled = false;
     customNdiOutputWidth = 1920;
     customNdiOutputHeight = 1080;
@@ -831,6 +832,8 @@ void Settings::loadSettings()
                     general.displayIsCompact = (v=="true");
                 else if (n == "ndiOutputEnabled")
                     general.ndiOutputEnabled = (v == "true");
+                else if (n == "ndiOnlyOutput")
+                    general.ndiOnlyOutput = (v == "true");
                 else if (n == "showOutputPreview")
                     general.showOutputPreview = (v == "true");
                 else if (n == "customNdiOutputResolutionEnabled")
@@ -1044,6 +1047,10 @@ void Settings::saveSettings()
         gset += "\nndiOutputEnabled = true";
     else
         gset += "\nndiOutputEnabled = false";
+    if (general.ndiOnlyOutput)
+        gset += "\nndiOnlyOutput = true";
+    else
+        gset += "\nndiOnlyOutput = false";
     if (general.showOutputPreview)
         gset += "\nshowOutputPreview = true";
     else

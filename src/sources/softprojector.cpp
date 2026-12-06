@@ -689,12 +689,27 @@ void SoftProjector::positionDisplayWindow()
         // Will be shown only when items were sent to the projector.
         qDebug() << "Setting Primary screen";
         configureDisplayWindow(pds1, screens.at(normalizedScreenIndex(0, screenCount)), mySettings.general, 0);
-        showDisplayScreen(false);
+        if (isNdiOnlyOutput())
+            pds1->renderPassiveText(theme.passive.backgroundPix, theme.passive.useBackground);
+        else
+            showDisplayScreen(false);
         spStartupLog("SoftProjector: single-screen passive setup complete");
         isSingleScreen = true;
         hasDisplayScreen2 = false;
         hasDisplayScreen3 = false;
         hasDisplayScreen4 = false;
+    }
+
+    if (isNdiOnlyOutput())
+    {
+        // No projection window exists to open or close in NDI-only mode
+        ui->actionCloseDisplay->setChecked(false);
+        updateCloseDisplayButtons(false);
+        ui->actionCloseDisplay->setEnabled(false);
+    }
+    else if (!isSingleScreen)
+    {
+        ui->actionCloseDisplay->setEnabled(true);
     }
     spStartupLog("SoftProjector: positionDisplayWindow end");
 }
@@ -811,6 +826,20 @@ void SoftProjector::updateSetting(GeneralSettings &g, Theme &t, SlideShowSetting
     if (outputPreview)
         outputPreview->setVisible(mySettings.general.showOutputPreview);
     pds1->setPreviewEnabled(mySettings.general.showOutputPreview);
+
+    // NDI only: keep rendering/streaming but never present a window on a screen
+    const bool ndiOnly = isNdiOnlyOutput();
+    pds1->setWindowSuppressed(ndiOnly);
+    pds2->setWindowSuppressed(ndiOnly);
+    pds3->setWindowSuppressed(ndiOnly);
+    pds4->setWindowSuppressed(ndiOnly);
+    if (ndiOnly)
+        ui->actionCloseDisplay->setEnabled(false);
+}
+
+bool SoftProjector::isNdiOnlyOutput() const
+{
+    return mySettings.general.ndiOutputEnabled && mySettings.general.ndiOnlyOutput;
 }
 
 void SoftProjector::applySetting(GeneralSettings &g, Theme &t, SlideShowSettings &s,
@@ -1175,7 +1204,7 @@ void SoftProjector::updateScreen()
         // Do not display any text:
         pds1->renderPassiveText(theme.passive.backgroundPix, theme.passive.useBackground);
 
-        if (isSingleScreen)
+        if (isSingleScreen && !isNdiOnlyOutput())
             showDisplayScreen(false);
 
         if (hasDisplayScreen2)
@@ -1220,7 +1249,11 @@ void SoftProjector::updateScreen()
     }
     else if ((currentRow >= 0 || pType == VIDEO) && !new_list)
     {
-        if (isSingleScreen)
+        if (isNdiOnlyOutput())
+        {
+            // Nothing to show on screen; content goes to NDI only
+        }
+        else if (isSingleScreen)
         {
             if (pds1->isHidden())
                 showDisplayScreen(true);

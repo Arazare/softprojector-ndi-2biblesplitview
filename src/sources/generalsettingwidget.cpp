@@ -87,6 +87,9 @@ void GeneralSettingWidget::buildFontControls()
             QMessageBox::warning(this, tr("NDI unavailable"), NdiSlideSender::runtimeErrorString());
         }
     });
+    // "NDI only" makes sense only while NDI streaming is enabled
+    connect(ui->checkBoxEnableNdiOutput, &QCheckBox::toggled,
+            ui->checkBoxNdiOnlyOutput, &QCheckBox::setEnabled);
 
     ui->verticalLayout->insertWidget(0, box);
 }
@@ -157,6 +160,9 @@ void GeneralSettingWidget::loadSettings()
     ui->groupBoxCustomNdiOutputResolution->setEnabled(false);
     ui->checkBoxEnableNdiOutput->setToolTip(tr("NDI output is unavailable in this build because the NDI SDK was not detected during compilation."));
 #endif
+    ui->checkBoxNdiOnlyOutput->setChecked(mySettings.ndiOnlyOutput);
+    ui->checkBoxNdiOnlyOutput->setEnabled(ui->checkBoxEnableNdiOutput->isEnabled()
+                                          && ui->checkBoxEnableNdiOutput->isChecked());
     ui->checkBoxDisplayOnStartUp->setChecked(mySettings.displayOnStartUp);
 
     spinUiFontScale->setValue(qBound(70, mySettings.uiFontScalePercent, 180));
@@ -291,9 +297,11 @@ GeneralSettings GeneralSettingWidget::getSettings()
 #ifdef HAS_NDI_SDK
     mySettings.ndiOutputEnabled = ui->checkBoxEnableNdiOutput->isChecked();
     mySettings.customNdiOutputResolutionEnabled = ui->groupBoxCustomNdiOutputResolution->isChecked();
+    mySettings.ndiOnlyOutput = ui->checkBoxNdiOnlyOutput->isChecked();
 #else
     mySettings.ndiOutputEnabled = false;
     mySettings.customNdiOutputResolutionEnabled = false;
+    mySettings.ndiOnlyOutput = false;
 #endif
     mySettings.customNdiOutputWidth = ui->spinBoxCustomNdiOutputWidth->value();
     mySettings.customNdiOutputHeight = ui->spinBoxCustomNdiOutputHeight->value();

@@ -65,6 +65,7 @@ private:
     int currentDisplayScreen4;
     bool is_always_on_top;
     bool is_compact_display;
+    bool is_ndi_only;
     bool is_custom_ndi_output_resolution;
     int custom_ndi_output_width;
     int custom_ndi_output_height;

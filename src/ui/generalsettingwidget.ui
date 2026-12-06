@@ -72,6 +72,16 @@
     </widget>
    </item>
    <item>
+    <widget class="QCheckBox" name="checkBoxNdiOnlyOutput">
+     <property name="toolTip">
+      <string>Output slides over NDI only and never open a projection window on a screen. Works whether the compact display window option is on or off.</string>
+     </property>
+     <property name="text">
+      <string>NDI only (no screen presentation)</string>
+     </property>
+    </widget>
+   </item>
+   <item>
     <widget class="QGroupBox" name="groupBoxCustomNdiOutputResolution">
      <property name="toolTip">
       <string>Use the selected output size for NDI frames. When compact display window is off, the projection window is sized to match this output.</string>
@@ -575,6 +585,7 @@
   <tabstop>checkBoxDisplayCompact</tabstop>
   <tabstop>checkBoxShowOutputPreview</tabstop>
   <tabstop>checkBoxEnableNdiOutput</tabstop>
+  <tabstop>checkBoxNdiOnlyOutput</tabstop>
   <tabstop>groupBoxCustomNdiOutputResolution</tabstop>
   <tabstop>spinBoxCustomNdiOutputWidth</tabstop>
   <tabstop>spinBoxCustomNdiOutputHeight</tabstop>
