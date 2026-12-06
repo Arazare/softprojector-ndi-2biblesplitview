@@ -590,6 +590,14 @@ Results</source>
         <translation>Գլուխների սյունակներ՝</translation>
     </message>
     <message>
+        <source>A</source>
+        <translation>Ա</translation>
+    </message>
+    <message>
+        <source>Auto: column count by number of chapters (up to 30 = 1, 60 = 2, 90 = 3, more = 4)</source>
+        <translation>Ավտո՝ սյունակների քանակը ըստ գլուխների քանակի (մինչև 30 = 1, մինչև 60 = 2, մինչև 90 = 3, ավելի = 4)</translation>
+    </message>
+    <message>
         <source>Main: %1</source>
         <translation>Հիմնական՝ %1</translation>
     </message>

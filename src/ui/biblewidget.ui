@@ -291,7 +291,7 @@
       <enum>Qt::Vertical</enum>
      </property>
      <property name="handleWidth">
-      <number>10</number>
+      <number>15</number>
      </property>
      <property name="childrenCollapsible">
       <bool>false</bool>
@@ -517,7 +517,6 @@ Results</string>
                  <property name="maximumSize"><size><width>26</width><height>16777215</height></size></property>
                  <property name="text"><string>1</string></property>
                  <property name="checkable"><bool>true</bool></property>
-                 <property name="checked"><bool>true</bool></property>
                 </widget>
                </item>
                <item>
@@ -542,6 +541,16 @@ Results</string>
                  <property name="maximumSize"><size><width>26</width><height>16777215</height></size></property>
                  <property name="text"><string>4</string></property>
                  <property name="checkable"><bool>true</bool></property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QPushButton" name="btnColsAuto">
+                 <property name="minimumSize"><size><width>26</width><height>0</height></size></property>
+                 <property name="maximumSize"><size><width>26</width><height>16777215</height></size></property>
+                 <property name="toolTip"><string>Auto: column count by number of chapters (up to 30 = 1, 60 = 2, 90 = 3, more = 4)</string></property>
+                 <property name="text"><string>A</string></property>
+                 <property name="checkable"><bool>true</bool></property>
+                 <property name="checked"><bool>true</bool></property>
                 </widget>
                </item>
               </layout>

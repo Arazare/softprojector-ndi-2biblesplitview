@@ -20,6 +20,7 @@
 #include "../headers/biblewidget.hpp"
 #include "ui_biblewidget.h"
 #include "../headers/song.hpp"
+#include <QStyleOptionComboBox>
 //#include <time.h>
 
 namespace {
@@ -82,8 +83,11 @@ BibleWidget::BibleWidget(QWidget *parent) :
     colGroup->addButton(ui->btnCols2, 2);
     colGroup->addButton(ui->btnCols3, 3);
     colGroup->addButton(ui->btnCols4, 4);
+    colGroup->addButton(ui->btnColsAuto, 0);   // 0 = Auto
     connect(colGroup, &QButtonGroup::idClicked, this, [this](int id) {
-        chapterColumns = id;
+        chapterColumnsMode = id;
+        if (id > 0)
+            chapterColumns = id;
         rebuildChapterList(true);
     });
 
@@ -101,6 +105,12 @@ BibleWidget::BibleWidget(QWidget *parent) :
     ui->listChapterNum->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOn);
     ui->listChapterNum->installEventFilter(this);
     applyChapterPaneLayout();
+
+    // results_splitter children: 0 = search results, 1 = Bible text, 2 = verse history.
+    // Only the verse history pane (bottom) can be collapsed completely.
+    ui->results_splitter->setCollapsible(0, false);
+    ui->results_splitter->setCollapsible(1, false);
+    ui->results_splitter->setCollapsible(2, true);
 
     // Secondary Bible: second preview list that mirrors the main one row by row
     ui->preview_splitter->setStretchFactor(0, 1);
@@ -125,6 +135,23 @@ BibleWidget::BibleWidget(QWidget *parent) :
     });
     // The version list is filled in setSettings(), once the database is available
     ui->comboSecondaryBible->addItem(tr("None"), QStringLiteral("none"));
+    ui->comboSecondaryBible->installEventFilter(this);
+    updateSecondaryComboWidth();
+}
+
+void BibleWidget::updateSecondaryComboWidth()
+{
+    // Cap the combo at the width of a typical long version name (plus the arrow/frame),
+    // measured with its current font so DPI and font changes are respected
+    QComboBox *combo = ui->comboSecondaryBible;
+    const QString reference = QStringLiteral("Українська Біблія - перекладу І. Огієнка");
+    const QFontMetrics fm(combo->font());
+    QStyleOptionComboBox opt;
+    opt.initFrom(combo);
+    opt.editable = false;
+    const QSize text(fm.horizontalAdvance(reference), fm.height());
+    const int w = combo->style()->sizeFromContents(QStyle::CT_ComboBox, &opt, text, combo).width();
+    combo->setMaximumWidth(w);
 }
 
 QString BibleWidget::getSecondaryBibleId() const
@@ -318,13 +345,16 @@ void BibleWidget::on_btnSwapBibles_clicked()
 
 void BibleWidget::setChapterPaneState(int columns, bool collapsed)
 {
-    chapterColumns = qBound(1, columns, 4);
+    chapterColumnsMode = qBound(0, columns, 4);
+    if (chapterColumnsMode > 0)
+        chapterColumns = chapterColumnsMode;
     chapterCollapsed = collapsed;
-    if (QAbstractButton *btn = qobject_cast<QAbstractButton*>(
-                chapterColumns == 1 ? (QObject*)ui->btnCols1 :
-                chapterColumns == 2 ? (QObject*)ui->btnCols2 :
-                chapterColumns == 3 ? (QObject*)ui->btnCols3 : (QObject*)ui->btnCols4))
-        btn->setChecked(true);
+    QAbstractButton *btn =
+            chapterColumnsMode == 0 ? ui->btnColsAuto :
+            chapterColumnsMode == 1 ? ui->btnCols1 :
+            chapterColumnsMode == 2 ? ui->btnCols2 :
+            chapterColumnsMode == 3 ? ui->btnCols3 : ui->btnCols4;
+    btn->setChecked(true);
     rebuildChapterList(true);
 }
 
@@ -377,8 +407,24 @@ void BibleWidget::applyChapterPaneLayout()
     ui->btnCols2->setVisible(!chapterCollapsed);
     ui->btnCols3->setVisible(!chapterCollapsed);
     ui->btnCols4->setVisible(!chapterCollapsed);
+    ui->btnColsAuto->setVisible(!chapterCollapsed);
     ui->btnChapterToggle->setText(chapterCollapsed ? ">" : "<");
     inChapterLayout = false;
+}
+
+void BibleWidget::updateAutoChapterColumns()
+{
+    // Auto: <= 30 chapters -> 1 column, <= 60 -> 2, <= 90 -> 3, more -> 4 (max)
+    if (chapterColumnsMode != 0)
+        return;
+    if (chapterTotal <= 30)
+        chapterColumns = 1;
+    else if (chapterTotal <= 60)
+        chapterColumns = 2;
+    else if (chapterTotal <= 90)
+        chapterColumns = 3;
+    else
+        chapterColumns = 4;
 }
 
 int BibleWidget::chapterRows() const
@@ -416,6 +462,7 @@ void BibleWidget::rebuildChapterList(bool keepSelection)
     if (keepSelection && list->currentItem())
         current = list->currentItem()->text().toInt();
 
+    updateAutoChapterColumns();
     QSignalBlocker blocker(list);
     list->clear();
     const int rows = chapterRows();
@@ -476,6 +523,15 @@ bool BibleWidget::eventFilter(QObject *object, QEvent *event)
             && (event->type() == QEvent::FontChange || event->type() == QEvent::StyleChange
                 || event->type() == QEvent::Resize))
         applyChapterPaneLayout();
+    if (object == ui->comboSecondaryBible) {
+        // Secondary version is picked by clicking only: the mouse wheel must not change it
+        if (event->type() == QEvent::Wheel) {
+            event->ignore();
+            return true;
+        }
+        if (event->type() == QEvent::FontChange || event->type() == QEvent::StyleChange)
+            updateSecondaryComboWidth();
+    }
     return QWidget::eventFilter(object, event);
 }
 
@@ -890,6 +946,7 @@ void BibleWidget::on_search_button_clicked()
             ui->hide_result_button->show();
             ui->search_layout->addItem(ui->results_layout);
             ui->results_splitter->restoreState(shown_splitter_state);
+            ui->results_splitter->setHandleWidth(15); // restoreState() also restores the old handle width
         }
         QStringList verse_list;
         int count = search_results.count();
@@ -915,6 +972,7 @@ void BibleWidget::on_hide_result_button_clicked()
     ui->hide_result_button->hide();
     ui->search_layout->removeItem(ui->results_layout);
     ui->results_splitter->restoreState(hidden_splitter_state);
+    ui->results_splitter->setHandleWidth(15); // restoreState() also restores the old handle width
 }
 
 void BibleWidget::on_search_results_list_currentRowChanged(int currentRow)
@@ -1017,6 +1075,7 @@ void BibleWidget::setHiddenSplitterState(QByteArray& state)
 {
     hidden_splitter_state = state;
     ui->results_splitter->restoreState(hidden_splitter_state);
+    ui->results_splitter->setHandleWidth(15); // restoreState() also restores the old handle width
 }
 
 void BibleWidget::setShownSplitterState(QByteArray& state)

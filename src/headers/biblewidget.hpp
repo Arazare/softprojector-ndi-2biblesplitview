@@ -61,7 +61,8 @@ public slots:
     void setShownSplitterState(QByteArray& state);
     QByteArray getBookSplitterState();
     void setBookSplitterState(const QByteArray& state);
-    int getChapterColumns() const { return chapterColumns; }
+    // 0 = Auto (by chapter count), 1..4 = fixed column count
+    int getChapterColumns() const { return chapterColumnsMode; }
     bool isChapterCollapsed() const { return chapterCollapsed; }
     void setChapterPaneState(int columns, bool collapsed);
     void loadBibles(QString initialId);
@@ -126,6 +127,7 @@ private:
     void refreshSecondaryPreview();
     void syncSecondarySelection();
     void updateMainBibleLabel();
+    void updateSecondaryComboWidth();
     bool inChapterLayout = false;
     void applyChapterPaneLayout();
     void rebuildChapterList(bool keepSelection);
@@ -134,7 +136,9 @@ private:
     int chapterRowIndex(int chapter) const;
     void selectChapter(int chapter);
     int chapterTotal = 0;
-    int chapterColumns = 1;
+    int chapterColumns = 1;        // effective column count in use
+    int chapterColumnsMode = 0;    // 0 = Auto, 1..4 = fixed
+    void updateAutoChapterColumns();
     bool chapterCollapsed = false;
     void populateBookList(const QStringList &books);
     void switchMainBible(const QString &bibleId);

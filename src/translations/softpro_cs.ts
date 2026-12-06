@@ -1135,6 +1135,14 @@ Zkuste změnit hlavní Bibli a otevřete soubor s projektem znovu.</translation>
         <translation>Počet sloupců kapitol:</translation>
     </message>
     <message>
+        <source>A</source>
+        <translation>A</translation>
+    </message>
+    <message>
+        <source>Auto: column count by number of chapters (up to 30 = 1, 60 = 2, 90 = 3, more = 4)</source>
+        <translation>Automaticky: počet sloupců podle počtu kapitol (do 30 = 1, do 60 = 2, do 90 = 3, více = 4)</translation>
+    </message>
+    <message>
         <source>Main: %1</source>
         <translation>Hlavní: %1</translation>
     </message>

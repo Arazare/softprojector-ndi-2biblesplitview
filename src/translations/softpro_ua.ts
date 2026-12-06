@@ -1046,6 +1046,14 @@ results.</source>
         <translation>Стовпців розділів:</translation>
     </message>
     <message>
+        <source>A</source>
+        <translation>А</translation>
+    </message>
+    <message>
+        <source>Auto: column count by number of chapters (up to 30 = 1, 60 = 2, 90 = 3, more = 4)</source>
+        <translation>Авто: кількість стовпців за кількістю розділів (до 30 = 1, до 60 = 2, до 90 = 3, більше = 4)</translation>
+    </message>
+    <message>
         <source>Main: %1</source>
         <translation>Основна: %1</translation>
     </message>

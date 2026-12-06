@@ -770,7 +770,7 @@ SpSettings::SpSettings()
 {
     // Apply main window defaults
     isWindowMaximized = false;
-    bibleChapterColumns = 1;
+    bibleChapterColumns = 0;   // 0 = Auto
     bibleChapterCollapsed = false;
     bibleSecondaryCollapsed = false;
     bibleBookNamingLang = "en";
@@ -903,7 +903,7 @@ void Settings::loadSettings()
                 else if(n=="bibleBookSplitter")
                     spMain.bibleBookSplitter = QByteArray::fromHex(v.toUtf8());
                 else if(n=="bibleChapterColumns")
-                    spMain.bibleChapterColumns = qBound(1, v.toInt(), 4);
+                    spMain.bibleChapterColumns = qBound(0, v.toInt(), 4);   // 0 = Auto
                 else if(n=="bibleChapterCollapsed")
                     spMain.bibleChapterCollapsed = (v=="true");
                 else if(n=="bibleSecondaryCollapsed")

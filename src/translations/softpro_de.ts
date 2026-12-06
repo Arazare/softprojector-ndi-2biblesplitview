@@ -1119,6 +1119,14 @@ results.</source>
         <translation>Kapitelspalten:</translation>
     </message>
     <message>
+        <source>A</source>
+        <translation>A</translation>
+    </message>
+    <message>
+        <source>Auto: column count by number of chapters (up to 30 = 1, 60 = 2, 90 = 3, more = 4)</source>
+        <translation>Automatisch: Spaltenzahl nach Anzahl der Kapitel (bis 30 = 1, bis 60 = 2, bis 90 = 3, mehr = 4)</translation>
+    </message>
+    <message>
         <source>Main: %1</source>
         <translation>Haupt: %1</translation>
     </message>

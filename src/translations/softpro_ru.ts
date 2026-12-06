@@ -631,6 +631,14 @@ Results</source>
         <translation>Столбцов глав:</translation>
     </message>
     <message>
+        <source>A</source>
+        <translation>А</translation>
+    </message>
+    <message>
+        <source>Auto: column count by number of chapters (up to 30 = 1, 60 = 2, 90 = 3, more = 4)</source>
+        <translation>Авто: число столбцов по количеству глав (до 30 = 1, до 60 = 2, до 90 = 3, больше = 4)</translation>
+    </message>
+    <message>
         <source>Main: %1</source>
         <translation>Основная: %1</translation>
     </message>
