@@ -94,6 +94,7 @@ ProjectorDisplayScreen::ProjectorDisplayScreen(QWidget *parent) :
     m_color.setRgb(0,0,0,0);// = QColor(QColor::black());
     ndiBackOffset = QPoint(0, 0);
     ndiOutputEnabled = false;
+    previewEnabled = false;
     transitionDurationMs = 500;
     m_displayIndex = ++g_projectorDisplayCounter;
     m_displaySignalsConnected = false;
@@ -192,6 +193,27 @@ void ProjectorDisplayScreen::setNdiOutputEnabled(bool enabled)
         clearNdiFrame();
     else if (!ndiBackPixmap.isNull() || !ndiTextPixmap.isNull())
         updateNdiFrame();
+}
+
+void ProjectorDisplayScreen::setPreviewEnabled(bool enabled)
+{
+    previewEnabled = enabled;
+    if (!previewEnabled)
+        return;
+
+    // Push the current output right away so the preview is not empty
+    QImage frame;
+    if (backType == B_VIDEO) {
+        const QSize frameSize = imGen.getScreenSize();
+        if (frameSize.isValid()) {
+            frame = QImage(frameSize, QImage::Format_RGB32);
+            frame.fill(Qt::black);
+        }
+    } else {
+        frame = composeNdiFrame();
+    }
+    if (!frame.isNull())
+        emit previewFrameChanged(frame);
 }
 
 void ProjectorDisplayScreen::setTransitionDurationMs(int durationMs)
@@ -810,10 +832,14 @@ void ProjectorDisplayScreen::setVideoPosition(qint64 position)
 
 void ProjectorDisplayScreen::updateNdiFrame()
 {
-    if(!ndiOutputEnabled)
+    if(!ndiOutputEnabled && !previewEnabled)
         return;
 
-    submitNdiFrame(composeNdiFrame(), true);
+    const QImage frame = composeNdiFrame();
+    if(previewEnabled && !frame.isNull())
+        emit previewFrameChanged(frame);
+    if(ndiOutputEnabled)
+        submitNdiFrame(frame, true);
 }
 
 QImage ProjectorDisplayScreen::composeNdiFrame()
@@ -906,17 +932,21 @@ void ProjectorDisplayScreen::sendNdiTransitionFrame()
 
 void ProjectorDisplayScreen::clearNdiFrame()
 {
-    if(!ndiOutputEnabled)
+    if(!ndiOutputEnabled && !previewEnabled)
         return;
 
-    ndiTransitionTimer->stop();
+    if(ndiOutputEnabled)
+        ndiTransitionTimer->stop();
     QSize frameSize = imGen.getScreenSize();
     if(!frameSize.isValid())
         return;
 
     QImage frame(frameSize, QImage::Format_RGB32);
     frame.fill(Qt::black);
-    submitNdiFrame(frame, false);
+    if(previewEnabled)
+        emit previewFrameChanged(frame);
+    if(ndiOutputEnabled)
+        submitNdiFrame(frame, false);
 }
 
 void ProjectorDisplayScreen::positionControls(DisplayControlsSettings &dSettings)

@@ -60,6 +60,7 @@ public slots:
     void resetImGenSize();
     void setOutputSize(const QSize &size);
     void setNdiOutputEnabled(bool enabled);
+    void setPreviewEnabled(bool enabled);
     void setTransitionDurationMs(int durationMs);
 
     void renderNotText();
@@ -110,6 +111,10 @@ signals:
     void videoPlaybackStateChanged(QMediaPlayer::PlaybackState state);
     void videoStopped();
 
+    // Emitted with the composed output frame (background + text) whenever
+    // the projected content changes, while the preview is enabled.
+    void previewFrameChanged(const QImage &frame);
+
 protected:
     void keyReleaseEvent(QKeyEvent *event);
 
@@ -144,6 +149,7 @@ private:
     QPixmap ndiTextPixmap;
     QPoint ndiBackOffset;
     bool ndiOutputEnabled;
+    bool previewEnabled;
     int transitionDurationMs;
     int m_displayIndex;
     bool m_displaySignalsConnected;

@@ -305,6 +305,7 @@ public:
     bool displayIsCompact;
     bool useDarkTheme;
     bool ndiOutputEnabled;
+    bool showOutputPreview; // show live output preview inside the main window
     bool customNdiOutputResolutionEnabled;
     int customNdiOutputWidth;
     int customNdiOutputHeight;

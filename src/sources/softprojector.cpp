@@ -22,6 +22,9 @@
 #include <QWindow>
 #include <QScreen>
 #include <QGuiApplication>
+#include <QPainter>
+#include <QImage>
+#include <QSizePolicy>
 #include "../headers/softprojector.hpp"
 #include "ui_softprojector.h"
 #include "../headers/aboutdialog.hpp"
@@ -29,6 +32,80 @@
 #include "../headers/startuplogger.hpp"
 
 namespace {
+// Shows the composed display output scaled into a fixed 16:9 frame.
+class OutputPreviewWidget : public QWidget
+{
+public:
+    explicit OutputPreviewWidget(QWidget *parent = nullptr)
+        : QWidget(parent)
+    {
+        QSizePolicy policy(QSizePolicy::Preferred, QSizePolicy::Fixed);
+        policy.setHeightForWidth(true);
+        setSizePolicy(policy);
+        setMinimumWidth(160);
+        setAttribute(Qt::WA_OpaquePaintEvent);
+        setToolTip(QObject::tr("Display output preview"));
+    }
+
+    void setFrame(const QImage &frame)
+    {
+        m_frame = frame;
+        m_scaled = QPixmap();
+        update();
+    }
+
+    bool hasHeightForWidth() const override { return true; }
+    int heightForWidth(int w) const override { return qMax(1, w * 9 / 16); }
+    QSize sizeHint() const override { return QSize(320, heightForWidth(320)); }
+    QSize minimumSizeHint() const override { return QSize(160, heightForWidth(160)); }
+
+protected:
+    void resizeEvent(QResizeEvent *event) override
+    {
+        m_scaled = QPixmap();
+        QWidget::resizeEvent(event);
+    }
+
+    void paintEvent(QPaintEvent *) override
+    {
+        QPainter painter(this);
+        painter.fillRect(rect(), Qt::black);
+
+        // 16:9 area centered in the widget
+        QRect area = rect();
+        const int h = area.width() * 9 / 16;
+        if (h <= area.height()) {
+            area.setTop(area.top() + (area.height() - h) / 2);
+            area.setHeight(h);
+        } else {
+            const int w = area.height() * 16 / 9;
+            area.setLeft(area.left() + (area.width() - w) / 2);
+            area.setWidth(w);
+        }
+
+        if (!m_frame.isNull()) {
+            const qreal dpr = devicePixelRatioF();
+            const QSize target = (QSizeF(area.size()) * dpr).toSize();
+            if (m_scaled.isNull() || m_scaled.size() != m_frame.size().scaled(target, Qt::KeepAspectRatio)) {
+                m_scaled = QPixmap::fromImage(m_frame.scaled(target, Qt::KeepAspectRatio,
+                                                             Qt::SmoothTransformation));
+                m_scaled.setDevicePixelRatio(dpr);
+            }
+            const QSizeF logical = QSizeF(m_scaled.size()) / dpr;
+            const QPointF topLeft(area.left() + (area.width() - logical.width()) / 2.0,
+                                  area.top() + (area.height() - logical.height()) / 2.0);
+            painter.drawPixmap(topLeft, m_scaled);
+        }
+
+        painter.setPen(palette().color(QPalette::Mid));
+        painter.drawRect(rect().adjusted(0, 0, -1, -1));
+    }
+
+private:
+    QImage m_frame;
+    QPixmap m_scaled;
+};
+
 int normalizedScreenIndex(int requestedIndex, int screenCount, int fallbackIndex = 0)
 {
     if (screenCount <= 0)
@@ -138,6 +215,7 @@ SoftProjector::SoftProjector(QWidget *parent)
       pds2(NULL),
       pds3(NULL),
       pds4(NULL),
+      outputPreview(NULL),
       pictureWidget(NULL),
       mediaPlayer(NULL),
       mediaControls(NULL),
@@ -369,10 +447,12 @@ SoftProjector::SoftProjector(QWidget *parent)
     ui->toolBarEdit->addSeparator();
     ui->toolBarEdit->addAction(ui->action_Help);
 
-    ui->toolBarShow->addAction(ui->actionShow);
-    ui->toolBarShow->addAction(ui->actionClear);
-    ui->toolBarShow->addAction(ui->actionHide);
+    // Left-aligned next to the other tool bars; added in reverse so the
+    // icons keep the same visual order they had when right-aligned.
     ui->toolBarShow->addAction(ui->actionCloseDisplay);
+    ui->toolBarShow->addAction(ui->actionHide);
+    ui->toolBarShow->addAction(ui->actionClear);
+    ui->toolBarShow->addAction(ui->actionShow);
 
     ui->actionShow->setEnabled(false);
     ui->actionHide->setEnabled(false);
@@ -393,6 +473,16 @@ SoftProjector::SoftProjector(QWidget *parent)
 
     // Set up video controls
     ui->verticalLayoutDisplayControls->insertWidget(1, mediaControls);
+
+    // Output preview (16:9) at the top of the right panel
+    OutputPreviewWidget *preview = new OutputPreviewWidget(ui->layoutWidget1);
+    outputPreview = preview;
+    ui->verticalLayoutDisplayControls->insertWidget(0, preview);
+    connect(pds1, &ProjectorDisplayScreen::previewFrameChanged,
+            preview, [preview](const QImage &frame) { preview->setFrame(frame); });
+    // applySetting() already ran above, before the preview existed
+    preview->setVisible(mySettings.general.showOutputPreview);
+    pds1->setPreviewEnabled(mySettings.general.showOutputPreview);
     mediaControls->setVisible(false);
     mediaControls->setVolume(100);
     connect(pds1, SIGNAL(videoPositionChanged(qint64)),
@@ -718,6 +808,9 @@ void SoftProjector::updateSetting(GeneralSettings &g, Theme &t, SlideShowSetting
     pds2->setTransitionDurationMs(mySettings.general.transitionDurationMs);
     pds3->setTransitionDurationMs(mySettings.general.transitionDurationMs);
     pds4->setTransitionDurationMs(mySettings.general.transitionDurationMs);
+    if (outputPreview)
+        outputPreview->setVisible(mySettings.general.showOutputPreview);
+    pds1->setPreviewEnabled(mySettings.general.showOutputPreview);
 }
 
 void SoftProjector::applySetting(GeneralSettings &g, Theme &t, SlideShowSettings &s,

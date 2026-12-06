@@ -125,6 +125,7 @@ void GeneralSettingWidget::loadSettings()
 {
     ui->checkBoxDisplayOnTop->setChecked(mySettings.displayIsOnTop);
     ui->checkBoxDisplayCompact->setChecked(mySettings.displayIsCompact);
+    ui->checkBoxShowOutputPreview->setChecked(mySettings.showOutputPreview);
     ui->groupBoxCustomNdiOutputResolution->setChecked(mySettings.customNdiOutputResolutionEnabled);
     ui->spinBoxCustomNdiOutputWidth->setValue(qBound(1, mySettings.customNdiOutputWidth, ui->spinBoxCustomNdiOutputWidth->maximum()));
     ui->spinBoxCustomNdiOutputHeight->setValue(qBound(1, mySettings.customNdiOutputHeight, ui->spinBoxCustomNdiOutputHeight->maximum()));
@@ -285,6 +286,7 @@ GeneralSettings GeneralSettingWidget::getSettings()
 {
     mySettings.displayIsOnTop = ui->checkBoxDisplayOnTop->isChecked();
     mySettings.displayIsCompact = ui->checkBoxDisplayCompact->isChecked();
+    mySettings.showOutputPreview = ui->checkBoxShowOutputPreview->isChecked();
     mySettings.useDarkTheme = ui->checkBoxUseDarkTheme->isChecked();
 #ifdef HAS_NDI_SDK
     mySettings.ndiOutputEnabled = ui->checkBoxEnableNdiOutput->isChecked();

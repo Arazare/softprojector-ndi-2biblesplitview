@@ -77,6 +77,7 @@ public:
     ProjectorDisplayScreen *pds2;
     ProjectorDisplayScreen *pds3;
     ProjectorDisplayScreen *pds4;
+    QWidget *outputPreview; // 16:9 live preview of pds1 output, shown in the right panel
     PictureWidget *pictureWidget;
     MediaWidget *mediaPlayer;
     MediaControl *mediaControls;

@@ -32,6 +32,16 @@
     </widget>
    </item>
    <item>
+    <widget class="QCheckBox" name="checkBoxShowOutputPreview">
+     <property name="toolTip">
+      <string>Shows a 16:9 live preview of the display output at the top of the main window's right panel.</string>
+     </property>
+     <property name="text">
+      <string>Show output preview in main window</string>
+     </property>
+    </widget>
+   </item>
+   <item>
     <widget class="QCheckBox" name="checkBoxUseDarkTheme">
      <property name="toolTip">
       <string>Immediately Updates Registry</string>
@@ -563,6 +573,7 @@
  <tabstops>
   <tabstop>checkBoxDisplayOnTop</tabstop>
   <tabstop>checkBoxDisplayCompact</tabstop>
+  <tabstop>checkBoxShowOutputPreview</tabstop>
   <tabstop>checkBoxEnableNdiOutput</tabstop>
   <tabstop>groupBoxCustomNdiOutputResolution</tabstop>
   <tabstop>spinBoxCustomNdiOutputWidth</tabstop>
