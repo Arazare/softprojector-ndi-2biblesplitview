@@ -201,7 +201,7 @@ void BibleWidget::applySecondary()
     ui->lblMainBible->setVisible(!secondaryCollapsed);
     ui->btnSwapBibles->setVisible(!secondaryCollapsed);
     ui->comboSecondaryBible->setVisible(!secondaryCollapsed);
-    ui->btnSecondaryToggle->setText(secondaryCollapsed ? ">" : "<");
+    ui->btnSecondaryToggle->setText(secondaryCollapsed ? "<" : ">");
     // spacerBeforeSecondary (expanding) keeps the secondary controls and Go Live at the right edge
     ui->horizontalLayout->invalidate();
     ui->secondary_preview_list->setVisible(secondaryActive);
@@ -502,7 +502,7 @@ void BibleWidget::changeEvent(QEvent *e)
         ui->retranslateUi(this);
         // retranslateUi resets texts set from code back to the .ui defaults
         updateMainBibleLabel();
-        ui->btnSecondaryToggle->setText(secondaryCollapsed ? ">" : "<");
+        ui->btnSecondaryToggle->setText(secondaryCollapsed ? "<" : ">");
         ui->btnChapterToggle->setText(chapterCollapsed ? ">" : "<");
         break;
     case QEvent::FontChange:
