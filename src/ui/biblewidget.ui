@@ -565,23 +565,6 @@ Results</string>
             </spacer>
            </item>
            <item>
-            <layout class="QVBoxLayout" name="verticalLayoutSecondaryToggle">
-             <item>
-              <widget class="QLabel" name="lblSecondaryToggle">
-               <property name="text"><string> </string></property>
-              </widget>
-             </item>
-             <item>
-              <widget class="QPushButton" name="btnSecondaryToggle">
-               <property name="minimumSize"><size><width>28</width><height>0</height></size></property>
-               <property name="maximumSize"><size><width>28</width><height>16777215</height></size></property>
-               <property name="toolTip"><string>Collapse / show the second Bible version controls and split view</string></property>
-               <property name="text"><string>&gt;</string></property>
-              </widget>
-             </item>
-            </layout>
-           </item>
-           <item>
             <layout class="QVBoxLayout" name="verticalLayoutSecondary">
              <item>
               <widget class="QLabel" name="lblMainBible">
@@ -620,6 +603,23 @@ Results</string>
                 </widget>
                </item>
               </layout>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <layout class="QVBoxLayout" name="verticalLayoutSecondaryToggle">
+             <item>
+              <widget class="QLabel" name="lblSecondaryToggle">
+               <property name="text"><string> </string></property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btnSecondaryToggle">
+               <property name="minimumSize"><size><width>28</width><height>0</height></size></property>
+               <property name="maximumSize"><size><width>28</width><height>16777215</height></size></property>
+               <property name="toolTip"><string>Collapse / show the second Bible version controls and split view</string></property>
+               <property name="text"><string>&gt;</string></property>
+              </widget>
              </item>
             </layout>
            </item>

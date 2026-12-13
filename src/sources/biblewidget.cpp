@@ -76,6 +76,16 @@ BibleWidget::BibleWidget(QWidget *parent) :
     highlight = new HighlighterDelegate(ui->search_results_list);
     ui->search_results_list->setItemDelegate(highlight);
 
+    // Narrow fixed-width buttons: the default style padding leaves no room for the glyph,
+    // so widen them (keeps the native button look, unlike a stylesheet)
+    const QList<QPushButton *> narrowButtons = {
+        ui->btnCols1, ui->btnCols2, ui->btnCols3, ui->btnCols4, ui->btnColsAuto,
+        ui->btnChapterToggle, ui->btnSecondaryToggle, ui->btnSwapBibles};
+    for (QPushButton *b : narrowButtons) {
+        b->setMinimumWidth(36);
+        b->setMaximumWidth(36);
+    }
+
     // Chapter pane: multi-column list controlled from the Verse pane
     QButtonGroup *colGroup = new QButtonGroup(this);
     colGroup->setExclusive(true);
