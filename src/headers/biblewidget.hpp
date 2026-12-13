@@ -80,7 +80,7 @@ public slots:
     bool openReference(const QString &bibleId, int bookNumber, int chapter, int verseStart, int verseEnd, bool show);
 
 protected:
-    virtual void changeEvent(QEvent *e);
+    void changeEvent(QEvent *e) override;
     void showEvent(QShowEvent *e) override;
     bool eventFilter(QObject *object, QEvent *event) override;
 

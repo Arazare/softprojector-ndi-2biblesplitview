@@ -265,7 +265,7 @@ void Bible::getVerseAndCaption(QString& verse, QString& caption, QString verId, 
                 if(verse_n == verse_nfirst)
                 {
                     int j(0);
-                    for(int i(0);i<verse_show.count(); ++i)
+                    for(int i(0);i<verse_show.size(); ++i)
                     {
                         j = 1 + i;
                         QString p =verse_show.at(i);

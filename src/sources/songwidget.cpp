@@ -555,7 +555,7 @@ void SongWidget::on_pushButtonSearch_clicked()
     int type = ui->comboBoxSearchType->currentIndex();
 
     // Make sure that there is some text to do a search for, if none, then return
-    if(search_text.count()<1)
+    if(search_text.size()<1)
     {
         ui->lineEditSearch->clear();
         ui->lineEditSearch->setPlaceholderText(tr("Please enter search text"));

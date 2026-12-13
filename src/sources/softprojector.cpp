@@ -3062,7 +3062,7 @@ void SoftProjector::saveScheduleUpdate(QSqlQuery &q)
 
     // Delete any shcedule items from file that have removed from schedule
     q.exec("SELECT id,stype FROM schedule");
-    QSqlQuery sq = q;
+    QList<QPair<int, QString>> removedItems;
     while (q.next())
     {
         int scid = q.value(0).toInt();
@@ -3080,12 +3080,15 @@ void SoftProjector::saveScheduleUpdate(QSqlQuery &q)
         }
 
         if (toDelete)
-        {
-            sq.exec("DELETE FROM schedule WHERE id = " + QString::number(scid));
-            sq.exec("DELETE FROM " + stype + " WHERE scid = " + QString::number(scid));
-            if (stype == "slideshow")
-                sq.exec("DELETE FROM slides WHERE scid = " + QString::number(scid));
-        }
+            removedItems.append(qMakePair(scid, stype));
+    }
+    // Delete after iteration so the SELECT cursor is not disturbed
+    for (const auto &item : removedItems)
+    {
+        q.exec("DELETE FROM schedule WHERE id = " + QString::number(item.first));
+        q.exec("DELETE FROM " + item.second + " WHERE scid = " + QString::number(item.first));
+        if (item.second == "slideshow")
+            q.exec("DELETE FROM slides WHERE scid = " + QString::number(item.first));
     }
 }
 
@@ -3128,7 +3131,7 @@ void SoftProjector::openSchedule()
             {
                 schedule.clear();
                 sq.exec("SELECT id, stype, name FROM schedule ORDER BY sorder");
-                QSqlQuery sqsc = sq;
+                QSqlQuery sqsc(db);
                 while (sq.next())
                 {
                     int scid = sq.value(0).toInt();
