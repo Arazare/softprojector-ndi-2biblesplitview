@@ -2,29 +2,113 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="cs_CZ" sourcelanguage="en_US">
 <context>
+    <name>AIDetectionSettingWidget</name>
+    <message>
+        <location filename="../sources/aidetectionsettingwidget.cpp" line="37"/>
+        <source>AI Detection Settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/aidetectionsettingwidget.cpp" line="43"/>
+        <source>Enable AI message transport (app layer)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/aidetectionsettingwidget.cpp" line="45"/>
+        <source>Listens for AI Detection messages from Rhema (&quot;Send to App&quot;). This needs a custom build of the Rhema app, which is not included.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/aidetectionsettingwidget.cpp" line="49"/>
+        <source>Each translation key sent by Rhema points to exactly one installed Bible. Keys for newly installed Bibles are guessed automatically; check them and pick the correct Bible. Keys set to &quot;None&quot; (or missing here) still open in the current main Bible on single click, but double click does nothing.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/aidetectionsettingwidget.cpp" line="57"/>
+        <source>Rhema key</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/aidetectionsettingwidget.cpp" line="57"/>
+        <source>Installed Bible</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/aidetectionsettingwidget.cpp" line="64"/>
+        <source>Add</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/aidetectionsettingwidget.cpp" line="65"/>
+        <source>Remove</source>
+        <translation type="unfinished">Odstranit</translation>
+    </message>
+    <message>
+        <location filename="../sources/aidetectionsettingwidget.cpp" line="66"/>
+        <source>Reset (guess again)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/aidetectionsettingwidget.cpp" line="85"/>
+        <source>None</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>AIDetectionWidget</name>
+    <message>
+        <location filename="../sources/aidetectionwidget.cpp" line="136"/>
+        <source>Direct</source>
+        <translation>Přímé</translation>
+    </message>
+    <message>
+        <location filename="../sources/aidetectionwidget.cpp" line="137"/>
+        <source>Semantic</source>
+        <translation>Sémantické</translation>
+    </message>
+</context>
+<context>
+    <name>AIVerseItemWidget</name>
+    <message>
+        <location filename="../sources/aidetectionwidget.cpp" line="34"/>
+        <source>Yes?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/aidetectionwidget.cpp" line="47"/>
+        <source>Clear</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/aidetectionwidget.cpp" line="55"/>
+        <source>Confidence</source>
+        <translation>Jistota</translation>
+    </message>
+</context>
+<context>
     <name>AboutDialog</name>
     <message>
-        <location filename="../aboutdialog.ui" line="14"/>
+        <location filename="../ui/aboutdialog.ui" line="14"/>
         <source>About softProjecor</source>
         <translation>O softProjectoru</translation>
     </message>
     <message>
-        <location filename="../aboutdialog.ui" line="111"/>
+        <location filename="../ui/aboutdialog.ui" line="111"/>
         <source>Version:</source>
         <translation>Verze:</translation>
     </message>
     <message>
-        <location filename="../aboutdialog.ui" line="204"/>
+        <location filename="../ui/aboutdialog.ui" line="204"/>
         <source>an open souce media projection software</source>
         <translation>Program s otevřeným zdrojovým kódem pro promítání médií softProjector</translation>
     </message>
     <message>
-        <location filename="../aboutdialog.ui" line="252"/>
+        <location filename="../ui/aboutdialog.ui" line="252"/>
         <source>Developers:</source>
         <translation>Vývojáři:</translation>
     </message>
     <message>
-        <location filename="../aboutdialog.ui" line="264"/>
+        <location filename="../ui/aboutdialog.ui" line="264"/>
         <source>Vladislav Kobzar
 -------------------
 Ilya Spivakov
@@ -38,32 +122,32 @@ Ilya Spivakov
 Matvey Adzhigirey</translation>
     </message>
     <message>
-        <location filename="../aboutdialog.ui" line="310"/>
+        <location filename="../ui/aboutdialog.ui" line="310"/>
         <source>Mac Build:</source>
         <translation>Sestavení pro OS X (Mac):</translation>
     </message>
     <message>
-        <location filename="../aboutdialog.ui" line="322"/>
+        <location filename="../ui/aboutdialog.ui" line="322"/>
         <source>Volodimir Vasuk</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../aboutdialog.ui" line="352"/>
+        <location filename="../ui/aboutdialog.ui" line="352"/>
         <source>Special Thanks To:</source>
         <translation>Poděkování:</translation>
     </message>
     <message>
-        <location filename="../aboutdialog.ui" line="364"/>
+        <location filename="../ui/aboutdialog.ui" line="364"/>
         <source>Vitaliy Zhaborovskyy</source>
         <translation>Vitaliy Zhaborovskyy</translation>
     </message>
     <message>
-        <location filename="../aboutdialog.ui" line="394"/>
+        <location filename="../ui/aboutdialog.ui" line="394"/>
         <source>Translators:</source>
         <translation>Překladatelé:</translation>
     </message>
     <message>
-        <location filename="../aboutdialog.ui" line="406"/>
+        <location filename="../ui/aboutdialog.ui" line="406"/>
         <source>Russian:
 German:
 Czech:
@@ -74,7 +158,7 @@ Němčina:
 Ukrajinština:</translation>
     </message>
     <message>
-        <location filename="../aboutdialog.ui" line="424"/>
+        <location filename="../ui/aboutdialog.ui" line="424"/>
         <source>Vladimir Zinchenko
 Eduard Schlak
 Pavel Fric
@@ -85,7 +169,7 @@ Pavel Fric
 Vitaliy Zhaborovskyy</translation>
     </message>
     <message>
-        <location filename="../aboutdialog.ui" line="483"/>
+        <location filename="../ui/aboutdialog.ui" line="483"/>
         <source>If you would like to help developing this program&lt;br&gt;
 or would like to contribute data, please visit:&lt;br&gt;
 &lt;a href=&quot;http://softprojector.org/&quot;&gt;http://softprojector.org/&lt;/a&gt;
@@ -98,7 +182,7 @@ materiálem, prosím, navštivte:&lt;br&gt;
 &lt;a href=&quot;http://sourceforge.net/projects/softprojector/&quot;&gt;http://sourceforge.net/projects/softprojector/&lt;/a&gt;</translation>
     </message>
     <message>
-        <location filename="../aboutdialog.ui" line="518"/>
+        <location filename="../ui/aboutdialog.ui" line="518"/>
         <source>&lt;a href=&quot;https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&amp;hosted_button_id=FPCLPXFMH9XP4&quot;&gt;Donate&lt;/a&gt;</source>
         <translation>&lt;a href=&quot;https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&amp;hosted_button_id=FPCLPXFMH9XP4&quot;&gt;Darovat&lt;/a&gt;</translation>
     </message>
@@ -153,7 +237,7 @@ p, li { white-space: pre-wrap; }
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;http://sourceforge.net/projects/softprojector/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;http://sourceforge.net/projects/softprojector/&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../aboutdialog.ui" line="541"/>
+        <location filename="../ui/aboutdialog.ui" line="541"/>
         <source>Close</source>
         <translation>Zavřít</translation>
     </message>
@@ -161,17 +245,17 @@ p, li { white-space: pre-wrap; }
 <context>
     <name>AddSongbookDialog</name>
     <message>
-        <location filename="../addsongbookdialog.ui" line="14"/>
+        <location filename="../ui/addsongbookdialog.ui" line="14"/>
         <source>Add songbook</source>
         <translation>Přidat zpěvník</translation>
     </message>
     <message>
-        <location filename="../addsongbookdialog.ui" line="26"/>
+        <location filename="../ui/addsongbookdialog.ui" line="26"/>
         <source>Songbook Title:</source>
         <translation>Název zpěvníku:</translation>
     </message>
     <message>
-        <location filename="../addsongbookdialog.ui" line="41"/>
+        <location filename="../ui/addsongbookdialog.ui" line="41"/>
         <source>Description:</source>
         <translation>Popis:</translation>
     </message>
@@ -179,7 +263,7 @@ p, li { white-space: pre-wrap; }
 <context>
     <name>AnnounceModel</name>
     <message>
-        <location filename="../announcement.cpp" line="233"/>
+        <location filename="../sources/announcement.cpp" line="234"/>
         <source>Title</source>
         <translation>Název</translation>
     </message>
@@ -187,7 +271,7 @@ p, li { white-space: pre-wrap; }
 <context>
     <name>AnnounceWidget</name>
     <message>
-        <location filename="../announcewidget.ui" line="26"/>
+        <location filename="../ui/announcewidget.ui" line="26"/>
         <source>Form</source>
         <translation>Formulář</translation>
     </message>
@@ -200,28 +284,28 @@ p, li { white-space: pre-wrap; }
         <translation type="obsolete">Schnelle Anzeige auf dem Bildschirm, ohne die vorherige Aufnahme in die Wiedergabe-Liste</translation>
     </message>
     <message>
-        <location filename="../announcewidget.ui" line="39"/>
+        <location filename="../ui/announcewidget.ui" line="39"/>
         <source>Announcements:</source>
         <translation>Oznámení:</translation>
     </message>
     <message>
-        <location filename="../announcewidget.ui" line="87"/>
+        <location filename="../ui/announcewidget.ui" line="87"/>
         <source>Quickly display announcement</source>
         <oldsource>Quickly display announcemnt</oldsource>
         <translation>Rychlé zobrazení oznámení na promítací ploše, bez předchozího nahrání do seznamu pro promítání</translation>
     </message>
     <message>
-        <location filename="../announcewidget.ui" line="90"/>
+        <location filename="../ui/announcewidget.ui" line="90"/>
         <source>Go Live (F5)</source>
         <translation>Ukázat (F5)</translation>
     </message>
     <message>
-        <location filename="../announcewidget.ui" line="97"/>
+        <location filename="../ui/announcewidget.ui" line="97"/>
         <source>F5</source>
         <translation>F5</translation>
     </message>
     <message>
-        <location filename="../announcewidget.ui" line="106"/>
+        <location filename="../ui/announcewidget.ui" line="106"/>
         <source>Announcement Preview:</source>
         <translation>Náhled oznámení:</translation>
     </message>
@@ -304,52 +388,70 @@ p, li { white-space: pre-wrap; }
         <translation type="obsolete">Formulář</translation>
     </message>
     <message>
-        <location filename="../announcementsettingwidget.ui" line="17"/>
-        <location filename="../announcementsettingwidget.ui" line="403"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="17"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="430"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="912"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="1435"/>
         <source>Effects</source>
         <translation>Efekty</translation>
     </message>
     <message>
-        <location filename="../announcementsettingwidget.ui" line="23"/>
-        <location filename="../announcementsettingwidget.ui" line="409"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="23"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="436"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="933"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="1456"/>
         <source>If checked, when switching displayed text, fades the old text out and fades the new text in .</source>
         <translation>Je-li vybráno, při přepínání zobrazovaného textu starý text pozvolna mizí a nový text se zvolna objevuje.</translation>
     </message>
     <message>
-        <location filename="../announcementsettingwidget.ui" line="26"/>
-        <location filename="../announcementsettingwidget.ui" line="412"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="26"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="439"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="936"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="1459"/>
         <source>Use fading effects</source>
         <translation>Použít prolínací účinek</translation>
     </message>
     <message>
-        <location filename="../announcementsettingwidget.ui" line="33"/>
-        <location filename="../announcementsettingwidget.ui" line="46"/>
-        <location filename="../announcementsettingwidget.ui" line="419"/>
-        <location filename="../announcementsettingwidget.ui" line="432"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="33"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="46"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="446"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="459"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="943"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="956"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="1466"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="1479"/>
         <source>Useful when using a wallpaper image. Displays a fancy shadow effect.</source>
         <translation>Užitečné, když používáte obrázek na pozadí. Zobrazuje zvláštní stínový účinek.</translation>
     </message>
     <message>
-        <location filename="../announcementsettingwidget.ui" line="36"/>
-        <location filename="../announcementsettingwidget.ui" line="422"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="36"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="449"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="946"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="1469"/>
         <source>Use shadow</source>
         <translation>Použít stín</translation>
     </message>
     <message>
-        <location filename="../announcementsettingwidget.ui" line="49"/>
-        <location filename="../announcementsettingwidget.ui" line="435"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="49"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="462"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="959"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="1482"/>
         <source>Use blurred shadow</source>
         <translation>Použít rozmazaný stín</translation>
     </message>
     <message>
-        <location filename="../announcementsettingwidget.ui" line="59"/>
-        <location filename="../announcementsettingwidget.ui" line="482"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="59"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="509"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="1006"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="1529"/>
         <source>Use Background Image</source>
         <translation>Použít  obrázek pozadí</translation>
     </message>
     <message>
-        <location filename="../announcementsettingwidget.ui" line="75"/>
-        <location filename="../announcementsettingwidget.ui" line="498"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="75"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="525"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="1030"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="1553"/>
         <source>Browse...</source>
         <translation>Procházet...</translation>
     </message>
@@ -366,55 +468,71 @@ p, li { white-space: pre-wrap; }
         <translation type="obsolete">Vodorovné:</translation>
     </message>
     <message>
-        <location filename="../announcementsettingwidget.ui" line="172"/>
-        <location filename="../announcementsettingwidget.ui" line="621"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="172"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="648"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="1171"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="1694"/>
         <source>Top</source>
         <translation>Nahoře</translation>
     </message>
     <message>
-        <location filename="../announcementsettingwidget.ui" line="177"/>
-        <location filename="../announcementsettingwidget.ui" line="626"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="177"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="653"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="1176"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="1699"/>
         <source>Middle</source>
         <translation>Uprostřed</translation>
     </message>
     <message>
-        <location filename="../announcementsettingwidget.ui" line="182"/>
-        <location filename="../announcementsettingwidget.ui" line="631"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="182"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="658"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="1181"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="1704"/>
         <source>Bottom</source>
         <translation>Dole</translation>
     </message>
     <message>
-        <location filename="../announcementsettingwidget.ui" line="191"/>
-        <location filename="../announcementsettingwidget.ui" line="640"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="191"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="667"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="1190"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="1713"/>
         <source>Left</source>
         <translation>Vlevo</translation>
     </message>
     <message>
-        <location filename="../announcementsettingwidget.ui" line="196"/>
-        <location filename="../announcementsettingwidget.ui" line="645"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="196"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="672"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="1195"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="1718"/>
         <source>Center</source>
         <translation>Na střed</translation>
     </message>
     <message>
-        <location filename="../announcementsettingwidget.ui" line="201"/>
-        <location filename="../announcementsettingwidget.ui" line="650"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="201"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="677"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="1200"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="1723"/>
         <source>Right</source>
         <translation>Vpravo</translation>
     </message>
     <message>
-        <location filename="../announcementsettingwidget.ui" line="96"/>
-        <location filename="../announcementsettingwidget.ui" line="545"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="96"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="572"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="1077"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="1600"/>
         <source>Text Properties</source>
         <translation>Vlastnosti textu</translation>
     </message>
     <message>
-        <location filename="../announcementsettingwidget.ui" line="82"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="82"/>
         <source>Apply this background to all active backgrounds.</source>
         <translation>Použijte tuto zázemí všem aktivním prostředí.</translation>
     </message>
     <message>
-        <location filename="../announcementsettingwidget.ui" line="104"/>
-        <location filename="../announcementsettingwidget.ui" line="553"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="104"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="580"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="1103"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="1626"/>
         <source>Color...</source>
         <translation>Barva...</translation>
     </message>
@@ -427,57 +545,75 @@ p, li { white-space: pre-wrap; }
         <translation type="obsolete">Vybrat barvu...</translation>
     </message>
     <message>
-        <location filename="../announcementsettingwidget.ui" line="140"/>
-        <location filename="../announcementsettingwidget.ui" line="589"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="140"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="616"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="1139"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="1662"/>
         <source>Font...</source>
         <oldsource>Font</oldsource>
         <translation>Písmo...</translation>
     </message>
     <message>
-        <location filename="../announcementsettingwidget.ui" line="164"/>
-        <location filename="../announcementsettingwidget.ui" line="613"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="164"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="640"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="1163"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="1686"/>
         <source>Alignment:</source>
         <translation>Zarovnání:</translation>
     </message>
     <message>
-        <location filename="../announcementsettingwidget.ui" line="345"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="372"/>
         <source>Use Separate Secondary Display Screen Settings</source>
         <translation>Použít nastavení pro samostatnou vedlejší zobrazovací obrazovku</translation>
     </message>
     <message>
-        <location filename="../announcementsettingwidget.ui" line="694"/>
+        <location filename="../ui/announcementsettingwidget.ui" line="851"/>
+        <source>Use Separate Tertiary Display Screen Settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/announcementsettingwidget.ui" line="1374"/>
+        <source>Use Separate Quaternary Display Screen Settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/announcementsettingwidget.ui" line="1767"/>
         <source>Reset All To Default</source>
         <translation>Nastavit vše znovu na výchozí</translation>
     </message>
     <message>
-        <location filename="../announcementsettingwidget.cpp" line="151"/>
-        <location filename="../announcementsettingwidget.cpp" line="169"/>
+        <location filename="../sources/announcementsettingwidget.cpp" line="238"/>
+        <location filename="../sources/announcementsettingwidget.cpp" line="253"/>
+        <location filename="../sources/announcementsettingwidget.cpp" line="268"/>
+        <location filename="../sources/announcementsettingwidget.cpp" line="283"/>
         <source>Images(%1)</source>
         <translation>Obrázky (%1)</translation>
     </message>
     <message>
-        <location filename="../announcementsettingwidget.cpp" line="249"/>
+        <location filename="../sources/announcementsettingwidget.cpp" line="426"/>
         <source>Bold</source>
         <translation>Tučné</translation>
     </message>
     <message>
-        <location filename="../announcementsettingwidget.cpp" line="251"/>
+        <location filename="../sources/announcementsettingwidget.cpp" line="428"/>
         <source>Italic</source>
         <translation>Kurzíva</translation>
     </message>
     <message>
-        <location filename="../announcementsettingwidget.cpp" line="253"/>
+        <location filename="../sources/announcementsettingwidget.cpp" line="430"/>
         <source>StrikeOut</source>
         <translation>Přeškrtnutí</translation>
     </message>
     <message>
-        <location filename="../announcementsettingwidget.cpp" line="255"/>
+        <location filename="../sources/announcementsettingwidget.cpp" line="432"/>
         <source>Underline</source>
         <translation>Podtržení</translation>
     </message>
     <message>
-        <location filename="../announcementsettingwidget.cpp" line="150"/>
-        <location filename="../announcementsettingwidget.cpp" line="168"/>
+        <location filename="../sources/announcementsettingwidget.cpp" line="237"/>
+        <location filename="../sources/announcementsettingwidget.cpp" line="252"/>
+        <location filename="../sources/announcementsettingwidget.cpp" line="267"/>
+        <location filename="../sources/announcementsettingwidget.cpp" line="282"/>
         <source>Select a image for announcement wallpaper</source>
         <translation>Vyberte obrázek pro obrázek na pozadí s oznámením</translation>
     </message>
@@ -489,29 +625,29 @@ p, li { white-space: pre-wrap; }
 <context>
     <name>BibleInformationDialog</name>
     <message>
-        <location filename="../bibleinformationdialog.ui" line="14"/>
+        <location filename="../ui/bibleinformationdialog.ui" line="14"/>
         <source>Bible Information</source>
         <translation>Informace o Bibli</translation>
     </message>
     <message>
-        <location filename="../bibleinformationdialog.ui" line="24"/>
+        <location filename="../ui/bibleinformationdialog.ui" line="24"/>
         <source>Bible Name:</source>
         <translation>Název Bible:</translation>
     </message>
     <message>
-        <location filename="../bibleinformationdialog.ui" line="37"/>
+        <location filename="../ui/bibleinformationdialog.ui" line="37"/>
         <source>Abbreviation:</source>
         <translation>Zkratka:</translation>
     </message>
     <message>
-        <location filename="../bibleinformationdialog.ui" line="50"/>
+        <location filename="../ui/bibleinformationdialog.ui" line="50"/>
         <source>Information\
 Copyright:</source>
         <translation>Informace/
 Autorské právo:</translation>
     </message>
     <message>
-        <location filename="../bibleinformationdialog.ui" line="77"/>
+        <location filename="../ui/bibleinformationdialog.ui" line="77"/>
         <source>Right to left</source>
         <translation>Zprava doleva</translation>
     </message>
@@ -523,116 +659,182 @@ Autorské právo:</translation>
         <translation type="obsolete">Formulář</translation>
     </message>
     <message>
-        <location filename="../biblesettingwidget.ui" line="28"/>
-        <location filename="../biblesettingwidget.ui" line="687"/>
+        <location filename="../ui/biblesettingwidget.ui" line="28"/>
+        <location filename="../ui/biblesettingwidget.ui" line="882"/>
+        <location filename="../ui/biblesettingwidget.ui" line="1918"/>
+        <location filename="../ui/biblesettingwidget.ui" line="3058"/>
         <source>Primary Bible:</source>
         <translation>Hlavní Bible:</translation>
     </message>
     <message>
-        <location filename="../biblesettingwidget.ui" line="48"/>
-        <location filename="../biblesettingwidget.ui" line="707"/>
+        <location filename="../ui/biblesettingwidget.ui" line="48"/>
+        <location filename="../ui/biblesettingwidget.ui" line="902"/>
+        <location filename="../ui/biblesettingwidget.ui" line="1928"/>
+        <location filename="../ui/biblesettingwidget.ui" line="3068"/>
         <source>Secondary Bible:</source>
         <translation>Vedlejší Bible:</translation>
     </message>
     <message>
-        <location filename="../biblesettingwidget.ui" line="68"/>
-        <location filename="../biblesettingwidget.ui" line="727"/>
+        <location filename="../ui/biblesettingwidget.ui" line="68"/>
+        <location filename="../ui/biblesettingwidget.ui" line="922"/>
+        <location filename="../ui/biblesettingwidget.ui" line="1938"/>
+        <location filename="../ui/biblesettingwidget.ui" line="3078"/>
         <source>Trinary Bible:</source>
         <translation>Třetí Bible:</translation>
     </message>
     <message>
-        <location filename="../biblesettingwidget.ui" line="88"/>
+        <location filename="../ui/biblesettingwidget.ui" line="88"/>
         <source>Operator Screen Bible:</source>
         <translation>Bible na obrazovce operátora:</translation>
     </message>
     <message>
-        <location filename="../biblesettingwidget.ui" line="104"/>
+        <location filename="../ui/biblesettingwidget.ui" line="104"/>
         <source>This bible version will be used for the operator to select verses and search bible</source>
         <translation>Tato verze Bible bude použita pro výběr veršů a vyhledávání v Bibli operátorem</translation>
     </message>
     <message>
-        <location filename="../biblesettingwidget.ui" line="113"/>
-        <location filename="../biblesettingwidget.ui" line="787"/>
+        <location filename="../ui/biblesettingwidget.ui" line="111"/>
+        <source>Order of the Bible Rendering:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/biblesettingwidget.ui" line="127"/>
+        <source>Choose which Bible is shown on top, in the middle and at the bottom of the projected screen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/biblesettingwidget.ui" line="136"/>
+        <location filename="../ui/biblesettingwidget.ui" line="982"/>
+        <location filename="../ui/biblesettingwidget.ui" line="1988"/>
+        <location filename="../ui/biblesettingwidget.ui" line="3128"/>
         <source>Effects</source>
         <translation>Efekty</translation>
     </message>
     <message>
-        <location filename="../biblesettingwidget.ui" line="119"/>
-        <location filename="../biblesettingwidget.ui" line="793"/>
+        <location filename="../ui/biblesettingwidget.ui" line="142"/>
+        <location filename="../ui/biblesettingwidget.ui" line="988"/>
+        <location filename="../ui/biblesettingwidget.ui" line="2006"/>
+        <location filename="../ui/biblesettingwidget.ui" line="3146"/>
         <source>If checked, when switching displayed text, fades the old text out and fades the new text in .</source>
         <translation>Je-li vybráno, při přepínání zobrazovaného textu starý text pozvolna mizí a nový text se zvolna objevuje.</translation>
     </message>
     <message>
-        <location filename="../biblesettingwidget.ui" line="122"/>
-        <location filename="../biblesettingwidget.ui" line="796"/>
+        <location filename="../ui/biblesettingwidget.ui" line="145"/>
+        <location filename="../ui/biblesettingwidget.ui" line="991"/>
+        <location filename="../ui/biblesettingwidget.ui" line="2009"/>
+        <location filename="../ui/biblesettingwidget.ui" line="3149"/>
         <source>Use fading effects</source>
         <translation>Použít prolínací účinek</translation>
     </message>
     <message>
-        <location filename="../biblesettingwidget.ui" line="129"/>
-        <location filename="../biblesettingwidget.ui" line="142"/>
-        <location filename="../biblesettingwidget.ui" line="803"/>
-        <location filename="../biblesettingwidget.ui" line="816"/>
+        <location filename="../ui/biblesettingwidget.ui" line="152"/>
+        <location filename="../ui/biblesettingwidget.ui" line="165"/>
+        <location filename="../ui/biblesettingwidget.ui" line="998"/>
+        <location filename="../ui/biblesettingwidget.ui" line="1011"/>
+        <location filename="../ui/biblesettingwidget.ui" line="2016"/>
+        <location filename="../ui/biblesettingwidget.ui" line="2029"/>
+        <location filename="../ui/biblesettingwidget.ui" line="3156"/>
+        <location filename="../ui/biblesettingwidget.ui" line="3169"/>
         <source>Useful when using a wallpaper image. Displays a fancy shadow effect.</source>
         <translation>Užitečné, když používáte obrázek na pozadí. Zobrazuje zvláštní stínový účinek.</translation>
     </message>
     <message>
-        <location filename="../biblesettingwidget.ui" line="132"/>
-        <location filename="../biblesettingwidget.ui" line="806"/>
+        <location filename="../ui/biblesettingwidget.ui" line="155"/>
+        <location filename="../ui/biblesettingwidget.ui" line="1001"/>
+        <location filename="../ui/biblesettingwidget.ui" line="2019"/>
+        <location filename="../ui/biblesettingwidget.ui" line="3159"/>
         <source>Use shadow</source>
         <translation>Použít stín</translation>
     </message>
     <message>
-        <location filename="../biblesettingwidget.ui" line="145"/>
-        <location filename="../biblesettingwidget.ui" line="819"/>
+        <location filename="../ui/biblesettingwidget.ui" line="168"/>
+        <location filename="../ui/biblesettingwidget.ui" line="1014"/>
+        <location filename="../ui/biblesettingwidget.ui" line="2032"/>
+        <location filename="../ui/biblesettingwidget.ui" line="3172"/>
         <source>Use blurred shadow</source>
         <translation>Použít rozmazaný stín</translation>
     </message>
     <message>
-        <location filename="../biblesettingwidget.ui" line="155"/>
-        <location filename="../biblesettingwidget.ui" line="866"/>
+        <location filename="../ui/biblesettingwidget.ui" line="178"/>
+        <location filename="../ui/biblesettingwidget.ui" line="1061"/>
+        <location filename="../ui/biblesettingwidget.ui" line="2079"/>
+        <location filename="../ui/biblesettingwidget.ui" line="3219"/>
         <source>Use Background Image</source>
         <translation>Použít  obrázek pozadí</translation>
     </message>
     <message>
-        <location filename="../biblesettingwidget.ui" line="171"/>
-        <location filename="../biblesettingwidget.ui" line="882"/>
+        <location filename="../ui/biblesettingwidget.ui" line="194"/>
+        <location filename="../ui/biblesettingwidget.ui" line="1077"/>
+        <location filename="../ui/biblesettingwidget.ui" line="2103"/>
+        <location filename="../ui/biblesettingwidget.ui" line="3243"/>
         <source>Browse...</source>
         <translation>Procházet...</translation>
     </message>
     <message>
-        <location filename="../biblesettingwidget.ui" line="178"/>
+        <location filename="../ui/biblesettingwidget.ui" line="201"/>
         <source>Apply this background to all active backgrounds.</source>
         <translation>Použijte tuto zázemí všem aktivním prostředí.</translation>
     </message>
     <message>
-        <location filename="../biblesettingwidget.ui" line="471"/>
-        <location filename="../biblesettingwidget.ui" line="1282"/>
+        <location filename="../ui/biblesettingwidget.ui" line="479"/>
+        <location filename="../ui/biblesettingwidget.ui" line="1462"/>
+        <location filename="../ui/biblesettingwidget.ui" line="2566"/>
+        <location filename="../ui/biblesettingwidget.ui" line="3712"/>
+        <source>Add Background to Text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/biblesettingwidget.ui" line="503"/>
+        <location filename="../ui/biblesettingwidget.ui" line="1480"/>
+        <location filename="../ui/biblesettingwidget.ui" line="2590"/>
+        <location filename="../ui/biblesettingwidget.ui" line="3736"/>
+        <source>Add Background Color behind Text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/biblesettingwidget.ui" line="562"/>
+        <location filename="../ui/biblesettingwidget.ui" line="1533"/>
+        <location filename="../ui/biblesettingwidget.ui" line="2646"/>
+        <location filename="../ui/biblesettingwidget.ui" line="3792"/>
+        <source>Change General Background Color</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/biblesettingwidget.ui" line="624"/>
+        <source>Show Bible Version Abbreviation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/biblesettingwidget.ui" line="639"/>
+        <location filename="../ui/biblesettingwidget.ui" line="1651"/>
+        <location filename="../ui/biblesettingwidget.ui" line="2791"/>
+        <location filename="../ui/biblesettingwidget.ui" line="3937"/>
         <source>Amount of screen to use:</source>
         <translation>Množství z plochy obrazovky, která se použije:</translation>
     </message>
     <message>
-        <location filename="../biblesettingwidget.ui" line="478"/>
-        <location filename="../biblesettingwidget.ui" line="1289"/>
+        <location filename="../ui/biblesettingwidget.ui" line="646"/>
+        <location filename="../ui/biblesettingwidget.ui" line="1658"/>
         <source>Percent of screen to be used.</source>
         <translation>Procento z plochy obrazovky, která se použije.</translation>
     </message>
     <message>
-        <location filename="../biblesettingwidget.ui" line="498"/>
-        <location filename="../biblesettingwidget.ui" line="1309"/>
+        <location filename="../ui/biblesettingwidget.ui" line="666"/>
+        <location filename="../ui/biblesettingwidget.ui" line="1678"/>
         <source>Select to use either top portion of the screen or bottom.</source>
         <translation>Vyberte, aby se použila buď horní část obrazovky, anebo dolní část obrazovky.</translation>
     </message>
     <message>
-        <location filename="../biblesettingwidget.ui" line="502"/>
-        <location filename="../biblesettingwidget.ui" line="1313"/>
+        <location filename="../ui/biblesettingwidget.ui" line="670"/>
+        <location filename="../ui/biblesettingwidget.ui" line="1682"/>
+        <location filename="../ui/biblesettingwidget.ui" line="2822"/>
+        <location filename="../ui/biblesettingwidget.ui" line="3968"/>
         <source>Top of Screen</source>
         <translation>Horní část obrazovky</translation>
     </message>
     <message>
-        <location filename="../biblesettingwidget.ui" line="507"/>
         <source>Botton of Screen</source>
-        <translation>Dolní část obrazovky</translation>
+        <translation type="vanished">Dolní část obrazovky</translation>
     </message>
     <message>
         <source>Text Alingment</source>
@@ -643,20 +845,26 @@ Autorské právo:</translation>
         <translation type="obsolete">Svislé:</translation>
     </message>
     <message>
-        <location filename="../biblesettingwidget.ui" line="268"/>
-        <location filename="../biblesettingwidget.ui" line="1005"/>
+        <location filename="../ui/biblesettingwidget.ui" line="291"/>
+        <location filename="../ui/biblesettingwidget.ui" line="1200"/>
+        <location filename="../ui/biblesettingwidget.ui" line="2262"/>
+        <location filename="../ui/biblesettingwidget.ui" line="3402"/>
         <source>Top</source>
         <translation>Nahoře</translation>
     </message>
     <message>
-        <location filename="../biblesettingwidget.ui" line="273"/>
-        <location filename="../biblesettingwidget.ui" line="1010"/>
+        <location filename="../ui/biblesettingwidget.ui" line="296"/>
+        <location filename="../ui/biblesettingwidget.ui" line="1205"/>
+        <location filename="../ui/biblesettingwidget.ui" line="2267"/>
+        <location filename="../ui/biblesettingwidget.ui" line="3407"/>
         <source>Middle</source>
         <translation>Uprostřed</translation>
     </message>
     <message>
-        <location filename="../biblesettingwidget.ui" line="278"/>
-        <location filename="../biblesettingwidget.ui" line="1015"/>
+        <location filename="../ui/biblesettingwidget.ui" line="301"/>
+        <location filename="../ui/biblesettingwidget.ui" line="1210"/>
+        <location filename="../ui/biblesettingwidget.ui" line="2272"/>
+        <location filename="../ui/biblesettingwidget.ui" line="3412"/>
         <source>Bottom</source>
         <translation>Dole</translation>
     </message>
@@ -665,32 +873,46 @@ Autorské právo:</translation>
         <translation type="obsolete">Vodorovné:</translation>
     </message>
     <message>
-        <location filename="../biblesettingwidget.ui" line="287"/>
-        <location filename="../biblesettingwidget.ui" line="420"/>
-        <location filename="../biblesettingwidget.ui" line="1024"/>
-        <location filename="../biblesettingwidget.ui" line="1194"/>
+        <location filename="../ui/biblesettingwidget.ui" line="310"/>
+        <location filename="../ui/biblesettingwidget.ui" line="443"/>
+        <location filename="../ui/biblesettingwidget.ui" line="1219"/>
+        <location filename="../ui/biblesettingwidget.ui" line="1389"/>
+        <location filename="../ui/biblesettingwidget.ui" line="2281"/>
+        <location filename="../ui/biblesettingwidget.ui" line="2493"/>
+        <location filename="../ui/biblesettingwidget.ui" line="3421"/>
+        <location filename="../ui/biblesettingwidget.ui" line="3639"/>
         <source>Left</source>
         <translation>Vlevo</translation>
     </message>
     <message>
-        <location filename="../biblesettingwidget.ui" line="292"/>
-        <location filename="../biblesettingwidget.ui" line="425"/>
-        <location filename="../biblesettingwidget.ui" line="1029"/>
-        <location filename="../biblesettingwidget.ui" line="1199"/>
+        <location filename="../ui/biblesettingwidget.ui" line="315"/>
+        <location filename="../ui/biblesettingwidget.ui" line="448"/>
+        <location filename="../ui/biblesettingwidget.ui" line="1224"/>
+        <location filename="../ui/biblesettingwidget.ui" line="1394"/>
+        <location filename="../ui/biblesettingwidget.ui" line="2286"/>
+        <location filename="../ui/biblesettingwidget.ui" line="2498"/>
+        <location filename="../ui/biblesettingwidget.ui" line="3426"/>
+        <location filename="../ui/biblesettingwidget.ui" line="3644"/>
         <source>Center</source>
         <translation>Na střed</translation>
     </message>
     <message>
-        <location filename="../biblesettingwidget.ui" line="297"/>
-        <location filename="../biblesettingwidget.ui" line="430"/>
-        <location filename="../biblesettingwidget.ui" line="1034"/>
-        <location filename="../biblesettingwidget.ui" line="1204"/>
+        <location filename="../ui/biblesettingwidget.ui" line="320"/>
+        <location filename="../ui/biblesettingwidget.ui" line="453"/>
+        <location filename="../ui/biblesettingwidget.ui" line="1229"/>
+        <location filename="../ui/biblesettingwidget.ui" line="1399"/>
+        <location filename="../ui/biblesettingwidget.ui" line="2291"/>
+        <location filename="../ui/biblesettingwidget.ui" line="2503"/>
+        <location filename="../ui/biblesettingwidget.ui" line="3431"/>
+        <location filename="../ui/biblesettingwidget.ui" line="3649"/>
         <source>Right</source>
         <translation>Vpravo</translation>
     </message>
     <message>
-        <location filename="../biblesettingwidget.ui" line="192"/>
-        <location filename="../biblesettingwidget.ui" line="929"/>
+        <location filename="../ui/biblesettingwidget.ui" line="215"/>
+        <location filename="../ui/biblesettingwidget.ui" line="1124"/>
+        <location filename="../ui/biblesettingwidget.ui" line="2150"/>
+        <location filename="../ui/biblesettingwidget.ui" line="3290"/>
         <source>Text Properties</source>
         <translation>Vlastnosti textu</translation>
     </message>
@@ -703,57 +925,79 @@ Autorské právo:</translation>
         <translation type="obsolete">Vybrat barvu...</translation>
     </message>
     <message>
-        <location filename="../biblesettingwidget.ui" line="236"/>
-        <location filename="../biblesettingwidget.ui" line="367"/>
-        <location filename="../biblesettingwidget.ui" line="973"/>
-        <location filename="../biblesettingwidget.ui" line="1141"/>
+        <location filename="../ui/biblesettingwidget.ui" line="259"/>
+        <location filename="../ui/biblesettingwidget.ui" line="390"/>
+        <location filename="../ui/biblesettingwidget.ui" line="1168"/>
+        <location filename="../ui/biblesettingwidget.ui" line="1336"/>
+        <location filename="../ui/biblesettingwidget.ui" line="2218"/>
+        <location filename="../ui/biblesettingwidget.ui" line="2410"/>
+        <location filename="../ui/biblesettingwidget.ui" line="3358"/>
+        <location filename="../ui/biblesettingwidget.ui" line="3562"/>
         <source>Font...</source>
         <oldsource>Font</oldsource>
         <translation>Písmo...</translation>
     </message>
     <message>
-        <location filename="../biblesettingwidget.ui" line="260"/>
-        <location filename="../biblesettingwidget.ui" line="412"/>
-        <location filename="../biblesettingwidget.ui" line="997"/>
-        <location filename="../biblesettingwidget.ui" line="1186"/>
+        <location filename="../ui/biblesettingwidget.ui" line="283"/>
+        <location filename="../ui/biblesettingwidget.ui" line="435"/>
+        <location filename="../ui/biblesettingwidget.ui" line="1192"/>
+        <location filename="../ui/biblesettingwidget.ui" line="1381"/>
+        <location filename="../ui/biblesettingwidget.ui" line="2251"/>
+        <location filename="../ui/biblesettingwidget.ui" line="2485"/>
+        <location filename="../ui/biblesettingwidget.ui" line="3394"/>
+        <location filename="../ui/biblesettingwidget.ui" line="3625"/>
         <source>Alignment:</source>
         <translation>Zarovnání:</translation>
     </message>
     <message>
-        <location filename="../biblesettingwidget.ui" line="323"/>
-        <location filename="../biblesettingwidget.ui" line="1097"/>
+        <location filename="../ui/biblesettingwidget.ui" line="346"/>
+        <location filename="../ui/biblesettingwidget.ui" line="1292"/>
+        <location filename="../ui/biblesettingwidget.ui" line="2354"/>
+        <location filename="../ui/biblesettingwidget.ui" line="3494"/>
         <source>Caption Properties</source>
         <translation>Vlastnosti záhlaví</translation>
     </message>
     <message>
-        <location filename="../biblesettingwidget.ui" line="391"/>
-        <location filename="../biblesettingwidget.ui" line="491"/>
-        <location filename="../biblesettingwidget.ui" line="1165"/>
-        <location filename="../biblesettingwidget.ui" line="1302"/>
+        <location filename="../ui/biblesettingwidget.ui" line="414"/>
+        <location filename="../ui/biblesettingwidget.ui" line="659"/>
+        <location filename="../ui/biblesettingwidget.ui" line="1360"/>
+        <location filename="../ui/biblesettingwidget.ui" line="1671"/>
+        <location filename="../ui/biblesettingwidget.ui" line="2449"/>
+        <location filename="../ui/biblesettingwidget.ui" line="2808"/>
+        <location filename="../ui/biblesettingwidget.ui" line="3598"/>
+        <location filename="../ui/biblesettingwidget.ui" line="3954"/>
         <source>Position:</source>
         <translation>Poloha:</translation>
     </message>
     <message>
-        <location filename="../biblesettingwidget.ui" line="399"/>
-        <location filename="../biblesettingwidget.ui" line="1173"/>
+        <location filename="../ui/biblesettingwidget.ui" line="422"/>
+        <location filename="../ui/biblesettingwidget.ui" line="1368"/>
+        <location filename="../ui/biblesettingwidget.ui" line="2468"/>
+        <location filename="../ui/biblesettingwidget.ui" line="2472"/>
+        <location filename="../ui/biblesettingwidget.ui" line="3612"/>
         <source>Above Text</source>
         <translation>Nad textem</translation>
     </message>
     <message>
-        <location filename="../biblesettingwidget.ui" line="404"/>
-        <location filename="../biblesettingwidget.ui" line="1178"/>
+        <location filename="../ui/biblesettingwidget.ui" line="427"/>
+        <location filename="../ui/biblesettingwidget.ui" line="1373"/>
+        <location filename="../ui/biblesettingwidget.ui" line="2477"/>
+        <location filename="../ui/biblesettingwidget.ui" line="3617"/>
         <source>Below Text</source>
         <translation>Pod textem</translation>
     </message>
     <message>
-        <location filename="../biblesettingwidget.ui" line="456"/>
-        <location filename="../biblesettingwidget.ui" line="1230"/>
+        <location filename="../ui/biblesettingwidget.ui" line="1597"/>
+        <location filename="../ui/biblesettingwidget.ui" line="2713"/>
+        <location filename="../ui/biblesettingwidget.ui" line="3859"/>
         <source>Show Bible Version Abbriviation</source>
         <translation>Ukázat zkratku verze Bible</translation>
     </message>
     <message>
-        <location filename="../biblesettingwidget.ui" line="463"/>
-        <location filename="../biblesettingwidget.ui" line="1274"/>
+        <location filename="../ui/biblesettingwidget.ui" line="631"/>
+        <location filename="../ui/biblesettingwidget.ui" line="1643"/>
+        <location filename="../ui/biblesettingwidget.ui" line="2759"/>
+        <location filename="../ui/biblesettingwidget.ui" line="3905"/>
         <source>Amount Of Screen To Use</source>
         <oldsource>Amount Of Sceen To Use</oldsource>
         <translation>Množství z plochy obrazovky, která se použije</translation>
@@ -771,10 +1015,22 @@ Autorské právo:</translation>
         <translation type="obsolete">Použít tak velkou část obrazovky:</translation>
     </message>
     <message>
-        <location filename="../biblesettingwidget.ui" line="200"/>
-        <location filename="../biblesettingwidget.ui" line="331"/>
-        <location filename="../biblesettingwidget.ui" line="937"/>
-        <location filename="../biblesettingwidget.ui" line="1105"/>
+        <location filename="../ui/biblesettingwidget.ui" line="223"/>
+        <location filename="../ui/biblesettingwidget.ui" line="354"/>
+        <location filename="../ui/biblesettingwidget.ui" line="518"/>
+        <location filename="../ui/biblesettingwidget.ui" line="577"/>
+        <location filename="../ui/biblesettingwidget.ui" line="1132"/>
+        <location filename="../ui/biblesettingwidget.ui" line="1300"/>
+        <location filename="../ui/biblesettingwidget.ui" line="1495"/>
+        <location filename="../ui/biblesettingwidget.ui" line="1548"/>
+        <location filename="../ui/biblesettingwidget.ui" line="2182"/>
+        <location filename="../ui/biblesettingwidget.ui" line="2374"/>
+        <location filename="../ui/biblesettingwidget.ui" line="2602"/>
+        <location filename="../ui/biblesettingwidget.ui" line="2658"/>
+        <location filename="../ui/biblesettingwidget.ui" line="3322"/>
+        <location filename="../ui/biblesettingwidget.ui" line="3526"/>
+        <location filename="../ui/biblesettingwidget.ui" line="3748"/>
+        <location filename="../ui/biblesettingwidget.ui" line="3804"/>
         <source>Color...</source>
         <translation>Barva...</translation>
     </message>
@@ -784,67 +1040,128 @@ Autorské právo:</translation>
         <translation type="obsolete">Zarovnat k:</translation>
     </message>
     <message>
-        <location filename="../biblesettingwidget.ui" line="651"/>
+        <location filename="../ui/biblesettingwidget.ui" line="846"/>
         <source>Use Separate Secondary Display Screen Settings</source>
         <translation>Použít nastavení pro samostatnou vedlejší zobrazovací obrazovku</translation>
     </message>
     <message>
-        <location filename="../biblesettingwidget.ui" line="1318"/>
+        <location filename="../ui/biblesettingwidget.ui" line="675"/>
+        <location filename="../ui/biblesettingwidget.ui" line="1687"/>
+        <location filename="../ui/biblesettingwidget.ui" line="2827"/>
+        <location filename="../ui/biblesettingwidget.ui" line="3973"/>
         <source>Bottom of Screen</source>
         <translation>Dolní část obrazovky</translation>
     </message>
     <message>
-        <location filename="../biblesettingwidget.ui" line="1362"/>
+        <location filename="../ui/biblesettingwidget.ui" line="1861"/>
+        <source>Use Separate Tertiary Display Screen Settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/biblesettingwidget.ui" line="2798"/>
+        <location filename="../ui/biblesettingwidget.ui" line="3944"/>
+        <source>%</source>
+        <translation type="unfinished">%</translation>
+    </message>
+    <message>
+        <location filename="../ui/biblesettingwidget.ui" line="3001"/>
+        <source>Use Separate Quaternary Display Screen Settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/biblesettingwidget.ui" line="4017"/>
         <source>Reset All To Default</source>
         <translation>Nastavit vše znovu na výchozí</translation>
     </message>
     <message>
-        <location filename="../biblesettingwidget.cpp" line="272"/>
-        <location filename="../biblesettingwidget.cpp" line="275"/>
-        <location filename="../biblesettingwidget.cpp" line="284"/>
-        <location filename="../biblesettingwidget.cpp" line="287"/>
-        <location filename="../biblesettingwidget.cpp" line="343"/>
-        <location filename="../biblesettingwidget.cpp" line="364"/>
-        <location filename="../biblesettingwidget.cpp" line="392"/>
-        <location filename="../biblesettingwidget.cpp" line="420"/>
+        <location filename="../sources/biblesettingwidget.cpp" line="482"/>
+        <location filename="../sources/biblesettingwidget.cpp" line="485"/>
+        <location filename="../sources/biblesettingwidget.cpp" line="494"/>
+        <location filename="../sources/biblesettingwidget.cpp" line="497"/>
+        <location filename="../sources/biblesettingwidget.cpp" line="503"/>
+        <location filename="../sources/biblesettingwidget.cpp" line="506"/>
+        <location filename="../sources/biblesettingwidget.cpp" line="512"/>
+        <location filename="../sources/biblesettingwidget.cpp" line="515"/>
+        <location filename="../sources/biblesettingwidget.cpp" line="630"/>
+        <location filename="../sources/biblesettingwidget.cpp" line="667"/>
+        <location filename="../sources/biblesettingwidget.cpp" line="705"/>
+        <location filename="../sources/biblesettingwidget.cpp" line="743"/>
+        <location filename="../sources/biblesettingwidget.cpp" line="788"/>
+        <location filename="../sources/biblesettingwidget.cpp" line="831"/>
+        <location filename="../sources/biblesettingwidget.cpp" line="874"/>
+        <location filename="../sources/biblesettingwidget.cpp" line="917"/>
         <source>None</source>
         <translation>Žádné</translation>
     </message>
     <message>
-        <location filename="../biblesettingwidget.cpp" line="278"/>
-        <location filename="../biblesettingwidget.cpp" line="440"/>
+        <location filename="../sources/biblesettingwidget.cpp" line="488"/>
+        <location filename="../sources/biblesettingwidget.cpp" line="951"/>
         <source>Same as primary Bible</source>
         <translation>Stejný jako hlavní Bible</translation>
     </message>
     <message>
-        <location filename="../biblesettingwidget.cpp" line="501"/>
-        <location filename="../biblesettingwidget.cpp" line="519"/>
+        <location filename="../sources/biblesettingwidget.cpp" line="594"/>
+        <source>Primary, Secondary, Trinary (top to bottom)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/biblesettingwidget.cpp" line="595"/>
+        <source>Primary, Trinary, Secondary (top to bottom)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/biblesettingwidget.cpp" line="596"/>
+        <source>Secondary, Primary, Trinary (top to bottom)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/biblesettingwidget.cpp" line="597"/>
+        <source>Secondary, Trinary, Primary (top to bottom)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/biblesettingwidget.cpp" line="598"/>
+        <source>Trinary, Primary, Secondary (top to bottom)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/biblesettingwidget.cpp" line="599"/>
+        <source>Trinary, Secondary, Primary (top to bottom)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/biblesettingwidget.cpp" line="1069"/>
+        <location filename="../sources/biblesettingwidget.cpp" line="1084"/>
+        <location filename="../sources/biblesettingwidget.cpp" line="1099"/>
+        <location filename="../sources/biblesettingwidget.cpp" line="1114"/>
         <source>Images(%1)</source>
         <translation>Obrázky (%1)</translation>
     </message>
     <message>
-        <location filename="../biblesettingwidget.cpp" line="638"/>
+        <location filename="../sources/biblesettingwidget.cpp" line="1541"/>
         <source>Bold</source>
         <translation>Tučné</translation>
     </message>
     <message>
-        <location filename="../biblesettingwidget.cpp" line="640"/>
+        <location filename="../sources/biblesettingwidget.cpp" line="1543"/>
         <source>Italic</source>
         <translation>Kurzíva</translation>
     </message>
     <message>
-        <location filename="../biblesettingwidget.cpp" line="642"/>
+        <location filename="../sources/biblesettingwidget.cpp" line="1545"/>
         <source>StrikeOut</source>
         <translation>Přeškrtnutí</translation>
     </message>
     <message>
-        <location filename="../biblesettingwidget.cpp" line="644"/>
+        <location filename="../sources/biblesettingwidget.cpp" line="1547"/>
         <source>Underline</source>
         <translation>Podtržení</translation>
     </message>
     <message>
-        <location filename="../biblesettingwidget.cpp" line="500"/>
-        <location filename="../biblesettingwidget.cpp" line="518"/>
+        <location filename="../sources/biblesettingwidget.cpp" line="1068"/>
+        <location filename="../sources/biblesettingwidget.cpp" line="1083"/>
+        <location filename="../sources/biblesettingwidget.cpp" line="1098"/>
+        <location filename="../sources/biblesettingwidget.cpp" line="1113"/>
         <source>Select a image for Bible wallpaper</source>
         <translation>Vyberte obrázek pro pozadí Bible</translation>
     </message>
@@ -856,17 +1173,16 @@ Autorské právo:</translation>
 <context>
     <name>BibleWidget</name>
     <message>
-        <location filename="../biblewidget.ui" line="20"/>
+        <location filename="../ui/biblewidget.ui" line="20"/>
         <source>Form</source>
         <translation>Formulář</translation>
     </message>
     <message>
-        <location filename="../biblewidget.ui" line="50"/>
         <source>Search:</source>
-        <translation>Hledat:</translation>
+        <translation type="vanished">Hledat:</translation>
     </message>
     <message>
-        <location filename="../biblewidget.ui" line="69"/>
+        <location filename="../ui/biblewidget.ui" line="59"/>
         <source>Search the bible for specified text. Matched verses will appear in the list below. If a bible book is selected, only that book will be searched.</source>
         <translation>Hledat v Bibli zadaný text. Odpovídající verše se objeví v seznamu dole. Když byla vybrána kniha z Bible, hledá se jen v této knize.</translation>
     </message>
@@ -887,18 +1203,18 @@ Autorské právo:</translation>
         <translation type="obsolete">Obsahuje</translation>
     </message>
     <message>
-        <location filename="../biblewidget.ui" line="130"/>
-        <location filename="../biblewidget.ui" line="511"/>
+        <location filename="../ui/biblewidget.ui" line="120"/>
+        <location filename="../ui/biblewidget.ui" line="642"/>
         <source>Quickly display the selected Bible verse on the screen</source>
         <translation>Rychlé zobrazení vybraného biblického verše na promítací ploše</translation>
     </message>
     <message>
-        <location filename="../biblewidget.ui" line="133"/>
+        <location filename="../ui/biblewidget.ui" line="123"/>
         <source>Search</source>
         <translation>Hledat</translation>
     </message>
     <message>
-        <location filename="../biblewidget.ui" line="140"/>
+        <location filename="../ui/biblewidget.ui" line="130"/>
         <source>Return</source>
         <translation>Return</translation>
     </message>
@@ -911,7 +1227,7 @@ Autorské právo:</translation>
         <translation type="obsolete">Když je vybráno, prohledává se celá Bible.</translation>
     </message>
     <message>
-        <location filename="../biblewidget.ui" line="80"/>
+        <location filename="../ui/biblewidget.ui" line="70"/>
         <source>Entire Bible</source>
         <translation>Celá Bible</translation>
     </message>
@@ -920,7 +1236,7 @@ Autorské právo:</translation>
         <translation type="obsolete">Když je vybráno, prohledává se pouze vybraná kniha Bible.</translation>
     </message>
     <message>
-        <location filename="../biblewidget.ui" line="85"/>
+        <location filename="../ui/biblewidget.ui" line="75"/>
         <source>Current Book</source>
         <translation>Současná kniha</translation>
     </message>
@@ -929,86 +1245,121 @@ Autorské právo:</translation>
         <translation type="obsolete">Když je vybráno, prohledává se pouze vybraná kapitola z vybrané knihy Bible.</translation>
     </message>
     <message>
-        <location filename="../biblewidget.ui" line="90"/>
+        <location filename="../ui/biblewidget.ui" line="80"/>
         <source>Current Chapter</source>
         <translation>Současná kapitola</translation>
     </message>
     <message>
-        <location filename="../biblewidget.ui" line="274"/>
+        <location filename="../ui/biblewidget.ui" line="392"/>
         <source>Hide
 Results</source>
         <translation>Skrýt
 výsledky</translation>
     </message>
     <message>
-        <location filename="../biblewidget.ui" line="171"/>
+        <location filename="../ui/biblewidget.ui" line="326"/>
         <source>Results:</source>
         <translation>Výsledky: </translation>
     </message>
     <message>
-        <location filename="../biblewidget.ui" line="76"/>
+        <location filename="../ui/biblewidget.ui" line="66"/>
         <source>Select search range</source>
         <translation>Vybrat rozsah hledání</translation>
     </message>
     <message>
-        <location filename="../biblewidget.ui" line="98"/>
+        <location filename="../ui/biblewidget.ui" line="88"/>
         <source>Select search type</source>
         <translation>Vybrat typ hledání</translation>
     </message>
     <message>
-        <location filename="../biblewidget.ui" line="102"/>
+        <location filename="../ui/biblewidget.ui" line="92"/>
         <source>Contains Phrase</source>
         <translation>Obsahuje slovní spojení</translation>
     </message>
     <message>
-        <location filename="../biblewidget.ui" line="107"/>
+        <location filename="../ui/biblewidget.ui" line="97"/>
         <source>Contains Word Phrase</source>
         <translation>Obsahuje slovní obrat</translation>
     </message>
     <message>
-        <location filename="../biblewidget.ui" line="112"/>
+        <location filename="../ui/biblewidget.ui" line="102"/>
         <source>Verse Begins</source>
         <translation>Verš začíná</translation>
     </message>
     <message>
-        <location filename="../biblewidget.ui" line="117"/>
+        <location filename="../ui/biblewidget.ui" line="107"/>
         <source>Contains Any Word</source>
         <translation>Obsahuje jakékoli slovo</translation>
     </message>
     <message>
-        <location filename="../biblewidget.ui" line="122"/>
+        <location filename="../ui/biblewidget.ui" line="112"/>
         <source>Contains All Words</source>
         <translation>Obsahuje všechna slova</translation>
     </message>
     <message>
-        <location filename="../biblewidget.ui" line="320"/>
+        <location filename="../ui/biblewidget.ui" line="158"/>
         <source>Book:</source>
         <translation>Kniha:</translation>
     </message>
     <message>
-        <location filename="../biblewidget.ui" line="345"/>
-        <location filename="../biblewidget.ui" line="418"/>
-        <location filename="../biblewidget.ui" line="483"/>
+        <location filename="../ui/biblewidget.ui" line="191"/>
+        <location filename="../ui/biblewidget.ui" line="269"/>
+        <location filename="../ui/biblewidget.ui" line="461"/>
         <source>Filter criteria for the bible list. If the first character of the filter is a number, then only books starting with this number are matched. Example filters: &quot;Deuter&quot;, &quot;1Thes&quot;.</source>
         <translation>Filtrovat hlediska pro seznam s Biblí. Pokud je prvním znakem ve filtru číslo, potom jsou porovnávány jen knihy začínající tímto číslem. Příklad filtru: &quot;5Mo&quot;, &quot;1Thes&quot;.</translation>
     </message>
     <message>
-        <location filename="../biblewidget.ui" line="390"/>
+        <location filename="../ui/biblewidget.ui" line="241"/>
         <source>Chapter: </source>
         <translation>Kapitola: </translation>
     </message>
     <message>
-        <location filename="../biblewidget.ui" line="458"/>
+        <location filename="../ui/biblewidget.ui" line="436"/>
         <source>Verse: </source>
         <translation>Verš: </translation>
     </message>
     <message>
-        <location filename="../biblewidget.ui" line="514"/>
+        <location filename="../ui/biblewidget.ui" line="494"/>
+        <source>&lt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/biblewidget.ui" line="518"/>
+        <source>1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/biblewidget.ui" line="526"/>
+        <source>2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/biblewidget.ui" line="534"/>
+        <source>3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/biblewidget.ui" line="542"/>
+        <source>4</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/biblewidget.ui" line="579"/>
+        <source>&gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/biblewidget.ui" line="606"/>
+        <source>⇄</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/biblewidget.ui" line="645"/>
         <source>Go Live (F5)</source>
         <translation>Ukázat (F5)</translation>
     </message>
     <message>
-        <location filename="../biblewidget.ui" line="521"/>
+        <location filename="../ui/biblewidget.ui" line="652"/>
         <source>F5</source>
         <translation>F5</translation>
     </message>
@@ -1034,7 +1385,7 @@ výsledky</translation>
         <translation type="obsolete">Zur Geschichte hinzufugen</translation>
     </message>
     <message>
-        <location filename="../biblewidget.ui" line="559"/>
+        <location filename="../ui/biblewidget.ui" line="695"/>
         <source>This list contains verses that were sent to be shown</source>
         <translation>Tento seznam obsahuje verše, které byly poslány, aby byly ukázány</translation>
     </message>
@@ -1089,21 +1440,27 @@ výsledků</translation>
         <translation type="obsolete">Žádné výsledky hledání</translation>
     </message>
     <message>
-        <location filename="../biblewidget.cpp" line="321"/>
+        <location filename="../sources/biblewidget.cpp" line="881"/>
         <source>Please enter search text</source>
         <translation>Zadejte, prosím, hledaný text</translation>
     </message>
     <message>
-        <location filename="../biblewidget.cpp" line="388"/>
+        <location filename="../sources/biblewidget.cpp" line="952"/>
+        <source>Total
+results:
+%1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Total
 resutls:
 %1</source>
-        <translation>Celkem
+        <translation type="vanished">Celkem
 výsledků:
 %1</translation>
     </message>
     <message>
-        <location filename="../biblewidget.cpp" line="395"/>
+        <location filename="../sources/biblewidget.cpp" line="959"/>
         <source>No search
 results.</source>
         <translation>Žádné výsledky hledání.</translation>
@@ -1120,53 +1477,66 @@ Zkuste změnit hlavní Bibli a otevřete soubor s projektem znovu.</translation>
     </message>
     <message>
         <source>Keep</source>
-        <translation>Zachovat</translation>
+        <translation type="vanished">Zachovat</translation>
     </message>
     <message>
+        <location filename="../ui/biblewidget.ui" line="151"/>
         <source>Book names language: click to switch between English and Russian names, whatever the main Bible is.</source>
         <translation>Jazyk názvů knih: kliknutím přepnete mezi anglickými a ruskými názvy bez ohledu na hlavní Bibli.</translation>
     </message>
     <message>
+        <location filename="../ui/biblewidget.ui" line="40"/>
         <source>Search (F9):</source>
         <translation>Hledat (F9):</translation>
     </message>
     <message>
+        <location filename="../ui/biblewidget.ui" line="505"/>
         <source>Chapter columns:</source>
         <translation>Počet sloupců kapitol:</translation>
     </message>
     <message>
+        <location filename="../ui/biblewidget.ui" line="551"/>
         <source>A</source>
         <translation>A</translation>
     </message>
     <message>
+        <location filename="../ui/biblewidget.ui" line="550"/>
         <source>Auto: column count by number of chapters (up to 30 = 1, 60 = 2, 90 = 3, more = 4)</source>
         <translation>Automaticky: počet sloupců podle počtu kapitol (do 30 = 1, do 60 = 2, do 90 = 3, více = 4)</translation>
     </message>
     <message>
+        <location filename="../sources/biblewidget.cpp" line="252"/>
         <source>Main: %1</source>
         <translation>Hlavní: %1</translation>
     </message>
     <message>
+        <location filename="../sources/biblewidget.cpp" line="137"/>
+        <location filename="../sources/biblewidget.cpp" line="180"/>
         <source>None</source>
         <translation>Žádná</translation>
     </message>
     <message>
+        <location filename="../ui/biblewidget.ui" line="491"/>
         <source>Collapse / show the Chapter column count buttons</source>
         <translation>Sbalit / zobrazit tlačítka počtu sloupců kapitol</translation>
     </message>
     <message>
+        <location filename="../ui/biblewidget.ui" line="578"/>
         <source>Collapse / show the second Bible version controls and split view</source>
         <translation>Sbalit / zobrazit ovládání druhé Bible a rozdělený náhled</translation>
     </message>
     <message>
+        <location filename="../ui/biblewidget.ui" line="605"/>
         <source>Swap the main and secondary Bible versions (keeps the current verse)</source>
         <translation>Prohodit hlavní a druhou Bibli (aktuální verš zůstane zachován)</translation>
     </message>
     <message>
+        <location filename="../ui/biblewidget.ui" line="619"/>
         <source>Secondary Bible version shown side by side with the main one</source>
         <translation>Druhá verze Bible zobrazená vedle hlavní</translation>
     </message>
     <message>
+        <location filename="../ui/biblewidget.ui" line="676"/>
         <source>Secondary Bible version (follows the main Bible verse by verse)</source>
         <translation>Druhá verze Bible (následuje hlavní Bibli verš po verši)</translation>
     </message>
@@ -1174,7 +1544,7 @@ Zkuste změnit hlavní Bibli a otevřete soubor s projektem znovu.</translation>
 <context>
     <name>BiblesModel</name>
     <message>
-        <location filename="../managedata.cpp" line="93"/>
+        <location filename="../sources/managedata.cpp" line="93"/>
         <source>Title</source>
         <translation>Název</translation>
     </message>
@@ -1202,60 +1572,61 @@ Zkuste změnit hlavní Bibli a otevřete soubor s projektem znovu.</translation>
         <translation type="vanished">Hudba od: %1</translation>
     </message>
     <message>
+        <location filename="../ui/displayscreen.ui" line="14"/>
         <source>Display Screen</source>
-        <translation type="vanished">Zobrazovací obrazovka</translation>
+        <translation>Zobrazovací obrazovka</translation>
     </message>
 </context>
 <context>
     <name>EditAnnouncementDialog</name>
     <message>
-        <location filename="../editannouncementdialog.ui" line="14"/>
+        <location filename="../ui/editannouncementdialog.ui" line="14"/>
         <source>Edit Announcement</source>
         <translation>Upravit oznámení</translation>
     </message>
     <message>
-        <location filename="../editannouncementdialog.ui" line="26"/>
+        <location filename="../ui/editannouncementdialog.ui" line="26"/>
         <source>Title:</source>
         <translation>Název:</translation>
     </message>
     <message>
-        <location filename="../editannouncementdialog.ui" line="36"/>
+        <location filename="../ui/editannouncementdialog.ui" line="36"/>
         <source>ID:</source>
         <translation>ID:</translation>
     </message>
     <message>
-        <location filename="../editannouncementdialog.ui" line="55"/>
+        <location filename="../ui/editannouncementdialog.ui" line="55"/>
         <source>Use Private Settings</source>
         <translation>Použít osobní nastavení</translation>
     </message>
     <message>
-        <location filename="../editannouncementdialog.ui" line="82"/>
+        <location filename="../ui/editannouncementdialog.ui" line="82"/>
         <source>Timed slides:</source>
         <translation>Časované snímky:</translation>
     </message>
     <message>
-        <location filename="../editannouncementdialog.ui" line="89"/>
+        <location filename="../ui/editannouncementdialog.ui" line="89"/>
         <source> sec</source>
         <extracomment>seconds</extracomment>
         <translation> s</translation>
     </message>
     <message>
-        <location filename="../editannouncementdialog.ui" line="99"/>
+        <location filename="../ui/editannouncementdialog.ui" line="99"/>
         <source>Loop</source>
         <translation>Smyčka</translation>
     </message>
     <message>
-        <location filename="../editannouncementdialog.ui" line="146"/>
+        <location filename="../ui/editannouncementdialog.ui" line="146"/>
         <source>Save</source>
         <translation>Uložit</translation>
     </message>
     <message>
-        <location filename="../editannouncementdialog.ui" line="153"/>
+        <location filename="../ui/editannouncementdialog.ui" line="153"/>
         <source>Cancel</source>
         <translation>Zrušit</translation>
     </message>
     <message>
-        <location filename="../editannouncementdialog.cpp" line="97"/>
+        <location filename="../sources/editannouncementdialog.cpp" line="97"/>
         <source>Announce
  - Text of the announcement goes here
 
@@ -1270,14 +1641,14 @@ Snímek
 Můžete mít jak oznámení tak snímek jako názvy bloku oznámení.</translation>
     </message>
     <message>
-        <location filename="../editannouncementdialog.cpp" line="126"/>
+        <location filename="../sources/editannouncementdialog.cpp" line="126"/>
         <source>Announcement title cannot be left empty.
 Please enter announcement title.</source>
         <translation>Název oznámení nelze nechat prázdný.
 Zadejte, prosím, název oznámení.</translation>
     </message>
     <message>
-        <location filename="../editannouncementdialog.cpp" line="127"/>
+        <location filename="../sources/editannouncementdialog.cpp" line="127"/>
         <source>Announcement title is missing</source>
         <translation>Název oznámení chybí</translation>
     </message>
@@ -1285,86 +1656,86 @@ Zadejte, prosím, název oznámení.</translation>
 <context>
     <name>EditWidget</name>
     <message>
-        <location filename="../editwidget.ui" line="20"/>
+        <location filename="../ui/editwidget.ui" line="20"/>
         <source>Edit and/or Add New songs</source>
         <translation>Upravit a/nebo přidat nové písně</translation>
     </message>
     <message>
-        <location filename="../editwidget.ui" line="32"/>
+        <location filename="../ui/editwidget.ui" line="32"/>
         <source>Songbook:</source>
         <translation>Zpěvník:</translation>
     </message>
     <message>
-        <location filename="../editwidget.ui" line="62"/>
+        <location filename="../ui/editwidget.ui" line="62"/>
         <source>Print</source>
         <translation>Tisk</translation>
     </message>
     <message>
-        <location filename="../editwidget.ui" line="90"/>
+        <location filename="../ui/editwidget.ui" line="90"/>
         <source>Title: </source>
         <translation>Název:</translation>
     </message>
     <message>
-        <location filename="../editwidget.ui" line="107"/>
+        <location filename="../ui/editwidget.ui" line="107"/>
         <source>Words by:  </source>
         <translation>Básník:</translation>
     </message>
     <message>
-        <location filename="../editwidget.ui" line="120"/>
+        <location filename="../ui/editwidget.ui" line="120"/>
         <source>Music by: </source>
         <translation>Skladatel:</translation>
     </message>
     <message>
-        <location filename="../editwidget.ui" line="137"/>
+        <location filename="../ui/editwidget.ui" line="137"/>
         <source>Key: </source>
         <translation>Tónina:</translation>
     </message>
     <message>
-        <location filename="../editwidget.ui" line="150"/>
+        <location filename="../ui/editwidget.ui" line="150"/>
         <source>Category: </source>
         <translation>Skupina:</translation>
     </message>
     <message>
-        <location filename="../editwidget.ui" line="177"/>
+        <location filename="../ui/editwidget.ui" line="177"/>
         <source>Use Private Song Settings</source>
         <translation>Použít osobní nastavení písně</translation>
     </message>
     <message>
-        <location filename="../editwidget.ui" line="213"/>
+        <location filename="../ui/editwidget.ui" line="213"/>
         <source>Main Text Properties:</source>
         <translation>Vlastnosti hlavního textu:</translation>
     </message>
     <message>
-        <location filename="../editwidget.ui" line="220"/>
-        <location filename="../editwidget.ui" line="349"/>
-        <location filename="../editwidget.ui" line="416"/>
+        <location filename="../ui/editwidget.ui" line="220"/>
+        <location filename="../ui/editwidget.ui" line="349"/>
+        <location filename="../ui/editwidget.ui" line="416"/>
         <source>Color...</source>
         <translation>Barva...</translation>
     </message>
     <message>
-        <location filename="../editwidget.ui" line="256"/>
-        <location filename="../editwidget.ui" line="385"/>
-        <location filename="../editwidget.ui" line="452"/>
+        <location filename="../ui/editwidget.ui" line="256"/>
+        <location filename="../ui/editwidget.ui" line="385"/>
+        <location filename="../ui/editwidget.ui" line="452"/>
         <source>Font...</source>
         <translation>Písmo...</translation>
     </message>
     <message>
-        <location filename="../editwidget.ui" line="280"/>
+        <location filename="../ui/editwidget.ui" line="280"/>
         <source>Main Text Alignment:</source>
         <translation>Zarovnání hlavního textu:</translation>
     </message>
     <message>
-        <location filename="../editwidget.ui" line="342"/>
+        <location filename="../ui/editwidget.ui" line="342"/>
         <source>Song Information Properties:</source>
         <translation>Vlastnosti informací o písni:</translation>
     </message>
     <message>
-        <location filename="../editwidget.ui" line="409"/>
+        <location filename="../ui/editwidget.ui" line="409"/>
         <source>Song Ending Properties:</source>
         <translation>Vlastnosti zakončení písně:</translation>
     </message>
     <message>
-        <location filename="../editwidget.ui" line="476"/>
+        <location filename="../ui/editwidget.ui" line="476"/>
         <source>Use Background:</source>
         <translation>Použít obrázek pozadí:</translation>
     </message>
@@ -1373,17 +1744,17 @@ Zadejte, prosím, název oznámení.</translation>
         <translation type="obsolete">Zarovnat svisle:</translation>
     </message>
     <message>
-        <location filename="../editwidget.ui" line="288"/>
+        <location filename="../ui/editwidget.ui" line="288"/>
         <source>Top</source>
         <translation>Nahoře</translation>
     </message>
     <message>
-        <location filename="../editwidget.ui" line="293"/>
+        <location filename="../ui/editwidget.ui" line="293"/>
         <source>Middle</source>
         <translation>Uprostřed</translation>
     </message>
     <message>
-        <location filename="../editwidget.ui" line="298"/>
+        <location filename="../ui/editwidget.ui" line="298"/>
         <source>Bottom</source>
         <translation>Dole</translation>
     </message>
@@ -1392,7 +1763,7 @@ Zadejte, prosím, název oznámení.</translation>
         <translation type="obsolete">Zarovnat vodorovně</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="359"/>
+        <location filename="../sources/editwidget.cpp" line="360"/>
         <source>Other</source>
         <translation>Jiné</translation>
     </message>
@@ -1401,17 +1772,17 @@ Zadejte, prosím, název oznámení.</translation>
         <translation type="obsolete">Zarovnání textu</translation>
     </message>
     <message>
-        <location filename="../editwidget.ui" line="307"/>
+        <location filename="../ui/editwidget.ui" line="307"/>
         <source>Left</source>
         <translation>Vlevo</translation>
     </message>
     <message>
-        <location filename="../editwidget.ui" line="312"/>
+        <location filename="../ui/editwidget.ui" line="312"/>
         <source>Center</source>
         <translation>Na střed</translation>
     </message>
     <message>
-        <location filename="../editwidget.ui" line="317"/>
+        <location filename="../ui/editwidget.ui" line="317"/>
         <source>Right</source>
         <translation>Vpravo</translation>
     </message>
@@ -1424,7 +1795,7 @@ Zadejte, prosím, název oznámení.</translation>
         <translation type="obsolete">Písmo textu...</translation>
     </message>
     <message>
-        <location filename="../editwidget.ui" line="493"/>
+        <location filename="../ui/editwidget.ui" line="493"/>
         <source>Browse...</source>
         <translation>Procházet...</translation>
     </message>
@@ -1441,7 +1812,7 @@ Zadejte, prosím, název oznámení.</translation>
         <translation type="obsolete">Pozadí:</translation>
     </message>
     <message>
-        <location filename="../editwidget.ui" line="521"/>
+        <location filename="../ui/editwidget.ui" line="521"/>
         <source>Notes:</source>
         <translation>Bere na vědomí:</translation>
     </message>
@@ -1450,59 +1821,59 @@ Zadejte, prosím, název oznámení.</translation>
         <translation type="obsolete">Poznámky:</translation>
     </message>
     <message>
-        <location filename="../editwidget.ui" line="568"/>
+        <location filename="../ui/editwidget.ui" line="568"/>
         <source>Save</source>
         <translation>Uložit</translation>
     </message>
     <message>
-        <location filename="../editwidget.ui" line="571"/>
+        <location filename="../ui/editwidget.ui" line="571"/>
         <source>Ctrl+S</source>
         <translation>Ctrl+S</translation>
     </message>
     <message>
-        <location filename="../editwidget.ui" line="578"/>
+        <location filename="../ui/editwidget.ui" line="578"/>
         <source>Cancel</source>
         <translation>Zrušit</translation>
     </message>
     <message>
-        <location filename="../editwidget.ui" line="581"/>
+        <location filename="../ui/editwidget.ui" line="581"/>
         <source>Ctrl+Q</source>
         <translation>Ctrl+Q</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="288"/>
+        <location filename="../sources/editwidget.cpp" line="289"/>
         <source>Add a new Songbook</source>
         <translation>Přidat nový zpěvník</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="314"/>
+        <location filename="../sources/editwidget.cpp" line="315"/>
         <source>Select Songbook</source>
         <translation>Vybrat zpěvník</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="288"/>
+        <location filename="../sources/editwidget.cpp" line="289"/>
         <source>Select a Songbook to which you want to add a song</source>
         <translation>Vyberte zpěvník, do kterého chcete přidat píseň</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="67"/>
+        <location filename="../sources/editwidget.cpp" line="68"/>
         <source>Song title cannot be left empty.
 Please enter song title.</source>
         <translation>Název písně nemůže zůstat nevyplněn.
 Zadejte, prosím, název písně.</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="68"/>
+        <location filename="../sources/editwidget.cpp" line="69"/>
         <source>Song title is missing</source>
         <translation>Název písně chybí</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="270"/>
+        <location filename="../sources/editwidget.cpp" line="271"/>
         <source>Cannot find exact match in database</source>
         <translation>V databázi nelze najít přesnou shodu</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="271"/>
+        <location filename="../sources/editwidget.cpp" line="272"/>
         <source>The exact match of a song you are editing was not found in database.
 In order to edit this song, you need to add it to database.
 
@@ -1513,12 +1884,12 @@ Abyste tuto píseň mohl upravit, musíte ji přidat do databáze.
 Vyberte, prosím, zpěvník, do kterého tuto píseň chcete zkopírovat:</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="279"/>
+        <location filename="../sources/editwidget.cpp" line="280"/>
         <source>Copy to a new Songbook</source>
         <translation>Kopírovat do nového zpěvníku</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="279"/>
+        <location filename="../sources/editwidget.cpp" line="280"/>
         <source>Select a Songbook to which you want to copy this song to</source>
         <translation>Vybrat zpěvník, do kterého chcete píseň kopírovat</translation>
     </message>
@@ -1542,7 +1913,7 @@ Verš 2
  -  Slova verše zde</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="338"/>
+        <location filename="../sources/editwidget.cpp" line="339"/>
         <source>Add a Songbook</source>
         <translation>Přidat zpěvník</translation>
     </message>
@@ -1551,7 +1922,7 @@ Verš 2
         <translation type="obsolete">Vyberte obrázek pro pozadí</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="286"/>
+        <location filename="../sources/editwidget.cpp" line="287"/>
         <source>Verse 1
  - words of verse go here
 
@@ -1571,232 +1942,232 @@ Verš 2
  -  Slova verše zde</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="359"/>
+        <location filename="../sources/editwidget.cpp" line="360"/>
         <source>Bible Stories</source>
         <translation>Biblické příběhy</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="359"/>
+        <location filename="../sources/editwidget.cpp" line="360"/>
         <source>Gospel</source>
         <translation>Slovo Boží</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="359"/>
+        <location filename="../sources/editwidget.cpp" line="360"/>
         <source>God, His love and greatness</source>
         <translation>Bůh, Jeho láska a velikost</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="360"/>
+        <location filename="../sources/editwidget.cpp" line="361"/>
         <source>The Resurrection of Christ</source>
         <translation>Zmrtvýchvstání Kristovo</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="360"/>
+        <location filename="../sources/editwidget.cpp" line="361"/>
         <source>Time</source>
         <translation>Čas</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="360"/>
+        <location filename="../sources/editwidget.cpp" line="361"/>
         <source>The second coming of Christ and the judgement</source>
         <translation>Druhý příchod Krista a soud</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="361"/>
+        <location filename="../sources/editwidget.cpp" line="362"/>
         <source>Children and Family</source>
         <translation>Děti a rodina</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="361"/>
+        <location filename="../sources/editwidget.cpp" line="362"/>
         <source>For new converts</source>
         <translation>Pro nové konvertity</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="361"/>
+        <location filename="../sources/editwidget.cpp" line="362"/>
         <source>Spiritual struggle and victory</source>
         <translation>Duchovní boj a vítězství</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="362"/>
+        <location filename="../sources/editwidget.cpp" line="363"/>
         <source>Harvest</source>
         <translation>Žně</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="362"/>
+        <location filename="../sources/editwidget.cpp" line="363"/>
         <source>Jesus Christ</source>
         <translation>Ježíš Kristus</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="362"/>
+        <location filename="../sources/editwidget.cpp" line="363"/>
         <source>Love</source>
         <translation>Láska</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="362"/>
+        <location filename="../sources/editwidget.cpp" line="363"/>
         <source>Prayer</source>
         <translation>Modlitebník</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="362"/>
+        <location filename="../sources/editwidget.cpp" line="363"/>
         <source>Youth</source>
         <translation>Mládí</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="362"/>
+        <location filename="../sources/editwidget.cpp" line="363"/>
         <source>Mother</source>
         <translation>Matka</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="363"/>
+        <location filename="../sources/editwidget.cpp" line="364"/>
         <source>Wedding</source>
         <translation>Svatba</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="363"/>
+        <location filename="../sources/editwidget.cpp" line="364"/>
         <source>Baptism</source>
         <translation>Křest</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="363"/>
+        <location filename="../sources/editwidget.cpp" line="364"/>
         <source>Sunset / Sunrise</source>
         <translation>Západ/Východ slunce</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="364"/>
+        <location filename="../sources/editwidget.cpp" line="365"/>
         <source>New Years</source>
         <translation>Nové roky</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="364"/>
+        <location filename="../sources/editwidget.cpp" line="365"/>
         <source>Funeral</source>
         <translation>Pohřeb</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="364"/>
+        <location filename="../sources/editwidget.cpp" line="365"/>
         <source>At the ordination</source>
         <translation>Svěcení</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="365"/>
+        <location filename="../sources/editwidget.cpp" line="366"/>
         <source>On the Lord&apos;s Supper</source>
         <translation>Pánova večeře</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="365"/>
+        <location filename="../sources/editwidget.cpp" line="366"/>
         <source>Heavenly abode</source>
         <translation>Nebeský příbytek</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="365"/>
+        <location filename="../sources/editwidget.cpp" line="366"/>
         <source>Instruction and self-test</source>
         <translation>Pokyn a zkouška sebe</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="366"/>
+        <location filename="../sources/editwidget.cpp" line="367"/>
         <source>Holy Ghost</source>
         <translation>Duch svatý</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="366"/>
+        <location filename="../sources/editwidget.cpp" line="367"/>
         <source>Church</source>
         <translation>Kostel</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="366"/>
+        <location filename="../sources/editwidget.cpp" line="367"/>
         <source>Before church meeting</source>
         <translation>Před shromáždění věřících v kostele</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="367"/>
+        <location filename="../sources/editwidget.cpp" line="368"/>
         <source>Last Days</source>
         <translation>Poslední dny</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="367"/>
+        <location filename="../sources/editwidget.cpp" line="368"/>
         <source>Practical life with God</source>
         <translation>Skutečný život s Bohem</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="367"/>
+        <location filename="../sources/editwidget.cpp" line="368"/>
         <source>At the end of church meeting</source>
         <translation>Na konci shromáždění věřících v kostele</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="368"/>
+        <location filename="../sources/editwidget.cpp" line="369"/>
         <source>Welcome and farewell</source>
         <translation>Uvítání a rozloučení</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="368"/>
+        <location filename="../sources/editwidget.cpp" line="369"/>
         <source>The call to work</source>
         <translation>Volání do práce</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="368"/>
+        <location filename="../sources/editwidget.cpp" line="369"/>
         <source>Call to repentance</source>
         <translation>Volání k lítosti</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="369"/>
+        <location filename="../sources/editwidget.cpp" line="370"/>
         <source>Journey of faith, faith and hope</source>
         <translation>Cesta víry, víra a naděje</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="369"/>
+        <location filename="../sources/editwidget.cpp" line="370"/>
         <source>Various Christian holidays</source>
         <translation>Různé křesťanské svátky</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="370"/>
+        <location filename="../sources/editwidget.cpp" line="371"/>
         <source>Determination and faithfulness</source>
         <translation>Odhodlání a věrnost</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="370"/>
+        <location filename="../sources/editwidget.cpp" line="371"/>
         <source>Christmas</source>
         <translation>Vánoce</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="370"/>
+        <location filename="../sources/editwidget.cpp" line="371"/>
         <source>Following Christ</source>
         <translation>Následování Krista</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="371"/>
+        <location filename="../sources/editwidget.cpp" line="372"/>
         <source>The Word of God</source>
         <translation>Slovo boží</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="371"/>
+        <location filename="../sources/editwidget.cpp" line="372"/>
         <source>Salvation</source>
         <translation>Spása</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="371"/>
+        <location filename="../sources/editwidget.cpp" line="372"/>
         <source>Suffering and death of Christ</source>
         <translation>Utrpení a smrt Krista</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="372"/>
+        <location filename="../sources/editwidget.cpp" line="373"/>
         <source>Consolation and encouragement</source>
         <translation>Útěcha a povzbuzení</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="372"/>
+        <location filename="../sources/editwidget.cpp" line="373"/>
         <source>Praise and thanksgiving</source>
         <translation>Chvála a díkůvzdání</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="372"/>
+        <location filename="../sources/editwidget.cpp" line="373"/>
         <source>Christian Joy</source>
         <translation>Křesťanská radost</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="540"/>
+        <location filename="../sources/editwidget.cpp" line="541"/>
         <source>Select an image for the wallpaper</source>
         <translation>Vyberte obrázek pro pozadí</translation>
     </message>
     <message>
-        <location filename="../editwidget.cpp" line="541"/>
+        <location filename="../sources/editwidget.cpp" line="542"/>
         <source>Images(%1)</source>
         <translation>Obrázky (%1)</translation>
     </message>
@@ -1804,18 +2175,22 @@ Verš 2
 <context>
     <name>GeneralSettingWidget</name>
     <message>
+        <location filename="../ui/generalsettingwidget.ui" line="40"/>
         <source>Show output preview in main window</source>
         <translation>Zobrazit náhled výstupu v hlavním okně</translation>
     </message>
     <message>
-        <source>Shows a 16:9 live preview of the display output at the top of the main window's right panel.</source>
+        <location filename="../ui/generalsettingwidget.ui" line="37"/>
+        <source>Shows a 16:9 live preview of the display output at the top of the main window&apos;s right panel.</source>
         <translation>Zobrazí živý náhled výstupu v poměru 16:9 v horní části pravého panelu hlavního okna.</translation>
     </message>
     <message>
+        <location filename="../ui/generalsettingwidget.ui" line="80"/>
         <source>NDI only (no screen presentation)</source>
         <translation>Pouze NDI (bez promítání na obrazovku)</translation>
     </message>
     <message>
+        <location filename="../ui/generalsettingwidget.ui" line="77"/>
         <source>Output slides over NDI only and never open a projection window on a screen. Works whether the compact display window option is on or off.</source>
         <translation>Výstup snímků pouze přes NDI, bez otevření promítacího okna na obrazovce. Funguje bez ohledu na to, zda je kompaktní okno zobrazení zapnuto, či vypnuto.</translation>
     </message>
@@ -1824,132 +2199,217 @@ Verš 2
         <translation type="obsolete">Formulář</translation>
     </message>
     <message>
-        <location filename="../generalsettingwidget.ui" line="17"/>
+        <location filename="../ui/generalsettingwidget.ui" line="17"/>
         <source>If checked, the screen &quot;window&quot; is always drawn on top of other windows. This prevents the user from accidently drawing a window onto the projector&apos;s screen.</source>
         <translation>Je-li vybráno, je &quot;okno&quot; pro promítací plochu ukazováno vždy v popředí. Tím se zamezuje tomu, aby se na promítací ploše promítacího stroje ukazovala další okna.</translation>
     </message>
     <message>
-        <location filename="../generalsettingwidget.ui" line="20"/>
+        <location filename="../ui/generalsettingwidget.ui" line="20"/>
         <source>Display window always on top</source>
         <translation>Promítací plochu ukazovat vždy v popředí</translation>
     </message>
     <message>
-        <location filename="../generalsettingwidget.ui" line="29"/>
+        <location filename="../ui/generalsettingwidget.ui" line="27"/>
+        <source>Keeps slide and NDI output at the selected screen resolution while showing projection in a smaller resizable window.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/generalsettingwidget.ui" line="30"/>
+        <source>Use compact resizable display window</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/generalsettingwidget.ui" line="47"/>
+        <source>Immediately Updates Registry</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/generalsettingwidget.ui" line="50"/>
+        <source>Use Dark Theme</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/generalsettingwidget.ui" line="60"/>
+        <source>NOTE: You can customize the settings in &apos;DarkTheme.ini&apos;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/generalsettingwidget.ui" line="67"/>
+        <source>When enabled, SoftProjector publishes slide output as an NDI video source for receivers such as OBS.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/generalsettingwidget.ui" line="70"/>
+        <source>Stream slide output over NDI</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/generalsettingwidget.ui" line="87"/>
+        <source>Use the selected output size for NDI frames. When compact display window is off, the projection window is sized to match this output.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/generalsettingwidget.ui" line="90"/>
+        <source>Custom NDI output resolution</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/generalsettingwidget.ui" line="102"/>
+        <source>Width:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/generalsettingwidget.ui" line="122"/>
+        <source>Height:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/generalsettingwidget.ui" line="160"/>
+        <source>Transition duration:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/generalsettingwidget.ui" line="167"/>
+        <source>Transition duration in milliseconds. Set to 0 for instant changes.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/generalsettingwidget.ui" line="170"/>
+        <source> ms</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/generalsettingwidget.ui" line="206"/>
         <source>Theme:</source>
         <translation>Motiv:</translation>
     </message>
     <message>
-        <location filename="../generalsettingwidget.ui" line="46"/>
+        <location filename="../ui/generalsettingwidget.ui" line="223"/>
         <source>Add New Theme</source>
         <translation>Přidat nový motiv</translation>
     </message>
     <message>
-        <location filename="../generalsettingwidget.ui" line="65"/>
+        <location filename="../ui/generalsettingwidget.ui" line="294"/>
         <source>Primary Display Screen:</source>
         <translation>Hlavní zobrazovací obrazovka:</translation>
     </message>
     <message>
-        <location filename="../generalsettingwidget.ui" line="101"/>
+        <location filename="../ui/generalsettingwidget.ui" line="323"/>
+        <source>Select onto which screen to dispaly</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/generalsettingwidget.ui" line="330"/>
+        <source>Tertiary Display Screen:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/generalsettingwidget.ui" line="340"/>
         <source>Secondary Display Screen:</source>
         <translation>Vedlejší zobrazovací obrazovka:</translation>
     </message>
     <message>
-        <location filename="../generalsettingwidget.ui" line="137"/>
+        <location filename="../ui/generalsettingwidget.ui" line="350"/>
         <source>Show Display Screen on SoftProjector Startup</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../generalsettingwidget.ui" line="147"/>
+        <location filename="../ui/generalsettingwidget.ui" line="357"/>
+        <source>Quaternary Display Screen:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/generalsettingwidget.ui" line="390"/>
         <source>Primary Display Screen Controls</source>
         <translation>Ovládací prvky hlavní zobrazovací obrazovky</translation>
     </message>
     <message>
-        <location filename="../generalsettingwidget.ui" line="155"/>
+        <location filename="../ui/generalsettingwidget.ui" line="398"/>
         <source>Button Size:</source>
         <translation>Velikost tlačítka:</translation>
     </message>
     <message>
-        <location filename="../generalsettingwidget.ui" line="163"/>
+        <location filename="../ui/generalsettingwidget.ui" line="406"/>
         <source>16x16</source>
         <translation>16 x 16</translation>
     </message>
     <message>
-        <location filename="../generalsettingwidget.ui" line="168"/>
+        <location filename="../ui/generalsettingwidget.ui" line="411"/>
         <source>24x24</source>
         <translation>24 x 24</translation>
     </message>
     <message>
-        <location filename="../generalsettingwidget.ui" line="173"/>
+        <location filename="../ui/generalsettingwidget.ui" line="416"/>
         <source>32x32</source>
         <translation>32 x 32</translation>
     </message>
     <message>
-        <location filename="../generalsettingwidget.ui" line="178"/>
+        <location filename="../ui/generalsettingwidget.ui" line="421"/>
         <source>48x48</source>
         <translation>48 x 48</translation>
     </message>
     <message>
-        <location filename="../generalsettingwidget.ui" line="183"/>
+        <location filename="../ui/generalsettingwidget.ui" line="426"/>
         <source>64x64</source>
         <translation>64 x 64</translation>
     </message>
     <message>
-        <location filename="../generalsettingwidget.ui" line="188"/>
+        <location filename="../ui/generalsettingwidget.ui" line="431"/>
         <source>96x96</source>
         <translation>96 x 96</translation>
     </message>
     <message>
-        <location filename="../generalsettingwidget.ui" line="209"/>
+        <location filename="../ui/generalsettingwidget.ui" line="452"/>
         <source>Alignment:</source>
         <translation>Zarovnání:</translation>
     </message>
     <message>
-        <location filename="../generalsettingwidget.ui" line="217"/>
+        <location filename="../ui/generalsettingwidget.ui" line="460"/>
         <source>Top</source>
         <translation>Nahoře</translation>
     </message>
     <message>
-        <location filename="../generalsettingwidget.ui" line="222"/>
+        <location filename="../ui/generalsettingwidget.ui" line="465"/>
         <source>Middle</source>
         <translation>Uprostřed</translation>
     </message>
     <message>
-        <location filename="../generalsettingwidget.ui" line="227"/>
+        <location filename="../ui/generalsettingwidget.ui" line="470"/>
         <source>Bottom</source>
         <translation>Dole</translation>
     </message>
     <message>
-        <location filename="../generalsettingwidget.ui" line="236"/>
+        <location filename="../ui/generalsettingwidget.ui" line="479"/>
         <source>Left</source>
         <translation>Vlevo</translation>
     </message>
     <message>
-        <location filename="../generalsettingwidget.ui" line="241"/>
+        <location filename="../ui/generalsettingwidget.ui" line="484"/>
         <source>Center</source>
         <translation>Na střed</translation>
     </message>
     <message>
-        <location filename="../generalsettingwidget.ui" line="246"/>
+        <location filename="../ui/generalsettingwidget.ui" line="489"/>
         <source>Right</source>
         <translation>Vpravo</translation>
     </message>
     <message>
-        <location filename="../generalsettingwidget.ui" line="258"/>
+        <location filename="../ui/generalsettingwidget.ui" line="501"/>
         <source>Opacity:</source>
         <translation>Neprůhlednost:</translation>
     </message>
     <message>
-        <location filename="../generalsettingwidget.ui" line="265"/>
+        <location filename="../ui/generalsettingwidget.ui" line="508"/>
         <source>Transparent</source>
         <translation>Průhledné</translation>
     </message>
     <message>
-        <location filename="../generalsettingwidget.ui" line="282"/>
+        <location filename="../ui/generalsettingwidget.ui" line="525"/>
         <source>Opaque</source>
         <translation>Neprůhledné</translation>
     </message>
     <message>
-        <location filename="../generalsettingwidget.ui" line="291"/>
+        <location filename="../ui/generalsettingwidget.ui" line="534"/>
         <source>NOTE: Display screen controls will be visible on the primary display screen only when one monitor is avaliable.</source>
         <translation>Poznámka: Ovládací prvky zobrazovací obrazovky budou viditelné na hlavní zobrazovací obrazovce, jen když bude toto zobrazovací zařízení dostupné.</translation>
     </message>
@@ -1982,7 +2442,7 @@ Verš 2
         <translation type="obsolete">Procházet...</translation>
     </message>
     <message>
-        <location filename="../generalsettingwidget.ui" line="59"/>
+        <location filename="../ui/generalsettingwidget.ui" line="236"/>
         <source>Display Screen Selection</source>
         <translation>Volba zobrazovací obrazovky</translation>
     </message>
@@ -1991,8 +2451,9 @@ Verš 2
         <translation type="obsolete">Zobrazovací obrazovka:</translation>
     </message>
     <message>
-        <location filename="../generalsettingwidget.ui" line="81"/>
-        <location filename="../generalsettingwidget.ui" line="117"/>
+        <location filename="../ui/generalsettingwidget.ui" line="248"/>
+        <location filename="../ui/generalsettingwidget.ui" line="310"/>
+        <location filename="../ui/generalsettingwidget.ui" line="367"/>
         <source>Select onto which screen to display</source>
         <translation>Vybrat, na které obrazovce se má zobrazovat</translation>
     </message>
@@ -2014,7 +2475,7 @@ p, li { white-space: pre-wrap; }
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-size:8pt; font-weight:600; color:#ff0000;&quot;&gt;POZNÁMKA:&lt;/span&gt;&lt;span style=&quot; font-size:8pt; color:#ff0000;&quot;&gt;Volba zobrazovací obrazovky se v současnosti vyvíjí. Změna čísla obrazovky změní obrazovku, na které se promítání zobrazí.&lt;br /&gt;U Windows je pořadí zleva doprava.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../generalsettingwidget.ui" line="319"/>
+        <location filename="../ui/generalsettingwidget.ui" line="562"/>
         <source>Reset All To Default</source>
         <translation>Nastavit vše znovu na výchozí</translation>
     </message>
@@ -2027,45 +2488,130 @@ p, li { white-space: pre-wrap; }
         <translation type="obsolete">Obrázky (*.png *.jpg *.jpeg)</translation>
     </message>
     <message>
-        <location filename="../generalsettingwidget.cpp" line="79"/>
+        <location filename="../sources/generalsettingwidget.cpp" line="207"/>
+        <location filename="../sources/generalsettingwidget.cpp" line="210"/>
+        <location filename="../sources/generalsettingwidget.cpp" line="213"/>
         <source>none</source>
         <translation>žádné</translation>
     </message>
     <message>
-        <location filename="../generalsettingwidget.cpp" line="160"/>
+        <location filename="../sources/generalsettingwidget.cpp" line="355"/>
+        <location filename="../sources/generalsettingwidget.cpp" line="372"/>
+        <location filename="../sources/generalsettingwidget.cpp" line="390"/>
         <source>None</source>
         <translation>Žádné</translation>
     </message>
     <message>
-        <location filename="../generalsettingwidget.cpp" line="193"/>
+        <location filename="../sources/generalsettingwidget.cpp" line="458"/>
         <source>Edit Theme</source>
         <translation>Upravit motiv</translation>
     </message>
     <message>
-        <location filename="../generalsettingwidget.cpp" line="194"/>
+        <location filename="../sources/generalsettingwidget.cpp" line="459"/>
         <source>Theme Name:</source>
         <translation>Název motivu:</translation>
     </message>
     <message>
-        <location filename="../generalsettingwidget.cpp" line="194"/>
+        <location filename="../sources/generalsettingwidget.cpp" line="459"/>
         <source>Comments:</source>
         <translation>Poznámky:</translation>
     </message>
     <message>
-        <location filename="../generalsettingwidget.cpp" line="195"/>
+        <location filename="../sources/generalsettingwidget.cpp" line="65"/>
+        <location filename="../sources/generalsettingwidget.cpp" line="460"/>
         <source>Default</source>
         <translation>Výchozí</translation>
     </message>
     <message>
-        <location filename="../generalsettingwidget.cpp" line="195"/>
+        <location filename="../sources/generalsettingwidget.cpp" line="45"/>
+        <source>Application fonts (operator screen only)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/generalsettingwidget.cpp" line="52"/>
+        <source>Scales the whole operator interface and the Bible/song pane text. Shortcuts: Ctrl+= increase, Ctrl+- decrease, Ctrl+0 reset. Does not change the projected output.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/generalsettingwidget.cpp" line="55"/>
+        <source>Reset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/generalsettingwidget.cpp" line="58"/>
+        <source>System default</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/generalsettingwidget.cpp" line="61"/>
+        <source>Same as interface font</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/generalsettingwidget.cpp" line="67"/>
+        <source>Base size at 100 %; the interface size percentage is applied on top.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/generalsettingwidget.cpp" line="69"/>
+        <source>Interface size:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/generalsettingwidget.cpp" line="72"/>
+        <source>Interface font:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/generalsettingwidget.cpp" line="75"/>
+        <source>Bible/song text font:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/generalsettingwidget.cpp" line="78"/>
+        <source>Bible/song text size:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/generalsettingwidget.cpp" line="87"/>
+        <source>NDI unavailable</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/generalsettingwidget.cpp" line="146"/>
+        <source>On this platform the application follows the system Light/Dark appearance.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/generalsettingwidget.cpp" line="147"/>
+        <source>The custom DarkTheme.ini is only used on Windows builds.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/generalsettingwidget.cpp" line="155"/>
+        <source>When enabled, SoftProjector publishes slide output as an NDI source for receivers such as OBS.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/generalsettingwidget.cpp" line="161"/>
+        <source>NDI output is unavailable in this build because the NDI SDK was not detected during compilation.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/generalsettingwidget.cpp" line="460"/>
         <source>This theme will contain program default settings.</source>
         <translation>Tento motiv bude obsahovat výchozí nastavení programu.</translation>
+    </message>
+    <message>
+        <location filename="../sources/generalsettingwidget.cpp" line="502"/>
+        <source>The custom dark theme is only used on Windows builds. On this platform the application follows the system Light/Dark appearance.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>HelpDialog</name>
     <message>
-        <location filename="../helpdialog.ui" line="14"/>
+        <location filename="../ui/helpdialog.ui" line="14"/>
         <source>softProjector Help</source>
         <translation>Nápověda k softProjectoru</translation>
     </message>
@@ -2074,12 +2620,12 @@ p, li { white-space: pre-wrap; }
         <translation type="vanished">o:prázdný</translation>
     </message>
     <message>
-        <location filename="../helpdialog.ui" line="35"/>
+        <location filename="../ui/helpdialog.ui" line="35"/>
         <source>Close</source>
         <translation>Zavřít</translation>
     </message>
     <message>
-        <location filename="../helpdialog.ui" line="38"/>
+        <location filename="../ui/helpdialog.ui" line="38"/>
         <source>Ctrl+Q</source>
         <translation>Ctrl+Q</translation>
     </message>
@@ -2087,165 +2633,165 @@ p, li { white-space: pre-wrap; }
 <context>
     <name>ManageDataDialog</name>
     <message>
-        <location filename="../managedatadialog.ui" line="14"/>
+        <location filename="../ui/managedatadialog.ui" line="14"/>
         <source>Manage Database</source>
         <translation>Spravovat databázi</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.ui" line="61"/>
+        <location filename="../ui/managedatadialog.ui" line="61"/>
         <source>Bibles</source>
         <translation>Bible</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.ui" line="82"/>
-        <location filename="../managedatadialog.ui" line="180"/>
-        <location filename="../managedatadialog.ui" line="271"/>
+        <location filename="../ui/managedatadialog.ui" line="82"/>
+        <location filename="../ui/managedatadialog.ui" line="180"/>
+        <location filename="../ui/managedatadialog.ui" line="271"/>
         <source>Download
 &amp;&amp; Import...</source>
         <translation>Stažení
 a zavedení...</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.ui" line="90"/>
+        <location filename="../ui/managedatadialog.ui" line="90"/>
         <source>Import a new Bible into your database</source>
         <translation>Zavést novou Bibli do databáze</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.ui" line="93"/>
-        <location filename="../managedatadialog.ui" line="191"/>
-        <location filename="../managedatadialog.ui" line="282"/>
+        <location filename="../ui/managedatadialog.ui" line="93"/>
+        <location filename="../ui/managedatadialog.ui" line="191"/>
+        <location filename="../ui/managedatadialog.ui" line="282"/>
         <source>&amp;Import...</source>
         <translation>&amp;Zavést...</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.ui" line="96"/>
-        <location filename="../managedatadialog.ui" line="194"/>
-        <location filename="../managedatadialog.ui" line="285"/>
-        <location filename="../managedatadialog.ui" line="298"/>
+        <location filename="../ui/managedatadialog.ui" line="96"/>
+        <location filename="../ui/managedatadialog.ui" line="194"/>
+        <location filename="../ui/managedatadialog.ui" line="285"/>
+        <location filename="../ui/managedatadialog.ui" line="298"/>
         <source>Ctrl+I</source>
         <translation>Ctrl+I</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.ui" line="106"/>
+        <location filename="../ui/managedatadialog.ui" line="106"/>
         <source>Edit Bible title of currently selected Bible.</source>
         <translation>Upravit název Bible u nyní vybrané Bible.</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.ui" line="109"/>
-        <location filename="../managedatadialog.ui" line="204"/>
-        <location filename="../managedatadialog.ui" line="308"/>
+        <location filename="../ui/managedatadialog.ui" line="109"/>
+        <location filename="../ui/managedatadialog.ui" line="204"/>
+        <location filename="../ui/managedatadialog.ui" line="308"/>
         <source>&amp;Edit...</source>
         <translation>&amp;Upravit...</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.ui" line="112"/>
-        <location filename="../managedatadialog.ui" line="207"/>
-        <location filename="../managedatadialog.ui" line="311"/>
+        <location filename="../ui/managedatadialog.ui" line="112"/>
+        <location filename="../ui/managedatadialog.ui" line="207"/>
+        <location filename="../ui/managedatadialog.ui" line="311"/>
         <source>Ctrl+E</source>
         <translation>Ctrl+E</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.ui" line="119"/>
+        <location filename="../ui/managedatadialog.ui" line="119"/>
         <source>Export currently selected Bible to share with others.</source>
         <translation>Vyvést nyní vybranou Bibli ke sdílení s ostatními.</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.ui" line="122"/>
-        <location filename="../managedatadialog.ui" line="217"/>
-        <location filename="../managedatadialog.ui" line="321"/>
+        <location filename="../ui/managedatadialog.ui" line="122"/>
+        <location filename="../ui/managedatadialog.ui" line="217"/>
+        <location filename="../ui/managedatadialog.ui" line="321"/>
         <source>E&amp;xport...</source>
         <translation>V&amp;yvést...</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.ui" line="125"/>
-        <location filename="../managedatadialog.ui" line="220"/>
-        <location filename="../managedatadialog.ui" line="324"/>
-        <location filename="../managedatadialog.ui" line="337"/>
+        <location filename="../ui/managedatadialog.ui" line="125"/>
+        <location filename="../ui/managedatadialog.ui" line="220"/>
+        <location filename="../ui/managedatadialog.ui" line="324"/>
+        <location filename="../ui/managedatadialog.ui" line="337"/>
         <source>Ctrl+X</source>
         <translation>Ctrl+X</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.ui" line="132"/>
+        <location filename="../ui/managedatadialog.ui" line="132"/>
         <source>Delete a Bible that you will no longer want to use in this program.</source>
         <translation>Smazat Bibli, kterou už dále v tomto programu nechcete používat.</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.ui" line="135"/>
-        <location filename="../managedatadialog.ui" line="230"/>
-        <location filename="../managedatadialog.ui" line="347"/>
+        <location filename="../ui/managedatadialog.ui" line="135"/>
+        <location filename="../ui/managedatadialog.ui" line="230"/>
+        <location filename="../ui/managedatadialog.ui" line="347"/>
         <source>&amp;Delete...</source>
         <translation>S&amp;mazat...</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.ui" line="138"/>
-        <location filename="../managedatadialog.ui" line="233"/>
-        <location filename="../managedatadialog.ui" line="350"/>
+        <location filename="../ui/managedatadialog.ui" line="138"/>
+        <location filename="../ui/managedatadialog.ui" line="233"/>
+        <location filename="../ui/managedatadialog.ui" line="350"/>
         <source>Ctrl+D</source>
         <translation>Ctrl+D</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.ui" line="165"/>
+        <location filename="../ui/managedatadialog.ui" line="165"/>
         <source>Songbooks</source>
         <translation>Zpěvníky</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.ui" line="188"/>
-        <location filename="../managedatadialog.ui" line="279"/>
-        <location filename="../managedatadialog.ui" line="292"/>
+        <location filename="../ui/managedatadialog.ui" line="188"/>
+        <location filename="../ui/managedatadialog.ui" line="279"/>
+        <location filename="../ui/managedatadialog.ui" line="292"/>
         <source>Import a new Songbook into database.</source>
         <translation>Zavést nový zpěvník do databáze.</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.ui" line="201"/>
-        <location filename="../managedatadialog.ui" line="305"/>
+        <location filename="../ui/managedatadialog.ui" line="201"/>
+        <location filename="../ui/managedatadialog.ui" line="305"/>
         <source>Edit the title and information about the Songbook.</source>
         <translation>Upravit název a informace o zpěvníku.</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.ui" line="214"/>
-        <location filename="../managedatadialog.ui" line="318"/>
-        <location filename="../managedatadialog.ui" line="331"/>
+        <location filename="../ui/managedatadialog.ui" line="214"/>
+        <location filename="../ui/managedatadialog.ui" line="318"/>
+        <location filename="../ui/managedatadialog.ui" line="331"/>
         <source>Export currently selected Songbook to be able to share with others and for backup.</source>
         <translation>Vyvést nyní vybraný zpěvník ke sdílení s ostatními a kvůli záloze.</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.ui" line="227"/>
-        <location filename="../managedatadialog.ui" line="344"/>
+        <location filename="../ui/managedatadialog.ui" line="227"/>
+        <location filename="../ui/managedatadialog.ui" line="344"/>
         <source>Delete currently selected Songbook from database.</source>
         <translation>Smazat nyní vybraný zpěvník z databáze.</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.ui" line="256"/>
+        <location filename="../ui/managedatadialog.ui" line="256"/>
         <source>Themes</source>
         <translation>Motivy</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.ui" line="295"/>
+        <location filename="../ui/managedatadialog.ui" line="295"/>
         <source>&amp;New...</source>
         <translation>&amp;Nový...</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.ui" line="334"/>
+        <location filename="../ui/managedatadialog.ui" line="334"/>
         <source>Export All...</source>
         <translation>Vyvést vše...</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.ui" line="40"/>
+        <location filename="../ui/managedatadialog.ui" line="40"/>
         <source>Close Manage Database Dialog</source>
         <translation>Zavřít dialog “Spravovat databázi”</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.ui" line="43"/>
+        <location filename="../ui/managedatadialog.ui" line="43"/>
         <source>Close</source>
         <translation>Zavřít</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.ui" line="46"/>
+        <location filename="../ui/managedatadialog.ui" line="46"/>
         <source>Ctrl+Q</source>
         <translation>Ctrl+Q</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="216"/>
+        <location filename="../sources/managedatadialog.cpp" line="218"/>
         <source>Select a songbook to import</source>
         <translation>Vybrat zpěvník k zavedení</translation>
     </message>
@@ -2254,15 +2800,15 @@ a zavedení...</translation>
         <translation type="obsolete">Soubor se zpěvníkem pro softProjector</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="249"/>
-        <location filename="../managedatadialog.cpp" line="932"/>
+        <location filename="../sources/managedatadialog.cpp" line="251"/>
+        <location filename="../sources/managedatadialog.cpp" line="950"/>
         <source>Importing...</source>
         <translation>Zavádí se...</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="249"/>
-        <location filename="../managedatadialog.cpp" line="932"/>
-        <location filename="../managedatadialog.cpp" line="1046"/>
+        <location filename="../sources/managedatadialog.cpp" line="251"/>
+        <location filename="../sources/managedatadialog.cpp" line="950"/>
+        <location filename="../sources/managedatadialog.cpp" line="1064"/>
         <source>Cancel</source>
         <translation>Zrušit</translation>
     </message>
@@ -2275,7 +2821,7 @@ a zavedení...</translation>
         <translation type="obsolete">Zpěvník zavedený uživatelem</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="664"/>
+        <location filename="../sources/managedatadialog.cpp" line="682"/>
         <source>Too old SongBook file format</source>
         <translation>Příliš starý souborový formát zpěvníku</translation>
     </message>
@@ -2288,7 +2834,7 @@ která současnou verzí softProjectoru už není podporována.
 Můžete zkusit jeho zavedení s verzí 1.07, a potom jej vyvést a znovu zavést.</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="680"/>
+        <location filename="../sources/managedatadialog.cpp" line="698"/>
         <source>Save the songbook as:</source>
         <translation>Uložit zpěvník jako:</translation>
     </message>
@@ -2297,17 +2843,17 @@ Můžete zkusit jeho zavedení s verzí 1.07, a potom jej vyvést a znovu zavés
         <translation type="obsolete">Soubor se zpěvníkem pro softProjector (*.sps)</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="781"/>
+        <location filename="../sources/managedatadialog.cpp" line="799"/>
         <source>Export complete</source>
         <translation>Vyvedení dokončeno</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="782"/>
+        <location filename="../sources/managedatadialog.cpp" line="800"/>
         <source>The songbook &quot;</source>
         <translation>Zpěvník &quot;</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="782"/>
+        <location filename="../sources/managedatadialog.cpp" line="800"/>
         <source>&quot;
 Has been saved to:
      </source>
@@ -2316,29 +2862,28 @@ Uložen jako:
      </translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="794"/>
+        <location filename="../sources/managedatadialog.cpp" line="812"/>
         <source>Delete songbook?</source>
         <translation>Smazat zpěvník?</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="795"/>
-        <location filename="../managedatadialog.cpp" line="1131"/>
+        <location filename="../sources/managedatadialog.cpp" line="813"/>
+        <location filename="../sources/managedatadialog.cpp" line="1149"/>
         <source>Are you sure that you want to delete: </source>
         <translation>Jste si jistý, že chcete smazat: </translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="796"/>
         <source>This action will permanentrly delete this songbook</source>
-        <translation>Tímto krokem bude zpěvník neodvolatelně smazán</translation>
+        <translation type="vanished">Tímto krokem bude zpěvník neodvolatelně smazán</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="843"/>
+        <location filename="../sources/managedatadialog.cpp" line="861"/>
         <source>Select Bible file to import</source>
         <translation>Vybrat soubor s Biblí k zavedení</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="844"/>
-        <location filename="../managedatadialog.cpp" line="1034"/>
+        <location filename="../sources/managedatadialog.cpp" line="862"/>
+        <location filename="../sources/managedatadialog.cpp" line="1052"/>
         <source>SoftProjector Bible file </source>
         <translation>Soubor s Biblí pro softProjector </translation>
     </message>
@@ -2358,12 +2903,12 @@ SoftProjector, který používáte nyní, tento formát nepodporuje.
 Stáhněte si, prosím, Bible v posledním formátu a zaveďte je.</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="898"/>
+        <location filename="../sources/managedatadialog.cpp" line="916"/>
         <source>New Bible file format</source>
         <translation>Nový formát souboru s Biblí</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="890"/>
+        <location filename="../sources/managedatadialog.cpp" line="908"/>
         <source>The Bible format you are importing is of an new version.
 Your current SoftProjector does not support this format.
 Please upgrade SoftProjector to latest version.</source>
@@ -2372,12 +2917,23 @@ SoftProjector, který používáte nyní, tento formát nepodporuje.
 Povyšte, prosím, SoftProjector na poslední verzi.</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="217"/>
+        <location filename="../sources/managedatadialog.cpp" line="219"/>
         <source>SoftProjector songbook file </source>
         <translation>Soubor se zpěvníkem pro softProjector </translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="619"/>
+        <location filename="../sources/managedatadialog.cpp" line="350"/>
+        <source>Unable to open the SongBook file:
+%1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/managedatadialog.cpp" line="356"/>
+        <source>Unable to open file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/managedatadialog.cpp" line="637"/>
         <source>The SongBook file you are opening, is of a later release and 
 is not supported by current version of SoftProjector.
 You are trying to open SongBook version %1.
@@ -2388,13 +2944,13 @@ Pokoušíte se o otevření zpěvníku verze %1.
 Povyšte, prosím, na nejnovější verzi SoftProjectoru a zkuste to znovu.</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="628"/>
-        <location filename="../managedatadialog.cpp" line="643"/>
+        <location filename="../sources/managedatadialog.cpp" line="646"/>
+        <location filename="../sources/managedatadialog.cpp" line="661"/>
         <source>Unsupported SongBook version.</source>
         <translation>Nepodporovaná verze zpěvníku.</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="636"/>
+        <location filename="../sources/managedatadialog.cpp" line="654"/>
         <source>The SongBook file you are opening, is not supported 
 by current version of SoftProjector.
 </source>
@@ -2403,7 +2959,7 @@ verzí SoftProjectoru podporován.
 </translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="656"/>
+        <location filename="../sources/managedatadialog.cpp" line="674"/>
         <source>The SongBook file you are opening, is in very old format
 and is no longer supported by current version of SoftProjector.
 You may try to import it with version 1.07 and then export it, and import it again.</source>
@@ -2412,76 +2968,86 @@ který současnou verzí softProjectoru už není podporován.
 Můžete zkusit jeho zavedení s verzí 1.07, a potom jej vyvést a znovu zavést.</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="681"/>
+        <location filename="../sources/managedatadialog.cpp" line="699"/>
         <source>SoftProjector songbook file (*.sps)</source>
         <translation>Soubor se zpěvníkem pro softProjector (*.sps)</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="704"/>
-        <location filename="../managedatadialog.cpp" line="1547"/>
+        <location filename="../sources/managedatadialog.cpp" line="722"/>
+        <location filename="../sources/managedatadialog.cpp" line="1565"/>
         <source>An error has ocured when overwriting existing file.
 Please try again with different file name.</source>
         <translation>Při přepisování stávajícího souboru se vyskytla chyba.
 Zkuste to, prosím, znovu s jiným názvem souboru.</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="869"/>
+        <location filename="../sources/managedatadialog.cpp" line="814"/>
+        <source>This action will permanently delete this songbook</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/managedatadialog.cpp" line="887"/>
         <source>The Bible format you are importing is of an usupported file version.
 Your current SoftProjector version does not support this format.</source>
         <translation>Formát Bible, který zavádíte, je v nepodporované verzi.
 SoftProjector, který používáte nyní, tento formát nepodporuje.</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="876"/>
+        <location filename="../sources/managedatadialog.cpp" line="894"/>
         <source>Unsupported Bible file format</source>
         <translation>Nepodporovaný formát souboru s Biblí</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="1316"/>
-        <location filename="../managedatadialog.cpp" line="1490"/>
+        <location filename="../sources/managedatadialog.cpp" line="1150"/>
+        <source>This action will permanently delete this Bible</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/managedatadialog.cpp" line="1334"/>
+        <location filename="../sources/managedatadialog.cpp" line="1508"/>
         <source>Edit Theme</source>
         <translation>Upravit motiv</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="1317"/>
-        <location filename="../managedatadialog.cpp" line="1491"/>
+        <location filename="../sources/managedatadialog.cpp" line="1335"/>
+        <location filename="../sources/managedatadialog.cpp" line="1509"/>
         <source>Theme Name:</source>
         <translation>Název motivu:</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="1317"/>
-        <location filename="../managedatadialog.cpp" line="1491"/>
+        <location filename="../sources/managedatadialog.cpp" line="1335"/>
+        <location filename="../sources/managedatadialog.cpp" line="1509"/>
         <source>Comments:</source>
         <translation>Poznámky:</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="1318"/>
+        <location filename="../sources/managedatadialog.cpp" line="1336"/>
         <source>Default</source>
         <translation>Výchozí</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="1318"/>
+        <location filename="../sources/managedatadialog.cpp" line="1336"/>
         <source>This theme will contain program default settings.</source>
         <translation>Tento motiv bude obsahovat výchozí nastavení programu.</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="1337"/>
+        <location filename="../sources/managedatadialog.cpp" line="1355"/>
         <source>Select a Theme to import</source>
         <translation>Vybrat motiv k zavedení</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="1339"/>
-        <location filename="../managedatadialog.cpp" line="1517"/>
+        <location filename="../sources/managedatadialog.cpp" line="1357"/>
+        <location filename="../sources/managedatadialog.cpp" line="1535"/>
         <source>SoftProjector Theme file </source>
         <translation>Soubor se vzhledem pro softProjector </translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="1374"/>
+        <location filename="../sources/managedatadialog.cpp" line="1392"/>
         <source>Importing Themes...</source>
         <translation>Zavádí se témata vzhledu...</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="1443"/>
+        <location filename="../sources/managedatadialog.cpp" line="1461"/>
         <source>The Theme file you are opening, is of a later release and 
 is not supported by current version of SoftProjector.
 You are trying to open Theme version %1.
@@ -2492,13 +3058,13 @@ Pokoušíte se o otevření tématu vzhledu verze %1.
 Povyšte, prosím, na nejnovější verzi SoftProjectoru a zkuste to znovu.</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="1452"/>
-        <location filename="../managedatadialog.cpp" line="1467"/>
+        <location filename="../sources/managedatadialog.cpp" line="1470"/>
+        <location filename="../sources/managedatadialog.cpp" line="1485"/>
         <source>Unsupported Theme version.</source>
         <translation>Nepodporovaná verze tématu vzhledu.</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="1460"/>
+        <location filename="../sources/managedatadialog.cpp" line="1478"/>
         <source>The Theme file you are opening, is not supported 
 by current version of SoftProjector.
 </source>
@@ -2507,22 +3073,27 @@ verzí SoftProjectoru podporován.
 </translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="1529"/>
+        <location filename="../sources/managedatadialog.cpp" line="1547"/>
         <source>softProjector Theme file </source>
         <translation>Soubor s motivem pro softProjector </translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="1885"/>
+        <location filename="../sources/managedatadialog.cpp" line="1832"/>
+        <source>This action will permanently delete this theme</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/managedatadialog.cpp" line="1908"/>
         <source>Error opening module list.</source>
         <translation>Chyba při otevírání seznamu modulů.</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="1887"/>
+        <location filename="../sources/managedatadialog.cpp" line="1910"/>
         <source>Failed to open mod list</source>
         <translation>Nepodařilo se otevřít seznam modulů</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="1909"/>
+        <location filename="../sources/managedatadialog.cpp" line="1932"/>
         <source>
 Downloading: %1
 From: %2</source>
@@ -2531,78 +3102,77 @@ Stahuje se: %1
 Z: %2</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="1916"/>
+        <location filename="../sources/managedatadialog.cpp" line="1939"/>
         <source>Error opening save file %1 for download %2
 Error: %3</source>
         <translation>Chyba při otevírání uloženého souboru %1 pro stažení %2
 Chyba: %3</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="2003"/>
+        <location filename="../sources/managedatadialog.cpp" line="2026"/>
         <source>Error downloading module list.</source>
         <translation>Chyba při stahování seznamu modulů.</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="2020"/>
+        <location filename="../sources/managedatadialog.cpp" line="2043"/>
         <source>Bible Module Download</source>
         <translation>Stažení modulu Bible</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="2022"/>
+        <location filename="../sources/managedatadialog.cpp" line="2045"/>
         <source>Songbook Module Download</source>
         <translation>Stažení modulu zpěvníku</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="2024"/>
+        <location filename="../sources/managedatadialog.cpp" line="2047"/>
         <source>Theme Module Download</source>
         <translation>Stažení modulu motivu</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="2052"/>
+        <location filename="../sources/managedatadialog.cpp" line="2075"/>
         <source>Download Error: %1</source>
         <translation>Chyba při stahování: %1</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="2056"/>
+        <location filename="../sources/managedatadialog.cpp" line="2079"/>
         <source>Saved to: %1</source>
         <translation>Uloženo do: %1</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="2161"/>
+        <location filename="../sources/managedatadialog.cpp" line="2184"/>
         <source>
 Importing: %1</source>
         <translation>
 Zavádí se: %1</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="1515"/>
+        <location filename="../sources/managedatadialog.cpp" line="1533"/>
         <source>Export Theme as:</source>
         <translation>Vyvést motiv jako:</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="1528"/>
+        <location filename="../sources/managedatadialog.cpp" line="1546"/>
         <source>Export all theme as:</source>
         <translation>Vyvést všechny motivy jako:</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="1559"/>
+        <location filename="../sources/managedatadialog.cpp" line="1577"/>
         <source>Exporting Themes...</source>
         <translation>Vyvádí se témata vzhledu...</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="1807"/>
+        <location filename="../sources/managedatadialog.cpp" line="1830"/>
         <source>Delete Theme?</source>
         <translation>Smazat motiv?</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="1808"/>
+        <location filename="../sources/managedatadialog.cpp" line="1831"/>
         <source>Are you sure that you want to delete theme: </source>
         <translation>Jste si jistý, že chcete smazat motiv: </translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="1809"/>
         <source>This action will permanentrly delete this theme</source>
-        <translation>Tímto krokem bude motiv neodvolatelně smazán</translation>
+        <translation type="vanished">Tímto krokem bude motiv neodvolatelně smazán</translation>
     </message>
     <message>
         <source>All supported Bible files </source>
@@ -2617,29 +3187,29 @@ Zavádí se: %1</translation>
         <translation type="obsolete">Soubor s Biblí Unbound </translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="1032"/>
+        <location filename="../sources/managedatadialog.cpp" line="1050"/>
         <source>Save exported Bible as:</source>
         <translation>Uložit vyvedenou Bibli jako:</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="1046"/>
+        <location filename="../sources/managedatadialog.cpp" line="1064"/>
         <source>Exporting...</source>
         <translation>Vyvádí se...</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="1117"/>
+        <location filename="../sources/managedatadialog.cpp" line="1135"/>
         <source>Bible has been exported</source>
         <translation>Bibel byla vyvedena</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="1118"/>
+        <location filename="../sources/managedatadialog.cpp" line="1136"/>
         <source>Bible:
      </source>
         <translation>Bible:
      </translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="1118"/>
+        <location filename="../sources/managedatadialog.cpp" line="1136"/>
         <source>
 Has been saved to:
      </source>
@@ -2648,17 +3218,16 @@ Byla uložena jako:
      </translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="1130"/>
+        <location filename="../sources/managedatadialog.cpp" line="1148"/>
         <source>Delete Bible?</source>
         <translation>Smazat Bibli?</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="1132"/>
         <source>This action will permanentrly delete this Bible</source>
-        <translation>Tímto krokem bude Bible neodvolatelně smazána</translation>
+        <translation type="vanished">Tímto krokem bude Bible neodvolatelně smazána</translation>
     </message>
     <message>
-        <location filename="../managedatadialog.cpp" line="1183"/>
+        <location filename="../sources/managedatadialog.cpp" line="1201"/>
         <source>Edit Songbook</source>
         <translation>Upravit zpěvník</translation>
     </message>
@@ -2672,80 +3241,158 @@ Byla uložena jako:
     </message>
 </context>
 <context>
+    <name>MediaControl</name>
+    <message>
+        <location filename="../ui/mediacontrol.ui" line="20"/>
+        <source>Form</source>
+        <translation type="unfinished">Formulář</translation>
+    </message>
+</context>
+<context>
     <name>MediaWidget</name>
     <message>
-        <location filename="../mediawidget.ui" line="14"/>
+        <location filename="../ui/mediawidget.ui" line="14"/>
         <source>Form</source>
         <translation>Formulář</translation>
     </message>
     <message>
-        <location filename="../mediawidget.ui" line="27"/>
+        <location filename="../ui/mediawidget.ui" line="27"/>
         <source>- Media Library -</source>
         <translation>- Knihovna médií -</translation>
     </message>
     <message>
-        <location filename="../mediawidget.ui" line="59"/>
+        <location filename="../ui/mediawidget.ui" line="59"/>
         <source>Go Live (F5)</source>
         <translation>Ukázat (F5)</translation>
     </message>
     <message>
-        <location filename="../mediawidget.ui" line="66"/>
+        <location filename="../ui/mediawidget.ui" line="66"/>
         <source>F5</source>
         <translation>F5</translation>
     </message>
     <message>
-        <location filename="../mediawidget.ui" line="103"/>
         <source>Open</source>
-        <translation>Otevřít</translation>
+        <translation type="vanished">Otevřít</translation>
     </message>
     <message>
-        <location filename="../mediawidget.ui" line="117"/>
         <source>Aspect Ratio:</source>
-        <translation>Poměr stran:</translation>
+        <translation type="vanished">Poměr stran:</translation>
     </message>
     <message>
-        <location filename="../mediawidget.ui" line="125"/>
         <source>Auto</source>
-        <translation>Automaticky</translation>
+        <translation type="vanished">Automaticky</translation>
     </message>
     <message>
-        <location filename="../mediawidget.ui" line="130"/>
         <source>Scale</source>
-        <translation>Měřítko</translation>
+        <translation type="vanished">Měřítko</translation>
     </message>
     <message>
-        <location filename="../mediawidget.ui" line="135"/>
         <source>4/3</source>
-        <translation>4/3</translation>
+        <translation type="vanished">4/3</translation>
     </message>
     <message>
-        <location filename="../mediawidget.ui" line="140"/>
         <source>16/9</source>
-        <translation>16/9</translation>
+        <translation type="vanished">16/9</translation>
     </message>
     <message>
-        <location filename="../mediawidget.cpp" line="50"/>
-        <location filename="../mediawidget.cpp" line="412"/>
+        <location filename="../sources/mediawidget.cpp" line="118"/>
+        <location filename="../sources/mediawidget.cpp" line="553"/>
         <source>&lt;center&gt;No media&lt;/center&gt;</source>
         <translation>&lt;center&gt;Žádná multimédia&lt;/center&gt;</translation>
+    </message>
+    <message>
+        <location filename="../sources/mediawidget.cpp" line="179"/>
+        <source>File not found: %1
+Select it to locate the file.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/mediawidget.cpp" line="204"/>
+        <source>Media file not found</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/mediawidget.cpp" line="205"/>
+        <source>The file could not be found:
+%1
+
+Do you want to locate it?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/mediawidget.cpp" line="213"/>
+        <source>Locate %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/mediawidget.cpp" line="214"/>
+        <source>Media Files (%1)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/mediawidget.cpp" line="260"/>
+        <source>Media files relinked</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../sources/mediawidget.cpp" line="261"/>
+        <source>%n other missing file(s) were found in the same folder and relinked.</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../sources/mediawidget.cpp" line="278"/>
+        <source>Loading...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/mediawidget.cpp" line="283"/>
+        <source>Media Stalled</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/mediawidget.cpp" line="313"/>
+        <source>Possible Fail reasons:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/mediawidget.cpp" line="314"/>
+        <source> - Unsupported media format</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/mediawidget.cpp" line="315"/>
+        <source> - Media file no longer exists or invalid path to file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/mediawidget.cpp" line="324"/>
+        <source>ERROR Playing media file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/mediawidget.cpp" line="635"/>
+        <source>&lt;center&gt;Stopped&lt;/center&gt;</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>No Media</source>
         <translation type="vanished">Žádná multimédia</translation>
     </message>
     <message>
-        <location filename="../mediawidget.cpp" line="360"/>
         <source>Open Music/Video File</source>
-        <translation>Otevřít soubor s hudbou/obrazovým záznamem</translation>
+        <translation type="vanished">Otevřít soubor s hudbou/obrazovým záznamem</translation>
     </message>
     <message>
-        <location filename="../mediawidget.cpp" line="361"/>
-        <location filename="../mediawidget.cpp" line="385"/>
+        <location filename="../sources/mediawidget.cpp" line="525"/>
         <source>Media Files (%1);;Audio Files (%2);;Video Files (%3)</source>
         <translation>Multimediální soubory (%1);;Soubory se zvukem (%2);;Soubory s obrazovým záznamem (%3)</translation>
     </message>
     <message>
-        <location filename="../mediawidget.cpp" line="384"/>
+        <location filename="../sources/mediawidget.cpp" line="524"/>
         <source>Select Music/Video Files to Open</source>
         <translation>Vybrat soubory s hudbou/obrazovým záznamem k otevření</translation>
     </message>
@@ -2753,22 +3400,22 @@ Byla uložena jako:
 <context>
     <name>ModuleDownloadDialog</name>
     <message>
-        <location filename="../moduledownloaddialog.ui" line="14"/>
+        <location filename="../ui/moduledownloaddialog.ui" line="14"/>
         <source>Dialog</source>
         <translation>Dialog</translation>
     </message>
     <message>
-        <location filename="../moduledownloaddialog.ui" line="20"/>
+        <location filename="../ui/moduledownloaddialog.ui" line="20"/>
         <source>Select modules you wish to download and import.</source>
         <translation>Vyberte moduly, které chcete stáhnout a zavést.</translation>
     </message>
     <message>
-        <location filename="../moduledownloaddialog.ui" line="36"/>
+        <location filename="../ui/moduledownloaddialog.ui" line="36"/>
         <source>Select All</source>
         <translation>Vybrat vše</translation>
     </message>
     <message>
-        <location filename="../moduledownloaddialog.ui" line="43"/>
+        <location filename="../ui/moduledownloaddialog.ui" line="43"/>
         <source>Deselect All</source>
         <translation>Zrušit výběr všeho</translation>
     </message>
@@ -2776,22 +3423,22 @@ Byla uložena jako:
 <context>
     <name>ModuleProgressDialog</name>
     <message>
-        <location filename="../moduleprogressdialog.ui" line="14"/>
+        <location filename="../ui/moduleprogressdialog.ui" line="14"/>
         <source>Download / Import Progress Dialog</source>
         <translation>Dialog pro stahování/postup</translation>
     </message>
     <message>
-        <location filename="../moduleprogressdialog.ui" line="32"/>
+        <location filename="../ui/moduleprogressdialog.ui" line="32"/>
         <source>Current Progress:</source>
         <translation>Nynější postup:</translation>
     </message>
     <message>
-        <location filename="../moduleprogressdialog.ui" line="53"/>
+        <location filename="../ui/moduleprogressdialog.ui" line="53"/>
         <source>Total Progress:</source>
         <translation>Celkový postup:</translation>
     </message>
     <message>
-        <location filename="../moduleprogressdialog.ui" line="80"/>
+        <location filename="../ui/moduleprogressdialog.ui" line="80"/>
         <source>Close</source>
         <translation>Zavřít</translation>
     </message>
@@ -2803,7 +3450,7 @@ Byla uložena jako:
         <translation type="obsolete">Český</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1344"/>
+        <location filename="../sources/softprojector.cpp" line="2207"/>
         <source>English</source>
         <comment>Do not change</comment>
         <translation>Český</translation>
@@ -2816,36 +3463,54 @@ Byla uložena jako:
         <translation type="obsolete">Formulář</translation>
     </message>
     <message>
-        <location filename="../passivesettingwidget.ui" line="17"/>
-        <location filename="../passivesettingwidget.ui" line="192"/>
+        <location filename="../ui/passivesettingwidget.ui" line="17"/>
+        <location filename="../ui/passivesettingwidget.ui" line="246"/>
+        <location filename="../ui/passivesettingwidget.ui" line="481"/>
+        <location filename="../ui/passivesettingwidget.ui" line="718"/>
         <source>Use Passive Background Image</source>
         <translation>Použít nehybný obrázek pozadí</translation>
     </message>
     <message>
-        <location filename="../passivesettingwidget.ui" line="33"/>
-        <location filename="../passivesettingwidget.ui" line="208"/>
+        <location filename="../ui/passivesettingwidget.ui" line="33"/>
+        <location filename="../ui/passivesettingwidget.ui" line="262"/>
+        <location filename="../ui/passivesettingwidget.ui" line="493"/>
+        <location filename="../ui/passivesettingwidget.ui" line="730"/>
         <source>Browse...</source>
         <translation>Procházet...</translation>
     </message>
     <message>
-        <location filename="../passivesettingwidget.ui" line="134"/>
+        <location filename="../ui/passivesettingwidget.ui" line="188"/>
         <source>Use Separate Secondary Display Screen Settings</source>
         <translation>Použít nastavení pro samostatnou vedlejší zobrazovací obrazovku</translation>
     </message>
     <message>
-        <location filename="../passivesettingwidget.ui" line="236"/>
+        <location filename="../ui/passivesettingwidget.ui" line="420"/>
+        <source>Use Separate Tertiary Display Screen Settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/passivesettingwidget.ui" line="657"/>
+        <source>Use Separate Quaternary Display Screen Settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/passivesettingwidget.ui" line="758"/>
         <source>Reset All To Default</source>
         <translation>Nastavit vše znovu na výchozí</translation>
     </message>
     <message>
-        <location filename="../passivesettingwidget.cpp" line="86"/>
-        <location filename="../passivesettingwidget.cpp" line="109"/>
+        <location filename="../sources/passivesettingwidget.cpp" line="123"/>
+        <location filename="../sources/passivesettingwidget.cpp" line="153"/>
+        <location filename="../sources/passivesettingwidget.cpp" line="168"/>
+        <location filename="../sources/passivesettingwidget.cpp" line="183"/>
         <source>Select a image for passive wallpaper</source>
         <translation>Vyberte obrázek pro nehybné pozadí</translation>
     </message>
     <message>
-        <location filename="../passivesettingwidget.cpp" line="87"/>
-        <location filename="../passivesettingwidget.cpp" line="110"/>
+        <location filename="../sources/passivesettingwidget.cpp" line="124"/>
+        <location filename="../sources/passivesettingwidget.cpp" line="154"/>
+        <location filename="../sources/passivesettingwidget.cpp" line="169"/>
+        <location filename="../sources/passivesettingwidget.cpp" line="184"/>
         <source>Images(%1)</source>
         <translation>Obrázky (%1)</translation>
     </message>
@@ -2861,89 +3526,93 @@ Byla uložena jako:
         <translation type="obsolete">Nastavení obrázků</translation>
     </message>
     <message>
-        <location filename="../picturesettingwidget.ui" line="17"/>
+        <location filename="../ui/picturesettingwidget.ui" line="17"/>
         <source>When Displaying Slideshows:</source>
         <translation>Při zobrazení promítání snímků:</translation>
     </message>
     <message>
-        <location filename="../picturesettingwidget.ui" line="26"/>
+        <location filename="../ui/picturesettingwidget.ui" line="26"/>
         <source>Expand Small Images</source>
         <translation>Roztáhnout malé obrázky</translation>
     </message>
     <message>
-        <location filename="../picturesettingwidget.ui" line="57"/>
+        <location filename="../ui/picturesettingwidget.ui" line="57"/>
         <source>Fit Images To Screen</source>
         <translation>Přizpůsobit obrázky obrazovce</translation>
     </message>
     <message>
-        <location filename="../picturesettingwidget.ui" line="88"/>
+        <location filename="../ui/picturesettingwidget.ui" line="88"/>
         <source>Fit Images To Screen By Expanding</source>
         <translation>Přizpůsobit obrázky obrazovce pomocí roztažení</translation>
     </message>
     <message>
-        <location filename="../picturesettingwidget.ui" line="117"/>
+        <location filename="../ui/picturesettingwidget.ui" line="117"/>
         <source>Resize Large Images on Import</source>
         <translation>Změnit velikost velkých obrázků při zavádění</translation>
     </message>
     <message>
-        <location filename="../picturesettingwidget.ui" line="126"/>
+        <location filename="../ui/picturesettingwidget.ui" line="126"/>
         <source>It is highly recommended to reduce large images on import. This will improve load, save and display time of slideshows.
 We recommend to resize images to display screen size.</source>
         <translation>Doporučuje se zmenšit velikost velkých obrázků při zavádění. Tím se zrychlí nahrávání, ukládání a zobrazování promítání snímků.
 Doporučuje se změna velikosti obrázků na velikost zobrazovací obrazovky.</translation>
     </message>
     <message>
-        <location filename="../picturesettingwidget.ui" line="139"/>
+        <location filename="../ui/picturesettingwidget.ui" line="139"/>
         <source>Bound Box:</source>
         <translation>Rozlišení:</translation>
     </message>
     <message>
-        <location filename="../picturesettingwidget.ui" line="147"/>
+        <location filename="../ui/picturesettingwidget.ui" line="147"/>
         <source>800 x 800</source>
         <translation>800 x 800</translation>
     </message>
     <message>
-        <location filename="../picturesettingwidget.ui" line="152"/>
+        <location filename="../ui/picturesettingwidget.ui" line="152"/>
         <source>1024 x 1024</source>
         <translation>1024 x 1024</translation>
     </message>
     <message>
-        <location filename="../picturesettingwidget.ui" line="157"/>
+        <location filename="../ui/picturesettingwidget.ui" line="157"/>
         <source>1280 x 1280</source>
         <translation>1280 x 1280</translation>
     </message>
     <message>
-        <location filename="../picturesettingwidget.ui" line="162"/>
+        <location filename="../ui/picturesettingwidget.ui" line="162"/>
         <source>1366 x 1366</source>
         <translation>1366 x 1366</translation>
     </message>
     <message>
-        <location filename="../picturesettingwidget.ui" line="167"/>
+        <location filename="../ui/picturesettingwidget.ui" line="167"/>
         <source>1440 x 1440</source>
         <translation>1440 x 1440</translation>
     </message>
     <message>
-        <location filename="../picturesettingwidget.ui" line="172"/>
+        <location filename="../ui/picturesettingwidget.ui" line="172"/>
         <source>1600 x 1600</source>
         <translation>1600 x 1600</translation>
     </message>
     <message>
-        <location filename="../picturesettingwidget.ui" line="177"/>
+        <location filename="../ui/picturesettingwidget.ui" line="177"/>
         <source>1920 x 1920</source>
         <translation>1920 x 1920</translation>
     </message>
     <message>
-        <location filename="../picturesettingwidget.ui" line="182"/>
+        <location filename="../ui/picturesettingwidget.ui" line="182"/>
         <source>Custom</source>
         <translation>Vlastní</translation>
     </message>
     <message>
-        <location filename="../picturesettingwidget.cpp" line="130"/>
         <source>Inalid Numeric Value</source>
-        <translation>Neplatná číselná hodnota</translation>
+        <translation type="vanished">Neplatná číselná hodnota</translation>
     </message>
     <message>
-        <location filename="../picturesettingwidget.cpp" line="131"/>
+        <location filename="../sources/picturesettingwidget.cpp" line="130"/>
+        <source>Invalid Numeric Value</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/picturesettingwidget.cpp" line="131"/>
         <source>Entered &apos;%1&apos; custom width is not numeric. </source>
         <translation>Zadaná vlastní šířka &apos;%1&apos; není číselná. </translation>
     </message>
@@ -2951,48 +3620,48 @@ Doporučuje se změna velikosti obrázků na velikost zobrazovací obrazovky.</t
 <context>
     <name>PictureWidget</name>
     <message>
-        <location filename="../picturewidget.ui" line="14"/>
+        <location filename="../ui/picturewidget.ui" line="14"/>
         <source>Form</source>
         <translation>Formulář</translation>
     </message>
     <message>
-        <location filename="../picturewidget.ui" line="27"/>
+        <location filename="../ui/picturewidget.ui" line="27"/>
         <source>Slide Shows:</source>
         <translation>Promítání snímků:</translation>
     </message>
     <message>
-        <location filename="../picturewidget.ui" line="84"/>
+        <location filename="../ui/picturewidget.ui" line="84"/>
         <source>Go Live (F5)</source>
         <translation>Ukázat (F5)</translation>
     </message>
     <message>
-        <location filename="../picturewidget.ui" line="91"/>
+        <location filename="../ui/picturewidget.ui" line="91"/>
         <source>F5</source>
         <translation>F5</translation>
     </message>
     <message>
-        <location filename="../picturewidget.ui" line="124"/>
-        <location filename="../picturewidget.cpp" line="178"/>
+        <location filename="../ui/picturewidget.ui" line="124"/>
+        <location filename="../sources/picturewidget.cpp" line="178"/>
         <source>Picture Preview</source>
         <translation>Náhled na obrázek</translation>
     </message>
     <message>
-        <location filename="../picturewidget.ui" line="134"/>
+        <location filename="../ui/picturewidget.ui" line="134"/>
         <source>Picture Information</source>
         <translation>Informace o obrázku</translation>
     </message>
     <message>
-        <location filename="../picturewidget.ui" line="157"/>
+        <location filename="../ui/picturewidget.ui" line="157"/>
         <source>Edit Preview Slide Show:</source>
         <translation>Upravit náhled na promítání snímků:</translation>
     </message>
     <message>
-        <location filename="../picturewidget.ui" line="187"/>
+        <location filename="../ui/picturewidget.ui" line="187"/>
         <source>Add </source>
         <translation>Přidat</translation>
     </message>
     <message>
-        <location filename="../picturewidget.ui" line="198"/>
+        <location filename="../ui/picturewidget.ui" line="198"/>
         <source>Remove</source>
         <translation>Odstranit</translation>
     </message>
@@ -3005,23 +3674,23 @@ Doporučuje se změna velikosti obrázků na velikost zobrazovací obrazovky.</t
         <translation type="obsolete">Odstranit obrázek</translation>
     </message>
     <message>
-        <location filename="../picturewidget.ui" line="209"/>
+        <location filename="../ui/picturewidget.ui" line="209"/>
         <source>Clear</source>
         <translation>Vyprázdnit</translation>
     </message>
     <message>
-        <location filename="../picturewidget.ui" line="257"/>
+        <location filename="../ui/picturewidget.ui" line="257"/>
         <source>Editing slide show here will not change anything in database. To have save changes, use &quot;New Slide Show&quot; or &quot;Edit Slide Show&quot;. </source>
         <translation>Upravením promítání snímků zde se v databázi nic nezmění. Pro uložení změn použijte Nové promítání snímků nebo Upravit promítání snímků. </translation>
     </message>
     <message>
-        <location filename="../picturewidget.cpp" line="81"/>
-        <location filename="../picturewidget.cpp" line="179"/>
+        <location filename="../sources/picturewidget.cpp" line="81"/>
+        <location filename="../sources/picturewidget.cpp" line="179"/>
         <source>Preview slide: </source>
         <translation>Náhled na snímek: </translation>
     </message>
     <message>
-        <location filename="../picturewidget.cpp" line="92"/>
+        <location filename="../sources/picturewidget.cpp" line="92"/>
         <source>Select Images to Open</source>
         <translation>Vybrat obrázky k otevření</translation>
     </message>
@@ -3030,22 +3699,22 @@ Doporučuje se změna velikosti obrázků na velikost zobrazovací obrazovky.</t
         <translation type="obsolete">Obrázky (*.png *.jpg *.jpeg)</translation>
     </message>
     <message>
-        <location filename="../picturewidget.cpp" line="93"/>
+        <location filename="../sources/picturewidget.cpp" line="93"/>
         <source>Images(%1)</source>
         <translation>Obrázky (%1)</translation>
     </message>
     <message>
-        <location filename="../picturewidget.cpp" line="99"/>
+        <location filename="../sources/picturewidget.cpp" line="99"/>
         <source>Adding files...</source>
         <translation>Přidávají se soubory...</translation>
     </message>
     <message>
-        <location filename="../picturewidget.cpp" line="99"/>
+        <location filename="../sources/picturewidget.cpp" line="99"/>
         <source>Cancel</source>
         <translation>Zrušit</translation>
     </message>
     <message>
-        <location filename="../picturewidget.cpp" line="245"/>
+        <location filename="../sources/picturewidget.cpp" line="245"/>
         <source>Slide Show: %1</source>
         <translation>Promítání snímků: %1</translation>
     </message>
@@ -3053,99 +3722,99 @@ Doporučuje se změna velikosti obrázků na velikost zobrazovací obrazovky.</t
 <context>
     <name>PrintPreviewDialog</name>
     <message>
-        <location filename="../printpreviewdialog.ui" line="14"/>
+        <location filename="../ui/printpreviewdialog.ui" line="14"/>
         <source>softProjector Print Dialog</source>
         <translation>Tisk dialog softProjectoru</translation>
     </message>
     <message>
-        <location filename="../printpreviewdialog.ui" line="26"/>
+        <location filename="../ui/printpreviewdialog.ui" line="26"/>
         <source>Margins:</source>
         <translation>Okraje:</translation>
     </message>
     <message>
-        <location filename="../printpreviewdialog.ui" line="33"/>
+        <location filename="../ui/printpreviewdialog.ui" line="33"/>
         <source>Left Margin</source>
         <translation>Levý okraj</translation>
     </message>
     <message>
-        <location filename="../printpreviewdialog.ui" line="36"/>
+        <location filename="../ui/printpreviewdialog.ui" line="36"/>
         <source>L:</source>
         <translation>L:</translation>
     </message>
     <message>
-        <location filename="../printpreviewdialog.ui" line="53"/>
+        <location filename="../ui/printpreviewdialog.ui" line="53"/>
         <source>Top Margin</source>
         <translation>Horní okraj</translation>
     </message>
     <message>
-        <location filename="../printpreviewdialog.ui" line="56"/>
+        <location filename="../ui/printpreviewdialog.ui" line="56"/>
         <source>T:</source>
         <translation>H:</translation>
     </message>
     <message>
-        <location filename="../printpreviewdialog.ui" line="70"/>
+        <location filename="../ui/printpreviewdialog.ui" line="70"/>
         <source>Right Margin</source>
         <translation>Pravý okraj</translation>
     </message>
     <message>
-        <location filename="../printpreviewdialog.ui" line="73"/>
+        <location filename="../ui/printpreviewdialog.ui" line="73"/>
         <source>R:</source>
         <translation>P:</translation>
     </message>
     <message>
-        <location filename="../printpreviewdialog.ui" line="87"/>
+        <location filename="../ui/printpreviewdialog.ui" line="87"/>
         <source>Bottom Margin</source>
         <translation>Dolní okraj</translation>
     </message>
     <message>
-        <location filename="../printpreviewdialog.ui" line="90"/>
+        <location filename="../ui/printpreviewdialog.ui" line="90"/>
         <source>B:</source>
         <translation>D:</translation>
     </message>
     <message>
-        <location filename="../printpreviewdialog.ui" line="105"/>
+        <location filename="../ui/printpreviewdialog.ui" line="105"/>
         <source>Inch</source>
         <translation>Palec</translation>
     </message>
     <message>
-        <location filename="../printpreviewdialog.ui" line="110"/>
+        <location filename="../ui/printpreviewdialog.ui" line="110"/>
         <source>Millimeter</source>
         <translation>Milimetr</translation>
     </message>
     <message>
-        <location filename="../printpreviewdialog.ui" line="115"/>
+        <location filename="../ui/printpreviewdialog.ui" line="115"/>
         <source>Pixel</source>
         <translation>Pixel</translation>
     </message>
     <message>
-        <location filename="../printpreviewdialog.ui" line="120"/>
+        <location filename="../ui/printpreviewdialog.ui" line="120"/>
         <source>Point</source>
         <translation>Bod</translation>
     </message>
     <message>
-        <location filename="../printpreviewdialog.ui" line="145"/>
+        <location filename="../ui/printpreviewdialog.ui" line="145"/>
         <source>Font:</source>
         <translation>Písmo:</translation>
     </message>
     <message>
-        <location filename="../printpreviewdialog.ui" line="171"/>
+        <location filename="../ui/printpreviewdialog.ui" line="171"/>
         <source>To PDF</source>
         <translation>Do PDF</translation>
     </message>
     <message>
-        <location filename="../printpreviewdialog.ui" line="178"/>
+        <location filename="../ui/printpreviewdialog.ui" line="178"/>
         <source>Print</source>
         <translation>Tisk</translation>
     </message>
     <message>
-        <location filename="../printpreviewdialog.cpp" line="72"/>
+        <location filename="../sources/printpreviewdialog.cpp" line="72"/>
         <source>Tune: %1
 </source>
         <translation>Vyladit: %1
 </translation>
     </message>
     <message>
-        <location filename="../printpreviewdialog.cpp" line="74"/>
+        <location filename="../sources/printpreviewdialog.cpp" line="74"/>
         <source>Words By: %1	Music By: %2
 
 </source>
@@ -3154,7 +3823,7 @@ Doporučuje se změna velikosti obrázků na velikost zobrazovací obrazovky.</t
 </translation>
     </message>
     <message>
-        <location filename="../printpreviewdialog.cpp" line="76"/>
+        <location filename="../sources/printpreviewdialog.cpp" line="76"/>
         <source>Words By: %1
 
 </source>
@@ -3163,7 +3832,7 @@ Doporučuje se změna velikosti obrázků na velikost zobrazovací obrazovky.</t
 </translation>
     </message>
     <message>
-        <location filename="../printpreviewdialog.cpp" line="78"/>
+        <location filename="../sources/printpreviewdialog.cpp" line="78"/>
         <source>Music By: %1
 
 </source>
@@ -3172,7 +3841,7 @@ Doporučuje se změna velikosti obrázků na velikost zobrazovací obrazovky.</t
 </translation>
     </message>
     <message>
-        <location filename="../printpreviewdialog.cpp" line="87"/>
+        <location filename="../sources/printpreviewdialog.cpp" line="87"/>
         <source>
 
 Notes:
@@ -3183,7 +3852,7 @@ Poznámky:
 %1</translation>
     </message>
     <message>
-        <location filename="../printpreviewdialog.cpp" line="133"/>
+        <location filename="../sources/printpreviewdialog.cpp" line="133"/>
         <source>Announcements: %1
 
 </source>
@@ -3191,12 +3860,12 @@ Poznámky:
 </translation>
     </message>
     <message>
-        <location filename="../printpreviewdialog.cpp" line="151"/>
+        <location filename="../sources/printpreviewdialog.cpp" line="151"/>
         <source>SoftProject Schedule: </source>
         <translation>Plán SoftProjectoru: </translation>
     </message>
     <message>
-        <location filename="../printpreviewdialog.cpp" line="171"/>
+        <location filename="../sources/printpreviewdialog.cpp" line="171"/>
         <source>Save PDF as</source>
         <translation>Uložit PDF jako</translation>
     </message>
@@ -3204,35 +3873,67 @@ Poznámky:
 <context>
     <name>ProjectorDisplayScreen</name>
     <message>
-        <location filename="../projectordisplayscreen.ui" line="14"/>
         <source>Form</source>
-        <translation type="unfinished">Formulář</translation>
+        <translation type="obsolete">Formulář</translation>
+    </message>
+    <message>
+        <location filename="../ui/projectordisplayscreen.ui" line="14"/>
+        <source>Display Screen</source>
+        <translation type="unfinished">Zobrazovací obrazovka</translation>
+    </message>
+</context>
+<context>
+    <name>QObject</name>
+    <message>
+        <location filename="../sources/softprojector.cpp" line="51"/>
+        <source>Display output preview</source>
+        <translation>Náhled výstupu</translation>
+    </message>
+    <message>
+        <location filename="../sources/ndislidesender.cpp" line="65"/>
+        <source>The NDI runtime library (%1) was not found. Install the NDI Runtime from %2 or place the library next to the application, then restart SoftProjector.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/ndislidesender.cpp" line="75"/>
+        <source>The NDI runtime library was found but could not be initialized (incompatible version?).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/ndislidesender.cpp" line="79"/>
+        <source>This CPU is not supported by the NDI runtime.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/ndislidesender.cpp" line="102"/>
+        <source>NDI output is unavailable because this build was compiled without the NDI SDK.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
     <name>SettingsDialog</name>
     <message>
-        <location filename="../settingsdialog.ui" line="14"/>
+        <location filename="../ui/settingsdialog.ui" line="14"/>
         <source>softProjector - Settings</source>
         <translation>Nastavení softProjectoru</translation>
     </message>
     <message>
-        <location filename="../settingsdialog.ui" line="52"/>
+        <location filename="../ui/settingsdialog.ui" line="52"/>
         <source>General</source>
         <translation>Obecné</translation>
     </message>
     <message>
-        <location filename="../settingsdialog.ui" line="61"/>
+        <location filename="../ui/settingsdialog.ui" line="61"/>
         <source>Passive</source>
         <translation>Nehybné pozadí</translation>
     </message>
     <message>
-        <location filename="../settingsdialog.ui" line="70"/>
+        <location filename="../ui/settingsdialog.ui" line="70"/>
         <source>Bible</source>
         <translation>Bible</translation>
     </message>
     <message>
-        <location filename="../settingsdialog.ui" line="88"/>
+        <location filename="../ui/settingsdialog.ui" line="88"/>
         <source>Picture</source>
         <translation>Obrázek</translation>
     </message>
@@ -3241,37 +3942,37 @@ Poznámky:
         <translation type="vanished">Multimédia</translation>
     </message>
     <message>
-        <location filename="../settingsdialog.ui" line="97"/>
+        <location filename="../ui/settingsdialog.ui" line="97"/>
         <source>Announcements</source>
         <translation>Oznámení</translation>
     </message>
     <message>
-        <location filename="../settingsdialog.ui" line="166"/>
+        <location filename="../ui/settingsdialog.ui" line="166"/>
         <source>General SoftProjector Settings</source>
         <translation>Obecná nastavení pro softProjector</translation>
     </message>
     <message>
-        <location filename="../settingsdialog.ui" line="223"/>
+        <location filename="../ui/settingsdialog.ui" line="223"/>
         <source>Passive Settings</source>
         <translation>Nastavení při nečinnosti</translation>
     </message>
     <message>
-        <location filename="../settingsdialog.ui" line="230"/>
+        <location filename="../ui/settingsdialog.ui" line="230"/>
         <source>This setting are displayed when nothing is to be projected.</source>
         <translation>Tato nastavení se zobrazují, když není co promítat.</translation>
     </message>
     <message>
-        <location filename="../settingsdialog.ui" line="287"/>
+        <location filename="../ui/settingsdialog.ui" line="287"/>
         <source>Bible Settings</source>
         <translation>Nastavení Bible</translation>
     </message>
     <message>
-        <location filename="../settingsdialog.ui" line="344"/>
+        <location filename="../ui/settingsdialog.ui" line="344"/>
         <source>Song Settings</source>
         <translation>Nastavení písně</translation>
     </message>
     <message>
-        <location filename="../settingsdialog.ui" line="401"/>
+        <location filename="../ui/settingsdialog.ui" line="401"/>
         <source>Picture Settings</source>
         <translation>Nastavení obrázku</translation>
     </message>
@@ -3280,7 +3981,7 @@ Poznámky:
         <translation type="vanished">Nastavení multimédií</translation>
     </message>
     <message>
-        <location filename="../settingsdialog.ui" line="455"/>
+        <location filename="../ui/settingsdialog.ui" line="455"/>
         <source>Announcement Settings</source>
         <translation>Nastavení oznámení</translation>
     </message>
@@ -3345,7 +4046,7 @@ Poznámky:
         <translation type="obsolete">Nečinné pozadí</translation>
     </message>
     <message>
-        <location filename="../settingsdialog.ui" line="79"/>
+        <location filename="../ui/settingsdialog.ui" line="79"/>
         <source>Songs</source>
         <translation>Písně</translation>
     </message>
@@ -3374,17 +4075,22 @@ Poznámky:
         <translation type="obsolete">Obrázky (*.png *.jpg *.jpeg)</translation>
     </message>
     <message>
-        <location filename="../settingsdialog.cpp" line="43"/>
+        <location filename="../sources/settingsdialog.cpp" line="45"/>
+        <source>AI Detection</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/settingsdialog.cpp" line="48"/>
         <source>OK</source>
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="../settingsdialog.cpp" line="44"/>
+        <location filename="../sources/settingsdialog.cpp" line="49"/>
         <source>Cancel</source>
         <translation>Zrušit</translation>
     </message>
     <message>
-        <location filename="../settingsdialog.cpp" line="45"/>
+        <location filename="../sources/settingsdialog.cpp" line="50"/>
         <source>Apply</source>
         <translation>Použít</translation>
     </message>
@@ -3392,53 +4098,53 @@ Poznámky:
 <context>
     <name>SlideShowEditor</name>
     <message>
-        <location filename="../slideshoweditor.ui" line="14"/>
+        <location filename="../ui/slideshoweditor.ui" line="14"/>
         <source>Slide Show Editor</source>
         <translation>Editor promítání snímků</translation>
     </message>
     <message>
-        <location filename="../slideshoweditor.ui" line="29"/>
+        <location filename="../ui/slideshoweditor.ui" line="29"/>
         <source>Slide Show Title:</source>
         <translation>Název promítání snímků:</translation>
     </message>
     <message>
-        <location filename="../slideshoweditor.ui" line="39"/>
+        <location filename="../ui/slideshoweditor.ui" line="39"/>
         <source>Slide Show Info:</source>
         <translation>Informace o promítání snímků:</translation>
     </message>
     <message>
-        <location filename="../slideshoweditor.ui" line="79"/>
+        <location filename="../ui/slideshoweditor.ui" line="79"/>
         <source>Add Pictures</source>
         <translation>Přidat obrázky</translation>
     </message>
     <message>
-        <location filename="../slideshoweditor.ui" line="90"/>
+        <location filename="../ui/slideshoweditor.ui" line="90"/>
         <source>Remove Picture</source>
         <translation>Odstranit obrázek</translation>
     </message>
     <message>
-        <location filename="../slideshoweditor.ui" line="156"/>
+        <location filename="../ui/slideshoweditor.ui" line="156"/>
         <source>Picture Preview</source>
         <translation>Náhled na obrázek</translation>
     </message>
     <message>
-        <location filename="../slideshoweditor.ui" line="166"/>
+        <location filename="../ui/slideshoweditor.ui" line="166"/>
         <source>Picture Information</source>
         <translation>Informace o obrázku</translation>
     </message>
     <message>
-        <location filename="../slideshoweditor.ui" line="204"/>
+        <location filename="../ui/slideshoweditor.ui" line="204"/>
         <source>Save</source>
         <translation>Uložit</translation>
     </message>
     <message>
-        <location filename="../slideshoweditor.ui" line="211"/>
-        <location filename="../slideshoweditor.cpp" line="83"/>
+        <location filename="../ui/slideshoweditor.ui" line="211"/>
+        <location filename="../sources/slideshoweditor.cpp" line="83"/>
         <source>Cancel</source>
         <translation>Zrušit</translation>
     </message>
     <message>
-        <location filename="../slideshoweditor.cpp" line="77"/>
+        <location filename="../sources/slideshoweditor.cpp" line="77"/>
         <source>Select Images to Open</source>
         <translation>Vybrat obrázky k otevření</translation>
     </message>
@@ -3447,34 +4153,34 @@ Poznámky:
         <translation type="obsolete">Obrázky (*.png *.jpg *.jpeg)</translation>
     </message>
     <message>
-        <location filename="../slideshoweditor.cpp" line="78"/>
+        <location filename="../sources/slideshoweditor.cpp" line="78"/>
         <source>Images(%1)</source>
         <translation>Obrázky (%1)</translation>
     </message>
     <message>
-        <location filename="../slideshoweditor.cpp" line="83"/>
+        <location filename="../sources/slideshoweditor.cpp" line="83"/>
         <source>Adding files...</source>
         <translation>Přidávají se soubory...</translation>
     </message>
     <message>
-        <location filename="../slideshoweditor.cpp" line="191"/>
+        <location filename="../sources/slideshoweditor.cpp" line="191"/>
         <source>Slide show title cannot be left empty.
 Please enter a title.</source>
         <translation>Název promítání obrázků nemůže zůstat nevyplněn.
 Zadejte, prosím, název promítání obrázků.</translation>
     </message>
     <message>
-        <location filename="../slideshoweditor.cpp" line="192"/>
+        <location filename="../sources/slideshoweditor.cpp" line="192"/>
         <source>Slide show title is missing</source>
         <translation>Název promítání obrázků chybí</translation>
     </message>
     <message>
-        <location filename="../slideshoweditor.cpp" line="200"/>
+        <location filename="../sources/slideshoweditor.cpp" line="200"/>
         <source>Saving Slide Show</source>
         <translation>Ukládá se promítání snímků</translation>
     </message>
     <message>
-        <location filename="../slideshoweditor.cpp" line="214"/>
+        <location filename="../sources/slideshoweditor.cpp" line="214"/>
         <source>Preview slide: %1</source>
         <translation>Náhled na snímek: %1</translation>
     </message>
@@ -3487,30 +4193,31 @@ Zadejte, prosím, název promítání obrázků.</translation>
         <translation type="obsolete">Tento program je zdarma a jeho kód je otevřen. Pokud můžete a chcete pomoci při zlepšování tohoto programu, navštivte, prosím, stránky na adrese sourceforge.net/projects/softprojector/</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="74"/>
-        <location filename="../softprojector.cpp" line="1383"/>
+        <location filename="../sources/softprojector.cpp" line="368"/>
+        <location filename="../sources/softprojector.cpp" line="2309"/>
         <source>Bible (F6)</source>
         <translation>Bible (F6)</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="75"/>
-        <location filename="../softprojector.cpp" line="1384"/>
+        <location filename="../sources/softprojector.cpp" line="369"/>
+        <location filename="../sources/softprojector.cpp" line="2310"/>
         <source>Songs (F7)</source>
         <translation>Písně (F7)</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="76"/>
-        <location filename="../softprojector.cpp" line="1385"/>
+        <location filename="../sources/softprojector.cpp" line="370"/>
+        <location filename="../sources/softprojector.cpp" line="2311"/>
         <source>Pictures</source>
         <translation>Obrázky</translation>
     </message>
     <message>
+        <location filename="../sources/softprojector.cpp" line="371"/>
         <source>Media</source>
-        <translation type="vanished">Média</translation>
+        <translation>Média</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="78"/>
-        <location filename="../softprojector.cpp" line="1387"/>
+        <location filename="../sources/softprojector.cpp" line="372"/>
+        <location filename="../sources/softprojector.cpp" line="2313"/>
         <source>Announcements (F8)</source>
         <translation>Oznámení (F8)</translation>
     </message>
@@ -3541,108 +4248,132 @@ Zadejte, prosím, název promítání obrázků.</translation>
         <translation type="obsolete">Hudba od: %1</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1050"/>
+        <location filename="../sources/softprojector.cpp" line="1910"/>
         <source>Cannot start new edit</source>
         <translation>Nelze začít novou úpravu</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1030"/>
-        <location filename="../softprojector.cpp" line="1051"/>
-        <location filename="../softprojector.cpp" line="1082"/>
+        <location filename="../sources/softprojector.cpp" line="1890"/>
+        <location filename="../sources/softprojector.cpp" line="1911"/>
+        <location filename="../sources/softprojector.cpp" line="1942"/>
         <source>Another song is already been edited.</source>
         <oldsource>Another song is already beeb edited.</oldsource>
         <translation>Již je upravována jiná píseň.</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="393"/>
+        <location filename="../sources/softprojector.cpp" line="293"/>
+        <source>Turn Display Screen On/Off (Shift+D)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/softprojector.cpp" line="296"/>
+        <source>Turn Display Screen On/Off (Ctrl+F1)</source>
+        <translation type="unfinished">Zapnout/Vypnout zobrazení obrazovky (Ctrl+F1)</translation>
+    </message>
+    <message>
+        <location filename="../sources/softprojector.cpp" line="445"/>
+        <location filename="../sources/softprojector.cpp" line="446"/>
+        <source>Clear AI Detection List</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/softprojector.cpp" line="964"/>
         <source>Schedule not saved</source>
         <translation>Rozvrh neuložen</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="394"/>
+        <location filename="../sources/softprojector.cpp" line="965"/>
         <source>Do you want to save current schedule?</source>
         <translation>Chcete uložit nynější rozvrh?</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="793"/>
+        <location filename="../sources/softprojector.cpp" line="1079"/>
+        <source>Notes:</source>
+        <comment>Notes to songs</comment>
+        <translation type="unfinished">Bere na vědomí:</translation>
+    </message>
+    <message>
+        <location filename="../sources/softprojector.cpp" line="1671"/>
         <source>&amp;Clear Bible History List</source>
         <translation>&amp;Smazat seznam s historií Bible</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="801"/>
+        <location filename="../sources/softprojector.cpp" line="1679"/>
         <source>&amp;New Song...</source>
         <translation>&amp;Nová píseň...</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="802"/>
+        <location filename="../sources/softprojector.cpp" line="1680"/>
         <source>&amp;Edit Song...</source>
         <translation>&amp;Upravit píseň...</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="803"/>
+        <location filename="../sources/softprojector.cpp" line="1681"/>
         <source>&amp;Copy Song...</source>
         <translation>&amp;Kopírovat píseň...</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="804"/>
+        <location filename="../sources/softprojector.cpp" line="1682"/>
         <source>&amp;Delete Song</source>
         <translation>&amp;Smazat píseň</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="812"/>
+        <location filename="../sources/softprojector.cpp" line="1690"/>
         <source>&amp;New Slide Show...</source>
         <translation>&amp;Nové promítání snímků...</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="813"/>
+        <location filename="../sources/softprojector.cpp" line="1691"/>
         <source>&amp;Edit Slide Show...</source>
         <translation>&amp;Upravit promítání snímků...</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="815"/>
+        <location filename="../sources/softprojector.cpp" line="1693"/>
         <source>&amp;Delete Slide Show</source>
         <translation>&amp;Smazat promítání snímků</translation>
     </message>
     <message>
+        <location filename="../sources/softprojector.cpp" line="1701"/>
         <source>&amp;Add Media Files...</source>
-        <translation type="vanished">&amp;Přidat multimediální soubory...</translation>
+        <translation>&amp;Přidat multimediální soubory...</translation>
     </message>
     <message>
+        <location filename="../sources/softprojector.cpp" line="1704"/>
         <source>&amp;Remove Media Files</source>
-        <translation type="vanished">&amp;Odstranit multimediální soubory</translation>
+        <translation>&amp;Odstranit multimediální soubory</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="834"/>
+        <location filename="../sources/softprojector.cpp" line="1712"/>
         <source>&amp;New Announcement...</source>
         <translation>&amp;Nové oznámení...</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="835"/>
+        <location filename="../sources/softprojector.cpp" line="1713"/>
         <source>&amp;Edit Announcement...</source>
         <translation>&amp;Upravit oznámení...</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="836"/>
+        <location filename="../sources/softprojector.cpp" line="1714"/>
         <source>&amp;Copy Announcement...</source>
         <translation>&amp;Kopírovat oznámení...</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="837"/>
+        <location filename="../sources/softprojector.cpp" line="1715"/>
         <source>&amp;Delete Announcement</source>
         <translation>&amp;Smazat oznámení</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1031"/>
-        <location filename="../softprojector.cpp" line="1052"/>
-        <location filename="../softprojector.cpp" line="1083"/>
+        <location filename="../sources/softprojector.cpp" line="1891"/>
+        <location filename="../sources/softprojector.cpp" line="1912"/>
+        <location filename="../sources/softprojector.cpp" line="1943"/>
         <source>Please save and/or close current edited song before edited a different song.</source>
         <translation>Uložte, prosím, a/nebo zavřete nyní upravovanou píseň, předtím než začnete upravovat jinou píseň.</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1066"/>
-        <location filename="../softprojector.cpp" line="1097"/>
-        <location filename="../softprojector.cpp" line="1136"/>
-        <location filename="../softprojector.cpp" line="1449"/>
+        <location filename="../sources/softprojector.cpp" line="1926"/>
+        <location filename="../sources/softprojector.cpp" line="1957"/>
+        <location filename="../sources/softprojector.cpp" line="1996"/>
+        <location filename="../sources/softprojector.cpp" line="2374"/>
         <source>No song selected</source>
         <translation>Nebyla vybrána žádná píseň</translation>
     </message>
@@ -3655,208 +4386,223 @@ Zadejte, prosím, název promítání obrázků.</translation>
         <translation type="obsolete">Vyberte, prosím, píseň pro úpravy.</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1029"/>
+        <location filename="../sources/softprojector.cpp" line="1889"/>
         <source>Cannot create a new song</source>
         <translation>Nelze vytvořit novou píseň</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1067"/>
+        <location filename="../sources/softprojector.cpp" line="1927"/>
         <source>No song has been selected to edit.</source>
         <translation>Nebyla vybrána žádná píseň pro úpravy.</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1068"/>
+        <location filename="../sources/softprojector.cpp" line="1928"/>
         <source>Please select a song to edit.</source>
         <translation>Vyberte, prosím, píseň pro úpravy.</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1081"/>
+        <location filename="../sources/softprojector.cpp" line="1941"/>
         <source>Cannot copy this song</source>
         <translation>Nelze kopírovat tento píseň</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1098"/>
+        <location filename="../sources/softprojector.cpp" line="1958"/>
         <source>No song has been selected to copy</source>
         <translation>Nebyla vybrána žádná píseň ke kopírování</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1099"/>
+        <location filename="../sources/softprojector.cpp" line="1959"/>
         <source>Please select a song to copy</source>
         <translation>Vyberte, prosím, píseň pro kopírování</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1137"/>
+        <location filename="../sources/softprojector.cpp" line="1997"/>
         <source>No song has been selected to delete</source>
         <translation>Nebyla vybrána žádná píseň ke smazání</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1138"/>
+        <location filename="../sources/softprojector.cpp" line="1998"/>
         <source>Please select a song to delete</source>
         <translation>Vyberte, prosím, píseň ke smazání</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1167"/>
-        <location filename="../softprojector.cpp" line="1205"/>
+        <location filename="../sources/softprojector.cpp" line="2027"/>
+        <location filename="../sources/softprojector.cpp" line="2066"/>
         <source>No slideshow selected</source>
         <translation>Nebylo vybráno žádné promítání snímků</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1168"/>
+        <location filename="../sources/softprojector.cpp" line="2028"/>
         <source>No slideshow has been selected to edit.</source>
         <translation>Nebylo vybráno žádné promítání snímků pro úpravy.</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1169"/>
+        <location filename="../sources/softprojector.cpp" line="2029"/>
         <source>Please select a slideshow to edit.</source>
         <translation>Vyberte, prosím, promítání snímků pro úpravy.</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1181"/>
+        <location filename="../sources/softprojector.cpp" line="2041"/>
         <source>Delete slideshow?</source>
         <translation>Smazat promítání snímků?</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1182"/>
+        <location filename="../sources/softprojector.cpp" line="2042"/>
         <source>Delete slideshow: &quot;</source>
         <translation>Smazat promítání snímků: &quot;</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1183"/>
+        <location filename="../sources/softprojector.cpp" line="2043"/>
         <source>This action will permanentrly delete this slideshow</source>
         <translation>Tímto krokem bude promítání snímků neodvolatelně smazáno</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1206"/>
+        <location filename="../sources/softprojector.cpp" line="2067"/>
         <source>No slideshow has been selected to delete.</source>
         <translation>Nebylo vybráno žádné promítání snímků ke smazání.</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1207"/>
+        <location filename="../sources/softprojector.cpp" line="2068"/>
         <source>Please select a slideshow to delete.</source>
         <translation>Vyberte, prosím, promítání snímků ke smazání.</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1225"/>
+        <location filename="../sources/softprojector.cpp" line="2086"/>
         <source>No media selected</source>
         <translation>Nebyla vybrána žádná multimédia</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1226"/>
+        <location filename="../sources/softprojector.cpp" line="2087"/>
         <source>No media item has been selected to delete.</source>
         <translation>Nebyla vybrána žádná multimédiální položka ke smazání.</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1227"/>
+        <location filename="../sources/softprojector.cpp" line="2088"/>
         <source>Please select a media item to delete.</source>
         <translation>Vyberte, prosím, multimédiální položku ke smazání.</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1245"/>
-        <location filename="../softprojector.cpp" line="1260"/>
-        <location filename="../softprojector.cpp" line="1298"/>
+        <location filename="../sources/softprojector.cpp" line="2106"/>
+        <location filename="../sources/softprojector.cpp" line="2121"/>
+        <location filename="../sources/softprojector.cpp" line="2160"/>
         <source>No Announcement Selected</source>
         <translation>Nebylo vybráno žádné oznámení</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1246"/>
+        <location filename="../sources/softprojector.cpp" line="2107"/>
         <source>No announcement has been selected to edit</source>
         <translation>Nebylo vybráno žádné oznámení pro úpravy</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1247"/>
+        <location filename="../sources/softprojector.cpp" line="2108"/>
         <source>Please select an announcement to edit</source>
         <translation>Vyberte, prosím, oznámení pro úpravy</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1261"/>
+        <location filename="../sources/softprojector.cpp" line="2122"/>
         <source>No announcement has been selected to copy</source>
         <translation>Nebylo vybráno žádné oznámení ke kopírování</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1262"/>
+        <location filename="../sources/softprojector.cpp" line="2123"/>
         <source>Please select an announcement to copy</source>
         <translation>Vyberte, prosím, oznámení ke kopírování</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1274"/>
+        <location filename="../sources/softprojector.cpp" line="2135"/>
         <source>Delete Announcement?</source>
         <translation>Smazat oznámení?</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1275"/>
+        <location filename="../sources/softprojector.cpp" line="2136"/>
         <source>Delete announcement: &quot;</source>
         <translation>Smazat oznámení: &quot;</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1276"/>
+        <location filename="../sources/softprojector.cpp" line="2137"/>
         <source>This action will permanentrly delete this announcement</source>
         <translation>Tímto krokem bude oznámení neodvolatelně smazáno</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1299"/>
+        <location filename="../sources/softprojector.cpp" line="2161"/>
         <source>No announcement has been selected to delete</source>
         <translation>Nebylo vybráno žádné oznámení ke smazání</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1300"/>
+        <location filename="../sources/softprojector.cpp" line="2162"/>
         <source>Please select an announcement to delete</source>
         <translation>Vyberte, prosím, oznámení ke smazání</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1450"/>
+        <location filename="../sources/softprojector.cpp" line="2236"/>
+        <source>Increase Font Size</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/softprojector.cpp" line="2237"/>
+        <source>Decrease Font Size</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/softprojector.cpp" line="2238"/>
+        <source>Reset Font Size</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../sources/softprojector.cpp" line="2375"/>
         <source>No song has been selected to be printed.</source>
         <translation>Nebyla vybrána žádná píseň k vytištění.</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1451"/>
+        <location filename="../sources/softprojector.cpp" line="2376"/>
         <source>Please select a song to be printed.</source>
         <translation>Vyberte, prosím, píseň pro tisk.</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1466"/>
+        <location filename="../sources/softprojector.cpp" line="2391"/>
         <source>No announcement selected</source>
         <translation>Nebylo vybráno žádné oznámení</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1467"/>
+        <location filename="../sources/softprojector.cpp" line="2392"/>
         <source>No announcement has been selected to be printed.</source>
         <translation>Nebylo vybráno žádné oznámení k vytištění.</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1468"/>
+        <location filename="../sources/softprojector.cpp" line="2393"/>
         <source>Please select a announcement to be printed.</source>
         <translation>Vyberte, prosím, oznámení pro tisk.</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1795"/>
-        <location filename="../softprojector.cpp" line="1832"/>
-        <location filename="../softprojector.cpp" line="1898"/>
+        <location filename="../sources/softprojector.cpp" line="2707"/>
+        <location filename="../sources/softprojector.cpp" line="2744"/>
+        <location filename="../sources/softprojector.cpp" line="2810"/>
         <source>Save Schedule?</source>
         <translation>Uložit rozvrh?</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1796"/>
+        <location filename="../sources/softprojector.cpp" line="2708"/>
         <source>Do you want to save current schedule before creating a new schedule?</source>
         <translation>Chcete uložit nynější rozvrh před vytvořením nového rozvrhu?</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1833"/>
+        <location filename="../sources/softprojector.cpp" line="2745"/>
         <source>Do you want to save current schedule before opening a new schedule?</source>
         <translation>Chcete uložit nynější rozvrh před otevřením nového rozvrhu?</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1857"/>
+        <location filename="../sources/softprojector.cpp" line="2769"/>
         <source>Open SoftProjector schedule:</source>
         <translation>Otevřít rozvrh SoftProjectoru:</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1858"/>
-        <location filename="../softprojector.cpp" line="1880"/>
+        <location filename="../sources/softprojector.cpp" line="2770"/>
+        <location filename="../sources/softprojector.cpp" line="2792"/>
         <source>SoftProjector schedule file </source>
         <translation>Soubor s rozvrhem pro SoftProjector </translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1879"/>
+        <location filename="../sources/softprojector.cpp" line="2791"/>
         <source>Save SoftProjector schedule as:</source>
         <translation>Uložit rozvrh SoftProjectoru jako:</translation>
     </message>
@@ -3873,29 +4619,29 @@ Zadejte, prosím, název promítání obrázků.</translation>
         <translation type="obsolete">Uložit rozvrh softProjectoru jako:</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1899"/>
+        <location filename="../sources/softprojector.cpp" line="2811"/>
         <source>Do you want to save current schedule before closing it?</source>
         <translation>Chcete uložit nynější rozvrh před jeho zavřením?</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1935"/>
+        <location filename="../sources/softprojector.cpp" line="2847"/>
         <source>Saving schedule file...</source>
         <translation>Ukládá se soubor s rozvrhem...</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1944"/>
+        <location filename="../sources/softprojector.cpp" line="2856"/>
         <source>An error has ocured when overwriting existing file.
 Please try again with different file name.</source>
         <translation>Při přepisování stávajícího souboru se vyskytla chyba.
 Zkuste to, prosím, znovu s jiným názvem souboru.</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="2211"/>
+        <location filename="../sources/softprojector.cpp" line="3125"/>
         <source>Opening schedule file...</source>
         <translation>Otevírá se soubor s rozvrhem...</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="2284"/>
+        <location filename="../sources/softprojector.cpp" line="3198"/>
         <source>The schedule file you are trying to open is of uncompatible version.
 Compatible version: 2
 This schedule file version: </source>
@@ -3972,12 +4718,12 @@ Můžete zkusit povýšit svou verzi softProjectoru.</translation>
         <translation type="obsolete">Vyberte, prosím, píseň pro kopírování</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1111"/>
+        <location filename="../sources/softprojector.cpp" line="1971"/>
         <source>Delete song?</source>
         <translation>Smazat píseň?</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1112"/>
+        <location filename="../sources/softprojector.cpp" line="1972"/>
         <source>Delete song &quot;</source>
         <translation>Smazat píseň &quot;</translation>
     </message>
@@ -3994,7 +4740,7 @@ Můžete zkusit povýšit svou verzi softProjectoru.</translation>
         <translation type="obsolete">Sind Sie sich sicher, dass Sie ein Lied loschen mochten?</translation>
     </message>
     <message>
-        <location filename="../softprojector.cpp" line="1113"/>
+        <location filename="../sources/softprojector.cpp" line="1973"/>
         <source>This action will permanentrly delete this song</source>
         <translation>Tímto krokem bude tato píseň neodvolatelně smazána</translation>
     </message>
@@ -4002,7 +4748,7 @@ Můžete zkusit povýšit svou verzi softProjectoru.</translation>
 <context>
     <name>SoftProjectorClass</name>
     <message>
-        <location filename="../softprojector.ui" line="72"/>
+        <location filename="../ui/softprojector.ui" line="104"/>
         <source>Tab</source>
         <translation>Karta</translation>
     </message>
@@ -4015,7 +4761,7 @@ Můžete zkusit povýšit svou verzi softProjectoru.</translation>
         <translation type="obsolete">Skrýt (Esc)</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="652"/>
+        <location filename="../ui/softprojector.ui" line="692"/>
         <source>Esc</source>
         <translation>Esc</translation>
     </message>
@@ -4028,155 +4774,180 @@ Můžete zkusit povýšit svou verzi softProjectoru.</translation>
         <translation type="obsolete">Ukázat (F4)</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="637"/>
+        <location filename="../ui/softprojector.ui" line="677"/>
         <source>F4</source>
         <translation>F4</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="163"/>
+        <location filename="../ui/softprojector.ui" line="153"/>
         <source>Use Multi Verse</source>
         <translation>Použít více veršů</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="44"/>
+        <location filename="../ui/softprojector.ui" line="45"/>
         <source>Service Schedule:</source>
         <translation>Rozvrh služby:</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="160"/>
+        <location filename="../ui/softprojector.ui" line="77"/>
+        <source>AI Detection</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/softprojector.ui" line="150"/>
         <source>If selected, this will allow to select multiple verses at one time. Will need to press &quot;Show&quot; each time.</source>
         <translation>Je-li vybráno, umožní vám to vybrat více veršů najednou. Bude potřeba pokaždé stisknout Ukázat.</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="213"/>
+        <location filename="../ui/softprojector.ui" line="256"/>
         <source>&amp;File</source>
         <translation>&amp;Soubor</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="228"/>
+        <location filename="../ui/softprojector.ui" line="271"/>
         <source>&amp;Edit</source>
         <translation>Úp&amp;ravy</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="241"/>
-        <location filename="../softprojector.ui" line="405"/>
+        <location filename="../ui/softprojector.ui" line="284"/>
+        <location filename="../ui/softprojector.ui" line="445"/>
         <source>&amp;Help</source>
         <translation>&amp;Nápověda</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="250"/>
+        <location filename="../ui/softprojector.ui" line="293"/>
         <source>Select Language</source>
         <translation>Vybrat jazyk</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="253"/>
+        <location filename="../ui/softprojector.ui" line="296"/>
         <source>Language</source>
         <translation>Jazyk</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="265"/>
+        <location filename="../ui/softprojector.ui" line="308"/>
         <source>Schedule</source>
         <translation>Rozvrh</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="278"/>
+        <location filename="../ui/softprojector.ui" line="321"/>
         <source>Display Screen</source>
         <translation>Zobrazovací obrazovka</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="295"/>
+        <location filename="../ui/softprojector.ui" line="338"/>
         <source>File Tool Bar</source>
         <translation>Nástrojový pruh pro soubor</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="309"/>
+        <location filename="../ui/softprojector.ui" line="352"/>
         <source>Schedule Tool Bar</source>
         <translation>Nástrojový pruh pro rozvrh</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="320"/>
+        <location filename="../ui/softprojector.ui" line="363"/>
         <source>Edit Tool Bar</source>
         <translation>Nástrojový pruh pro úpravy</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="337"/>
+        <location filename="../ui/softprojector.ui" line="380"/>
         <source>Display Control Tool Bar</source>
         <translation>Nástrojový pruh pro ovládání zobrazení</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="393"/>
+        <location filename="../ui/softprojector.ui" line="433"/>
         <source>Import and export Bibles, songbooks and themes</source>
         <translation>Zavést a vyvést Bible, zpěvníky a motivy vzhledu</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="408"/>
+        <location filename="../ui/softprojector.ui" line="448"/>
         <source>Open Help</source>
         <translation>Otevřít nápovědu</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="429"/>
+        <location filename="../ui/softprojector.ui" line="469"/>
         <source>&amp;Open Schedule</source>
         <translation>&amp;Otevřít rozvrh</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="441"/>
+        <location filename="../ui/softprojector.ui" line="481"/>
         <source>&amp;Save Schedule</source>
         <translation>&amp;Uložit rozvrh</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="449"/>
+        <location filename="../ui/softprojector.ui" line="489"/>
         <source>Save Schedule &amp;As</source>
         <translation>Uložit rozvrh &amp;jako</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="452"/>
+        <location filename="../ui/softprojector.ui" line="492"/>
         <source>Save Schedule with different name</source>
         <translation>Uložit rozvrh pod jiným názvem</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="461"/>
+        <location filename="../ui/softprojector.ui" line="501"/>
         <source>&amp;New Schedule</source>
         <translation>&amp;Nový rozvrh</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="464"/>
+        <location filename="../ui/softprojector.ui" line="504"/>
         <source>Start new Schedule</source>
         <translation>Začít nový rozvrh</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="472"/>
-        <location filename="../softprojector.ui" line="475"/>
+        <location filename="../ui/softprojector.ui" line="512"/>
+        <location filename="../ui/softprojector.ui" line="515"/>
         <source>Close Schedule</source>
         <translation>Zavřít rozvrh</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="487"/>
+        <location filename="../ui/softprojector.ui" line="527"/>
         <source>Prints selected Bible chapter, selected song and selected announcement.</source>
         <translation>Vytiskne vybranou kapitolu Bible, vybranou píseň a vybrané oznámení.</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="495"/>
-        <location filename="../softprojector.ui" line="498"/>
+        <location filename="../ui/softprojector.ui" line="535"/>
+        <location filename="../ui/softprojector.ui" line="538"/>
         <source>Print Schedule</source>
         <translation>Vytisknout rozvrh</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="550"/>
+        <location filename="../ui/softprojector.ui" line="590"/>
         <source>Add to Schedule</source>
         <translation>Přidat do rozvrhu</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="553"/>
+        <location filename="../ui/softprojector.ui" line="593"/>
         <source>F2</source>
         <translation>F2</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="562"/>
+        <location filename="../ui/softprojector.ui" line="602"/>
         <source>Remove from Schedule</source>
         <translation>Odstranit z  rozvrhu</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="533"/>
+        <location filename="../ui/softprojector.ui" line="674"/>
+        <source>Display to the screen (F4)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/softprojector.ui" line="719"/>
+        <source>On / Off</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/softprojector.ui" line="722"/>
+        <source>Turn Display Screen On/Off (Shift+D)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/softprojector.ui" line="725"/>
+        <source>Shift+D</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/softprojector.ui" line="573"/>
         <source>Ctrl+Del</source>
         <translation></translation>
     </message>
@@ -4185,89 +4956,86 @@ Můžete zkusit povýšit svou verzi softProjectoru.</translation>
         <translation type="obsolete">F3</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="574"/>
+        <location filename="../ui/softprojector.ui" line="614"/>
         <source>Clear Schedule</source>
         <translation>Vyprázdnit rozvrh</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="583"/>
+        <location filename="../ui/softprojector.ui" line="623"/>
         <source>Move Item To Top</source>
         <translation>Posunout položku úplně nahoru</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="586"/>
+        <location filename="../ui/softprojector.ui" line="626"/>
         <source>Move Schedule item to top of the list</source>
         <translation>Posunout položku rozvrhu v seznamu úplně nahoru</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="595"/>
+        <location filename="../ui/softprojector.ui" line="635"/>
         <source>Move Item Up</source>
         <translation>Posunout položku nahoru</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="598"/>
+        <location filename="../ui/softprojector.ui" line="638"/>
         <source>Move Schedule item up</source>
         <translation>Posunout položku rozvrhu nahoru</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="607"/>
+        <location filename="../ui/softprojector.ui" line="647"/>
         <source>Mode Item Down</source>
         <translation>Posunout položku dolů</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="610"/>
+        <location filename="../ui/softprojector.ui" line="650"/>
         <source>Move Schedule item down</source>
         <translation>Posunout položku rozvrhu dolů</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="619"/>
+        <location filename="../ui/softprojector.ui" line="659"/>
         <source>Move Item To Bottom</source>
         <translation>Posunout položku úplně dolů</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="622"/>
+        <location filename="../ui/softprojector.ui" line="662"/>
         <source>Move Schedule item to bottom of the list</source>
         <translation>Posunout položku rozvrhu v seznamu úplně dolů</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="631"/>
+        <location filename="../ui/softprojector.ui" line="671"/>
         <source>Show</source>
         <translation>Ukázat</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="634"/>
         <source>Dsiplay to the screen (F4)</source>
-        <translation>Zobrazit na obrazovce (F4)</translation>
+        <translation type="vanished">Zobrazit na obrazovce (F4)</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="649"/>
+        <location filename="../ui/softprojector.ui" line="689"/>
         <source>Show Passive Screen (Stop displaying to the screen) (Esc)</source>
         <translation>Ukázat pasivní obrazovku (Zastavit zobrazení na obrazovce) (Esc)</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="661"/>
+        <location filename="../ui/softprojector.ui" line="701"/>
         <source>Clear</source>
         <translation>Smazat</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="664"/>
+        <location filename="../ui/softprojector.ui" line="704"/>
         <source>Clear Display Text (Shift+Esc)</source>
         <translation>Smazat promítaný text (Shift+Esc)</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="667"/>
+        <location filename="../ui/softprojector.ui" line="707"/>
         <source>Shift+Esc</source>
         <translation>Shift+Esc</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="679"/>
         <source>On / Off (Ctrl+F1)</source>
-        <translation>Zapnuto/Vypnuto (Ctrl+F1)</translation>
+        <translation type="vanished">Zapnuto/Vypnuto (Ctrl+F1)</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="682"/>
         <source>Turn Display Screen On/Off (Ctrl+F1)</source>
-        <translation>Zapnout/Vypnout zobrazení obrazovky (Ctrl+F1)</translation>
+        <translation type="vanished">Zapnout/Vypnout zobrazení obrazovky (Ctrl+F1)</translation>
     </message>
     <message>
         <source>Close</source>
@@ -4282,7 +5050,7 @@ Můžete zkusit povýšit svou verzi softProjectoru.</translation>
         <translation type="obsolete">Zobrazit na obrazovce</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="646"/>
+        <location filename="../ui/softprojector.ui" line="686"/>
         <source>Hide</source>
         <translation>Skrýt</translation>
     </message>
@@ -4295,7 +5063,7 @@ Můžete zkusit povýšit svou verzi softProjectoru.</translation>
         <translation type="obsolete">&amp;Nový projekt</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="484"/>
+        <location filename="../ui/softprojector.ui" line="524"/>
         <source>&amp;Print</source>
         <translation>&amp;Tisk</translation>
     </message>
@@ -4308,22 +5076,22 @@ Můžete zkusit povýšit svou verzi softProjectoru.</translation>
         <translation type="obsolete">Vytisknout projekt</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="501"/>
+        <location filename="../ui/softprojector.ui" line="541"/>
         <source>Ctrl+Shift+P</source>
         <translation>Ctrl+Shift+P</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="565"/>
+        <location filename="../ui/softprojector.ui" line="605"/>
         <source>Del</source>
         <translation>Delete</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="538"/>
+        <location filename="../ui/softprojector.ui" line="578"/>
         <source>Donate</source>
         <translation>Darovat</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="541"/>
+        <location filename="../ui/softprojector.ui" line="581"/>
         <source>Donate to softProjector development team</source>
         <translation>Dejte dar vývojářům softProjectoru</translation>
     </message>
@@ -4336,37 +5104,37 @@ Můžete zkusit povýšit svou verzi softProjectoru.</translation>
         <translation type="obsolete">Nástrojový pruh</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="351"/>
+        <location filename="../ui/softprojector.ui" line="391"/>
         <source>&amp;About</source>
         <translation>&amp;O programu</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="360"/>
+        <location filename="../ui/softprojector.ui" line="400"/>
         <source>&amp;Settings...</source>
         <translation>&amp;Nastavení...</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="363"/>
+        <location filename="../ui/softprojector.ui" line="403"/>
         <source>Open settings dialog</source>
         <translation>Otevřít dialog nastavení</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="366"/>
+        <location filename="../ui/softprojector.ui" line="406"/>
         <source>Ctrl+T</source>
         <translation>Ctrl+T</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="375"/>
+        <location filename="../ui/softprojector.ui" line="415"/>
         <source>E&amp;xit</source>
         <translation>&amp;Ukončit</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="378"/>
+        <location filename="../ui/softprojector.ui" line="418"/>
         <source>Exit SoftProjector</source>
         <translation>Ukončit softProjector</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="381"/>
+        <location filename="../ui/softprojector.ui" line="421"/>
         <source>Ctrl+Q</source>
         <translation>Ctrl+Q</translation>
     </message>
@@ -4375,7 +5143,7 @@ Můžete zkusit povýšit svou verzi softProjectoru.</translation>
         <translation type="obsolete">&amp;Upravit nynější píseň...</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="517"/>
+        <location filename="../ui/softprojector.ui" line="557"/>
         <source>Ctrl+E</source>
         <translation>Ctrl+E</translation>
     </message>
@@ -4384,12 +5152,12 @@ Můžete zkusit povýšit svou verzi softProjectoru.</translation>
         <translation type="obsolete">&amp;Nová píseň...</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="509"/>
+        <location filename="../ui/softprojector.ui" line="549"/>
         <source>Ctrl+N</source>
         <translation>Ctrl+N</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="390"/>
+        <location filename="../ui/softprojector.ui" line="430"/>
         <source>&amp;Manage Database...</source>
         <translation>&amp;Spravovat databázi...</translation>
     </message>
@@ -4398,7 +5166,7 @@ Můžete zkusit povýšit svou verzi softProjectoru.</translation>
         <translation type="obsolete">Zavést a vyvést sbírky písní a Biblí</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="396"/>
+        <location filename="../ui/softprojector.ui" line="436"/>
         <source>Ctrl+M</source>
         <translation>Ctrl+M</translation>
     </message>
@@ -4411,7 +5179,7 @@ Můžete zkusit povýšit svou verzi softProjectoru.</translation>
         <translation type="obsolete">Ctrl+D</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="411"/>
+        <location filename="../ui/softprojector.ui" line="451"/>
         <source>F1</source>
         <translation>F1</translation>
     </message>
@@ -4424,18 +5192,18 @@ Můžete zkusit povýšit svou verzi softProjectoru.</translation>
         <translation type="obsolete">Kopírovat nynější píseň do nového zpěvníku</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="525"/>
+        <location filename="../ui/softprojector.ui" line="565"/>
         <source>Ctrl+C</source>
         <translation>Ctrl+C</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="420"/>
+        <location filename="../ui/softprojector.ui" line="460"/>
         <source>Song Counter...</source>
         <oldsource>Song Counter</oldsource>
         <translation>Počítadlo písní...</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="258"/>
+        <location filename="../ui/softprojector.ui" line="301"/>
         <source>View</source>
         <translation>Pohled</translation>
     </message>
@@ -4444,7 +5212,7 @@ Můžete zkusit povýšit svou verzi softProjectoru.</translation>
         <translation type="obsolete">&amp;Otevřít projekt</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="432"/>
+        <location filename="../ui/softprojector.ui" line="472"/>
         <source>Ctrl+O</source>
         <translation>Ctrl+O</translation>
     </message>
@@ -4453,7 +5221,7 @@ Můžete zkusit povýšit svou verzi softProjectoru.</translation>
         <translation type="obsolete">&amp;Uložit projekt</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="444"/>
+        <location filename="../ui/softprojector.ui" line="484"/>
         <source>Ctrl+S</source>
         <translation>Ctrl+S</translation>
     </message>
@@ -4466,7 +5234,7 @@ Můžete zkusit povýšit svou verzi softProjectoru.</translation>
         <translation type="obsolete">Nový projekt</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="467"/>
+        <location filename="../ui/softprojector.ui" line="507"/>
         <source>Ctrl+Shift+N</source>
         <translation></translation>
     </message>
@@ -4475,7 +5243,7 @@ Můžete zkusit povýšit svou verzi softProjectoru.</translation>
         <translation type="obsolete">Zavřít projekt</translation>
     </message>
     <message>
-        <location filename="../softprojector.ui" line="490"/>
+        <location filename="../ui/softprojector.ui" line="530"/>
         <source>Ctrl+P</source>
         <translation>Ctrl+P</translation>
     </message>
@@ -4483,104 +5251,104 @@ Můžete zkusit povýšit svou verzi softProjectoru.</translation>
 <context>
     <name>SongCounter</name>
     <message>
-        <location filename="../songcounter.ui" line="14"/>
+        <location filename="../ui/songcounter.ui" line="14"/>
         <source>Song Counter</source>
         <translation>Počítadlo písní</translation>
     </message>
     <message>
-        <location filename="../songcounter.ui" line="48"/>
+        <location filename="../ui/songcounter.ui" line="48"/>
         <source>Reset Selected</source>
         <translation>Nastavit vybrané znovu</translation>
     </message>
     <message>
-        <location filename="../songcounter.ui" line="55"/>
+        <location filename="../ui/songcounter.ui" line="55"/>
         <source>Reset All</source>
         <translation>Nastavit znovu vše</translation>
     </message>
     <message>
-        <location filename="../songcounter.ui" line="75"/>
+        <location filename="../ui/songcounter.ui" line="75"/>
         <source>Close</source>
         <translation>Zavřít</translation>
     </message>
     <message>
-        <location filename="../songcounter.cpp" line="153"/>
-        <location filename="../songcounter.cpp" line="181"/>
+        <location filename="../sources/songcounter.cpp" line="153"/>
+        <location filename="../sources/songcounter.cpp" line="181"/>
         <source>January</source>
         <oldsource>January %1, %2</oldsource>
         <translation>ledna</translation>
     </message>
     <message>
-        <location filename="../songcounter.cpp" line="155"/>
-        <location filename="../songcounter.cpp" line="183"/>
+        <location filename="../sources/songcounter.cpp" line="155"/>
+        <location filename="../sources/songcounter.cpp" line="183"/>
         <source>February</source>
         <oldsource>February %1, %2</oldsource>
         <translation>února</translation>
     </message>
     <message>
-        <location filename="../songcounter.cpp" line="157"/>
-        <location filename="../songcounter.cpp" line="185"/>
+        <location filename="../sources/songcounter.cpp" line="157"/>
+        <location filename="../sources/songcounter.cpp" line="185"/>
         <source>March</source>
         <oldsource>March %1, %2</oldsource>
         <translation>března</translation>
     </message>
     <message>
-        <location filename="../songcounter.cpp" line="159"/>
-        <location filename="../songcounter.cpp" line="187"/>
+        <location filename="../sources/songcounter.cpp" line="159"/>
+        <location filename="../sources/songcounter.cpp" line="187"/>
         <source>April</source>
         <oldsource>April %1, %2</oldsource>
         <translation>dubna</translation>
     </message>
     <message>
-        <location filename="../songcounter.cpp" line="161"/>
-        <location filename="../songcounter.cpp" line="189"/>
+        <location filename="../sources/songcounter.cpp" line="161"/>
+        <location filename="../sources/songcounter.cpp" line="189"/>
         <source>May</source>
         <translation>května</translation>
     </message>
     <message>
-        <location filename="../songcounter.cpp" line="163"/>
-        <location filename="../songcounter.cpp" line="191"/>
+        <location filename="../sources/songcounter.cpp" line="163"/>
+        <location filename="../sources/songcounter.cpp" line="191"/>
         <source>June</source>
         <oldsource>June %1, %2</oldsource>
         <translation>června</translation>
     </message>
     <message>
-        <location filename="../songcounter.cpp" line="165"/>
-        <location filename="../songcounter.cpp" line="193"/>
+        <location filename="../sources/songcounter.cpp" line="165"/>
+        <location filename="../sources/songcounter.cpp" line="193"/>
         <source>July</source>
         <oldsource>July %1, %2</oldsource>
         <translation>července</translation>
     </message>
     <message>
-        <location filename="../songcounter.cpp" line="167"/>
-        <location filename="../songcounter.cpp" line="195"/>
+        <location filename="../sources/songcounter.cpp" line="167"/>
+        <location filename="../sources/songcounter.cpp" line="195"/>
         <source>August</source>
         <oldsource>August %1, %2</oldsource>
         <translation>srpna</translation>
     </message>
     <message>
-        <location filename="../songcounter.cpp" line="169"/>
-        <location filename="../songcounter.cpp" line="197"/>
+        <location filename="../sources/songcounter.cpp" line="169"/>
+        <location filename="../sources/songcounter.cpp" line="197"/>
         <source>September</source>
         <oldsource>September %1, %2</oldsource>
         <translation>září</translation>
     </message>
     <message>
-        <location filename="../songcounter.cpp" line="171"/>
-        <location filename="../songcounter.cpp" line="199"/>
+        <location filename="../sources/songcounter.cpp" line="171"/>
+        <location filename="../sources/songcounter.cpp" line="199"/>
         <source>October</source>
         <oldsource>October %1, %2</oldsource>
         <translation>října</translation>
     </message>
     <message>
-        <location filename="../songcounter.cpp" line="173"/>
-        <location filename="../songcounter.cpp" line="201"/>
+        <location filename="../sources/songcounter.cpp" line="173"/>
+        <location filename="../sources/songcounter.cpp" line="201"/>
         <source>November</source>
         <oldsource>November %1, %2</oldsource>
         <translation>listopadu</translation>
     </message>
     <message>
-        <location filename="../songcounter.cpp" line="175"/>
-        <location filename="../songcounter.cpp" line="203"/>
+        <location filename="../sources/songcounter.cpp" line="175"/>
+        <location filename="../sources/songcounter.cpp" line="203"/>
         <source>December</source>
         <oldsource>December %1, %2</oldsource>
         <translation>prosince</translation>
@@ -4593,27 +5361,27 @@ Můžete zkusit povýšit svou verzi softProjectoru.</translation>
         <translation type="obsolete">Název písně</translation>
     </message>
     <message>
-        <location filename="../songcounter.cpp" line="282"/>
+        <location filename="../sources/songcounter.cpp" line="282"/>
         <source>Number</source>
         <translation>Číslo</translation>
     </message>
     <message>
-        <location filename="../songcounter.cpp" line="284"/>
+        <location filename="../sources/songcounter.cpp" line="284"/>
         <source>Title</source>
         <translation>Název</translation>
     </message>
     <message>
-        <location filename="../songcounter.cpp" line="286"/>
+        <location filename="../sources/songcounter.cpp" line="286"/>
         <source>Count</source>
         <translation>Počet</translation>
     </message>
     <message>
-        <location filename="../songcounter.cpp" line="288"/>
+        <location filename="../sources/songcounter.cpp" line="288"/>
         <source>Date</source>
         <translation>Datum</translation>
     </message>
     <message>
-        <location filename="../songcounter.cpp" line="280"/>
+        <location filename="../sources/songcounter.cpp" line="280"/>
         <source>Songbook</source>
         <translation>Zpěvník</translation>
     </message>
@@ -4625,64 +5393,80 @@ Můžete zkusit povýšit svou verzi softProjectoru.</translation>
         <translation type="obsolete">Formulář</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="17"/>
-        <location filename="../songsettingwidget.ui" line="756"/>
+        <location filename="../ui/songsettingwidget.ui" line="17"/>
+        <location filename="../ui/songsettingwidget.ui" line="922"/>
+        <location filename="../ui/songsettingwidget.ui" line="2050"/>
+        <location filename="../ui/songsettingwidget.ui" line="3300"/>
         <source>Effects</source>
         <translation>Efekty</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="23"/>
-        <location filename="../songsettingwidget.ui" line="762"/>
+        <location filename="../ui/songsettingwidget.ui" line="23"/>
+        <location filename="../ui/songsettingwidget.ui" line="928"/>
         <source>If checked, when switching displayed text, fades the old text out and fades the new text in .</source>
         <translation>Je-li vybráno, při přepínání zobrazovaného textu starý text pozvolna mizí a nový text se zvolna objevuje.</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="26"/>
-        <location filename="../songsettingwidget.ui" line="765"/>
+        <location filename="../ui/songsettingwidget.ui" line="26"/>
+        <location filename="../ui/songsettingwidget.ui" line="931"/>
+        <location filename="../ui/songsettingwidget.ui" line="2068"/>
+        <location filename="../ui/songsettingwidget.ui" line="3318"/>
         <source>Use fading effects</source>
         <translation>Použít prolínací účinek</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="33"/>
-        <location filename="../songsettingwidget.ui" line="46"/>
-        <location filename="../songsettingwidget.ui" line="772"/>
-        <location filename="../songsettingwidget.ui" line="785"/>
+        <location filename="../ui/songsettingwidget.ui" line="33"/>
+        <location filename="../ui/songsettingwidget.ui" line="46"/>
+        <location filename="../ui/songsettingwidget.ui" line="938"/>
+        <location filename="../ui/songsettingwidget.ui" line="951"/>
         <source>Useful when using a wallpaper image. Displays a fancy shadow effect.</source>
         <translation>Užitečné, když používáte obrázek na pozadí. Zobrazuje zvláštní stínový účinek.</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="36"/>
-        <location filename="../songsettingwidget.ui" line="775"/>
+        <location filename="../ui/songsettingwidget.ui" line="36"/>
+        <location filename="../ui/songsettingwidget.ui" line="941"/>
+        <location filename="../ui/songsettingwidget.ui" line="2075"/>
+        <location filename="../ui/songsettingwidget.ui" line="3325"/>
         <source>Use shadow</source>
         <translation>Použít stín</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="49"/>
-        <location filename="../songsettingwidget.ui" line="788"/>
+        <location filename="../ui/songsettingwidget.ui" line="49"/>
+        <location filename="../ui/songsettingwidget.ui" line="954"/>
+        <location filename="../ui/songsettingwidget.ui" line="2085"/>
+        <location filename="../ui/songsettingwidget.ui" line="3335"/>
         <source>Use blurred shadow</source>
         <translation>Použít rozmazaný stín</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="59"/>
-        <location filename="../songsettingwidget.ui" line="835"/>
+        <location filename="../ui/songsettingwidget.ui" line="59"/>
+        <location filename="../ui/songsettingwidget.ui" line="1001"/>
+        <location filename="../ui/songsettingwidget.ui" line="2132"/>
+        <location filename="../ui/songsettingwidget.ui" line="3382"/>
         <source>Song Information</source>
         <translation>Informace o písni</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="67"/>
-        <location filename="../songsettingwidget.ui" line="843"/>
+        <location filename="../ui/songsettingwidget.ui" line="67"/>
+        <location filename="../ui/songsettingwidget.ui" line="1009"/>
+        <location filename="../ui/songsettingwidget.ui" line="2158"/>
+        <location filename="../ui/songsettingwidget.ui" line="3408"/>
         <source>Show Stanza Title</source>
         <translation>Ukázat název sloky</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="74"/>
-        <location filename="../songsettingwidget.ui" line="850"/>
+        <location filename="../ui/songsettingwidget.ui" line="74"/>
+        <location filename="../ui/songsettingwidget.ui" line="1016"/>
+        <location filename="../ui/songsettingwidget.ui" line="2165"/>
+        <location filename="../ui/songsettingwidget.ui" line="3415"/>
         <source>Show Song Key</source>
         <translation>Ukázat tóninu písně</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="81"/>
-        <location filename="../songsettingwidget.ui" line="857"/>
+        <location filename="../ui/songsettingwidget.ui" line="81"/>
+        <location filename="../ui/songsettingwidget.ui" line="1023"/>
+        <location filename="../ui/songsettingwidget.ui" line="2172"/>
+        <location filename="../ui/songsettingwidget.ui" line="3422"/>
         <source>Show Song Number</source>
         <translation>Ukázat číslo písně</translation>
     </message>
@@ -4691,8 +5475,10 @@ Můžete zkusit povýšit svou verzi softProjectoru.</translation>
         <translation type="obsolete">Zarovnat k:</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="185"/>
-        <location filename="../songsettingwidget.ui" line="998"/>
+        <location filename="../ui/songsettingwidget.ui" line="185"/>
+        <location filename="../ui/songsettingwidget.ui" line="1164"/>
+        <location filename="../ui/songsettingwidget.ui" line="2331"/>
+        <location filename="../ui/songsettingwidget.ui" line="3581"/>
         <source>Show Song Ending</source>
         <translation>Ukázat zakončení písně</translation>
     </message>
@@ -4705,20 +5491,26 @@ Můžete zkusit povýšit svou verzi softProjectoru.</translation>
         <translation type="obsolete">Toto ukáže Slova od a Hudba od jako zakončení písně</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="299"/>
-        <location filename="../songsettingwidget.ui" line="1112"/>
+        <location filename="../ui/songsettingwidget.ui" line="299"/>
+        <location filename="../ui/songsettingwidget.ui" line="1278"/>
+        <location filename="../ui/songsettingwidget.ui" line="2469"/>
+        <location filename="../ui/songsettingwidget.ui" line="3719"/>
         <source>Song Copyright Info</source>
         <translation>Informace o autorském právu</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="346"/>
-        <location filename="../songsettingwidget.ui" line="1196"/>
+        <location filename="../ui/songsettingwidget.ui" line="346"/>
+        <location filename="../ui/songsettingwidget.ui" line="1362"/>
+        <location filename="../ui/songsettingwidget.ui" line="2559"/>
+        <location filename="../ui/songsettingwidget.ui" line="3809"/>
         <source>Use Background Image</source>
         <translation>Použít obrázek pozadí</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="362"/>
-        <location filename="../songsettingwidget.ui" line="1212"/>
+        <location filename="../ui/songsettingwidget.ui" line="362"/>
+        <location filename="../ui/songsettingwidget.ui" line="1378"/>
+        <location filename="../ui/songsettingwidget.ui" line="2583"/>
+        <location filename="../ui/songsettingwidget.ui" line="3833"/>
         <source>Browse...</source>
         <translation>Procházet...</translation>
     </message>
@@ -4735,105 +5527,153 @@ Můžete zkusit povýšit svou verzi softProjectoru.</translation>
         <translation type="obsolete">Vodorovné:</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="92"/>
-        <location filename="../songsettingwidget.ui" line="196"/>
-        <location filename="../songsettingwidget.ui" line="391"/>
-        <location filename="../songsettingwidget.ui" line="868"/>
-        <location filename="../songsettingwidget.ui" line="1009"/>
-        <location filename="../songsettingwidget.ui" line="1267"/>
+        <location filename="../ui/songsettingwidget.ui" line="92"/>
+        <location filename="../ui/songsettingwidget.ui" line="196"/>
+        <location filename="../ui/songsettingwidget.ui" line="391"/>
+        <location filename="../ui/songsettingwidget.ui" line="550"/>
+        <location filename="../ui/songsettingwidget.ui" line="606"/>
+        <location filename="../ui/songsettingwidget.ui" line="1034"/>
+        <location filename="../ui/songsettingwidget.ui" line="1175"/>
+        <location filename="../ui/songsettingwidget.ui" line="1433"/>
+        <location filename="../ui/songsettingwidget.ui" line="1632"/>
+        <location filename="../ui/songsettingwidget.ui" line="1688"/>
+        <location filename="../ui/songsettingwidget.ui" line="2189"/>
+        <location filename="../ui/songsettingwidget.ui" line="2360"/>
+        <location filename="../ui/songsettingwidget.ui" line="2656"/>
+        <location filename="../ui/songsettingwidget.ui" line="2864"/>
+        <location filename="../ui/songsettingwidget.ui" line="2923"/>
+        <location filename="../ui/songsettingwidget.ui" line="3439"/>
+        <location filename="../ui/songsettingwidget.ui" line="3610"/>
+        <location filename="../ui/songsettingwidget.ui" line="3906"/>
+        <location filename="../ui/songsettingwidget.ui" line="4114"/>
+        <location filename="../ui/songsettingwidget.ui" line="4173"/>
         <source>Color...</source>
         <translation>Barva...</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="146"/>
-        <location filename="../songsettingwidget.ui" line="922"/>
-        <location filename="../songsettingwidget.ui" line="1327"/>
+        <location filename="../ui/songsettingwidget.ui" line="146"/>
+        <location filename="../ui/songsettingwidget.ui" line="451"/>
+        <location filename="../ui/songsettingwidget.ui" line="1088"/>
+        <location filename="../ui/songsettingwidget.ui" line="1493"/>
+        <location filename="../ui/songsettingwidget.ui" line="2249"/>
+        <location filename="../ui/songsettingwidget.ui" line="2716"/>
+        <location filename="../ui/songsettingwidget.ui" line="3499"/>
+        <location filename="../ui/songsettingwidget.ui" line="3966"/>
         <source>Alignment:</source>
         <translation>Zarovnání:</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="154"/>
-        <location filename="../songsettingwidget.ui" line="930"/>
+        <location filename="../ui/songsettingwidget.ui" line="154"/>
+        <location filename="../ui/songsettingwidget.ui" line="1096"/>
+        <location filename="../ui/songsettingwidget.ui" line="2263"/>
+        <location filename="../ui/songsettingwidget.ui" line="3513"/>
         <source>Above Text</source>
         <translation>Nad textem</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="159"/>
-        <location filename="../songsettingwidget.ui" line="935"/>
+        <location filename="../ui/songsettingwidget.ui" line="159"/>
+        <location filename="../ui/songsettingwidget.ui" line="1101"/>
+        <location filename="../ui/songsettingwidget.ui" line="2268"/>
+        <location filename="../ui/songsettingwidget.ui" line="3518"/>
         <source>Below Text</source>
         <translation>Pod textem</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="250"/>
-        <location filename="../songsettingwidget.ui" line="1063"/>
+        <location filename="../ui/songsettingwidget.ui" line="250"/>
+        <location filename="../ui/songsettingwidget.ui" line="1229"/>
+        <location filename="../ui/songsettingwidget.ui" line="2420"/>
+        <location filename="../ui/songsettingwidget.ui" line="3670"/>
         <source>Type:</source>
         <translation>Typ:</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="307"/>
-        <location filename="../songsettingwidget.ui" line="540"/>
-        <location filename="../songsettingwidget.ui" line="1120"/>
-        <location filename="../songsettingwidget.ui" line="1453"/>
+        <location filename="../ui/songsettingwidget.ui" line="307"/>
+        <location filename="../ui/songsettingwidget.ui" line="679"/>
+        <location filename="../ui/songsettingwidget.ui" line="1286"/>
+        <location filename="../ui/songsettingwidget.ui" line="1798"/>
+        <location filename="../ui/songsettingwidget.ui" line="2477"/>
+        <location filename="../ui/songsettingwidget.ui" line="3048"/>
+        <location filename="../ui/songsettingwidget.ui" line="3727"/>
+        <location filename="../ui/songsettingwidget.ui" line="4298"/>
         <source>Position:</source>
         <translation>Poloha:</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="315"/>
-        <location filename="../songsettingwidget.ui" line="1128"/>
+        <location filename="../ui/songsettingwidget.ui" line="315"/>
+        <location filename="../ui/songsettingwidget.ui" line="1294"/>
+        <location filename="../ui/songsettingwidget.ui" line="2491"/>
+        <location filename="../ui/songsettingwidget.ui" line="3741"/>
         <source>Below Song Text</source>
         <translation>Pod textem písně</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="320"/>
-        <location filename="../songsettingwidget.ui" line="1133"/>
-        <location filename="../songsettingwidget.ui" line="1469"/>
+        <location filename="../ui/songsettingwidget.ui" line="320"/>
+        <location filename="../ui/songsettingwidget.ui" line="1299"/>
+        <location filename="../ui/songsettingwidget.ui" line="1814"/>
+        <location filename="../ui/songsettingwidget.ui" line="2496"/>
+        <location filename="../ui/songsettingwidget.ui" line="3067"/>
+        <location filename="../ui/songsettingwidget.ui" line="3746"/>
+        <location filename="../ui/songsettingwidget.ui" line="4317"/>
         <source>Bottom of Screen</source>
         <translation>V dolní části obrazovky</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="383"/>
-        <location filename="../songsettingwidget.ui" line="1259"/>
+        <location filename="../ui/songsettingwidget.ui" line="383"/>
+        <location filename="../ui/songsettingwidget.ui" line="1425"/>
+        <location filename="../ui/songsettingwidget.ui" line="2630"/>
+        <location filename="../ui/songsettingwidget.ui" line="3880"/>
         <source>Song Text Properties</source>
         <translation>Vlastnosti textu písně</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="451"/>
         <source>Alingment:</source>
-        <translation>Zarovnání:</translation>
+        <translation type="vanished">Zarovnání:</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="459"/>
-        <location filename="../songsettingwidget.ui" line="1335"/>
+        <location filename="../ui/songsettingwidget.ui" line="459"/>
+        <location filename="../ui/songsettingwidget.ui" line="1501"/>
+        <location filename="../ui/songsettingwidget.ui" line="2730"/>
+        <location filename="../ui/songsettingwidget.ui" line="3980"/>
         <source>Top</source>
         <translation>Nahoře</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="464"/>
-        <location filename="../songsettingwidget.ui" line="1340"/>
+        <location filename="../ui/songsettingwidget.ui" line="464"/>
+        <location filename="../ui/songsettingwidget.ui" line="1506"/>
+        <location filename="../ui/songsettingwidget.ui" line="2735"/>
+        <location filename="../ui/songsettingwidget.ui" line="3985"/>
         <source>Middle</source>
         <translation>Uprostřed</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="469"/>
-        <location filename="../songsettingwidget.ui" line="1345"/>
+        <location filename="../ui/songsettingwidget.ui" line="469"/>
+        <location filename="../ui/songsettingwidget.ui" line="1511"/>
+        <location filename="../ui/songsettingwidget.ui" line="2740"/>
+        <location filename="../ui/songsettingwidget.ui" line="3990"/>
         <source>Bottom</source>
         <translation>Dole</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="478"/>
-        <location filename="../songsettingwidget.ui" line="1354"/>
+        <location filename="../ui/songsettingwidget.ui" line="478"/>
+        <location filename="../ui/songsettingwidget.ui" line="1520"/>
+        <location filename="../ui/songsettingwidget.ui" line="2755"/>
+        <location filename="../ui/songsettingwidget.ui" line="4005"/>
         <source>Left</source>
         <translation>Vlevo</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="483"/>
-        <location filename="../songsettingwidget.ui" line="1359"/>
+        <location filename="../ui/songsettingwidget.ui" line="483"/>
+        <location filename="../ui/songsettingwidget.ui" line="1525"/>
+        <location filename="../ui/songsettingwidget.ui" line="2760"/>
+        <location filename="../ui/songsettingwidget.ui" line="4010"/>
         <source>Center</source>
         <translation>Na střed</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="488"/>
-        <location filename="../songsettingwidget.ui" line="1364"/>
+        <location filename="../ui/songsettingwidget.ui" line="488"/>
+        <location filename="../ui/songsettingwidget.ui" line="1530"/>
+        <location filename="../ui/songsettingwidget.ui" line="2765"/>
+        <location filename="../ui/songsettingwidget.ui" line="4015"/>
         <source>Right</source>
         <translation>Vpravo</translation>
     </message>
@@ -4850,143 +5690,209 @@ Můžete zkusit povýšit svou verzi softProjectoru.</translation>
         <translation type="obsolete">Vybrat barvu...</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="128"/>
-        <location filename="../songsettingwidget.ui" line="232"/>
-        <location filename="../songsettingwidget.ui" line="427"/>
-        <location filename="../songsettingwidget.ui" line="904"/>
-        <location filename="../songsettingwidget.ui" line="1045"/>
-        <location filename="../songsettingwidget.ui" line="1303"/>
+        <location filename="../ui/songsettingwidget.ui" line="128"/>
+        <location filename="../ui/songsettingwidget.ui" line="232"/>
+        <location filename="../ui/songsettingwidget.ui" line="427"/>
+        <location filename="../ui/songsettingwidget.ui" line="1070"/>
+        <location filename="../ui/songsettingwidget.ui" line="1211"/>
+        <location filename="../ui/songsettingwidget.ui" line="1469"/>
+        <location filename="../ui/songsettingwidget.ui" line="2225"/>
+        <location filename="../ui/songsettingwidget.ui" line="2396"/>
+        <location filename="../ui/songsettingwidget.ui" line="2692"/>
+        <location filename="../ui/songsettingwidget.ui" line="3475"/>
+        <location filename="../ui/songsettingwidget.ui" line="3646"/>
+        <location filename="../ui/songsettingwidget.ui" line="3942"/>
         <source>Font...</source>
         <oldsource>Font</oldsource>
         <translation>Písmo...</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="369"/>
+        <location filename="../ui/songsettingwidget.ui" line="369"/>
         <source>Apply this background to all active backgrounds.</source>
         <translation>Použijte tuto zázemí všem aktivním prostředí.</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="514"/>
-        <location filename="../songsettingwidget.ui" line="1427"/>
+        <location filename="../ui/songsettingwidget.ui" line="514"/>
+        <location filename="../ui/songsettingwidget.ui" line="1593"/>
+        <location filename="../ui/songsettingwidget.ui" line="2828"/>
+        <location filename="../ui/songsettingwidget.ui" line="4078"/>
+        <source>Add Background to Text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/songsettingwidget.ui" line="538"/>
+        <location filename="../ui/songsettingwidget.ui" line="1620"/>
+        <location filename="../ui/songsettingwidget.ui" line="2849"/>
+        <location filename="../ui/songsettingwidget.ui" line="4099"/>
+        <source>Add Background Color behind Text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/songsettingwidget.ui" line="594"/>
+        <location filename="../ui/songsettingwidget.ui" line="1676"/>
+        <location filename="../ui/songsettingwidget.ui" line="2908"/>
+        <location filename="../ui/songsettingwidget.ui" line="4158"/>
+        <source>Change General Background Color</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/songsettingwidget.ui" line="653"/>
+        <location filename="../ui/songsettingwidget.ui" line="1772"/>
+        <location filename="../ui/songsettingwidget.ui" line="3007"/>
+        <location filename="../ui/songsettingwidget.ui" line="4257"/>
         <source>Amount Of Screen To Use</source>
         <translation>Množství z plochy obrazovky, která se použije</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="520"/>
+        <location filename="../ui/songsettingwidget.ui" line="659"/>
         <source>Vertical Screen Use:</source>
         <translation>Svislé využití plochy obrazovky:</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="527"/>
-        <location filename="../songsettingwidget.ui" line="1440"/>
+        <location filename="../ui/songsettingwidget.ui" line="666"/>
+        <location filename="../ui/songsettingwidget.ui" line="1785"/>
         <source>Percent of screen to be used.</source>
         <translation>Procento z plochy obrazovky, která se použije.</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="547"/>
-        <location filename="../songsettingwidget.ui" line="1460"/>
+        <location filename="../ui/songsettingwidget.ui" line="686"/>
+        <location filename="../ui/songsettingwidget.ui" line="1805"/>
         <source>Select to use either top portion of the screen or bottom.</source>
         <translation>Vyberte, aby se použila buď horní část obrazovky, anebo dolní část obrazovky.</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="551"/>
+        <location filename="../ui/songsettingwidget.ui" line="690"/>
         <source>Top of screen</source>
         <translation>Horní část obrazovky</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="556"/>
+        <location filename="../ui/songsettingwidget.ui" line="695"/>
         <source>Bottom of screen</source>
         <translation>Dolní část obrazovky</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="698"/>
+        <location filename="../ui/songsettingwidget.ui" line="864"/>
         <source>Use Separate Secondary Display Screen Settings</source>
         <translation>Použít nastavení pro samostatnou vedlejší zobrazovací obrazovku</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="1077"/>
+        <location filename="../ui/songsettingwidget.ui" line="1243"/>
+        <location filename="../ui/songsettingwidget.ui" line="2434"/>
+        <location filename="../ui/songsettingwidget.ui" line="3684"/>
         <source>*   *   *</source>
         <translation>*   *   *</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="1082"/>
+        <location filename="../ui/songsettingwidget.ui" line="1248"/>
+        <location filename="../ui/songsettingwidget.ui" line="2439"/>
+        <location filename="../ui/songsettingwidget.ui" line="3689"/>
         <source>-   -   -</source>
         <translation>-   -   -</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="1087"/>
+        <location filename="../ui/songsettingwidget.ui" line="1253"/>
+        <location filename="../ui/songsettingwidget.ui" line="2444"/>
+        <location filename="../ui/songsettingwidget.ui" line="3694"/>
         <source>°   °   °</source>
         <translation>°   °   °</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="1092"/>
+        <location filename="../ui/songsettingwidget.ui" line="1258"/>
+        <location filename="../ui/songsettingwidget.ui" line="2449"/>
+        <location filename="../ui/songsettingwidget.ui" line="3699"/>
         <source>•   •   •</source>
         <translation>•   •   •</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="1097"/>
+        <location filename="../ui/songsettingwidget.ui" line="1263"/>
+        <location filename="../ui/songsettingwidget.ui" line="2454"/>
+        <location filename="../ui/songsettingwidget.ui" line="3704"/>
         <source>●   ●   ●</source>
         <translation>●   ●   ●</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="1102"/>
+        <location filename="../ui/songsettingwidget.ui" line="1268"/>
+        <location filename="../ui/songsettingwidget.ui" line="2459"/>
+        <location filename="../ui/songsettingwidget.ui" line="3709"/>
         <source>▪   ▪   ▪</source>
         <translation>▪   ▪   ▪</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="1107"/>
+        <location filename="../ui/songsettingwidget.ui" line="1273"/>
+        <location filename="../ui/songsettingwidget.ui" line="2464"/>
+        <location filename="../ui/songsettingwidget.ui" line="3714"/>
         <source>■   ■   ■</source>
         <translation>■   ■   ■</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="1433"/>
+        <location filename="../ui/songsettingwidget.ui" line="1778"/>
+        <location filename="../ui/songsettingwidget.ui" line="3025"/>
+        <location filename="../ui/songsettingwidget.ui" line="4275"/>
         <source>Vertical Screen Use</source>
         <translation>Svislé využití plochy obrazovky</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="1443"/>
+        <location filename="../ui/songsettingwidget.ui" line="1788"/>
+        <location filename="../ui/songsettingwidget.ui" line="3038"/>
+        <location filename="../ui/songsettingwidget.ui" line="4288"/>
         <source>%</source>
         <translation>%</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="1464"/>
+        <location filename="../ui/songsettingwidget.ui" line="1809"/>
+        <location filename="../ui/songsettingwidget.ui" line="3062"/>
+        <location filename="../ui/songsettingwidget.ui" line="4312"/>
         <source>Top of Screen</source>
         <translation>Horní část obrazovky</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.ui" line="1511"/>
+        <location filename="../ui/songsettingwidget.ui" line="1986"/>
+        <source>Use Separate Tertiary Display Screen Settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/songsettingwidget.ui" line="3239"/>
+        <source>Use Separate Quaternary Display Screen Settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/songsettingwidget.ui" line="4359"/>
         <source>Reset All To Default</source>
         <translation>Nastavit vše znovu na výchozí</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.cpp" line="298"/>
-        <location filename="../songsettingwidget.cpp" line="316"/>
+        <location filename="../sources/songsettingwidget.cpp" line="574"/>
+        <location filename="../sources/songsettingwidget.cpp" line="589"/>
+        <location filename="../sources/songsettingwidget.cpp" line="604"/>
+        <location filename="../sources/songsettingwidget.cpp" line="619"/>
         <source>Images(%1)</source>
         <translation>Obrázky (%1)</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.cpp" line="394"/>
+        <location filename="../sources/songsettingwidget.cpp" line="962"/>
         <source>Bold</source>
         <translation>Tučné</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.cpp" line="396"/>
+        <location filename="../sources/songsettingwidget.cpp" line="964"/>
         <source>Italic</source>
         <translation>Kurzíva</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.cpp" line="398"/>
+        <location filename="../sources/songsettingwidget.cpp" line="966"/>
         <source>StrikeOut</source>
         <translation>Přeškrtnutí</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.cpp" line="400"/>
+        <location filename="../sources/songsettingwidget.cpp" line="968"/>
         <source>Underline</source>
         <translation>Podtržení</translation>
     </message>
     <message>
-        <location filename="../songsettingwidget.cpp" line="297"/>
-        <location filename="../songsettingwidget.cpp" line="315"/>
+        <location filename="../sources/songsettingwidget.cpp" line="573"/>
+        <location filename="../sources/songsettingwidget.cpp" line="588"/>
+        <location filename="../sources/songsettingwidget.cpp" line="603"/>
+        <location filename="../sources/songsettingwidget.cpp" line="618"/>
         <source>Select a image for song wallpaper</source>
         <translation>Vyberte obrázek pro pozadí písně</translation>
     </message>
@@ -4998,39 +5904,39 @@ Můžete zkusit povýšit svou verzi softProjectoru.</translation>
 <context>
     <name>SongWidget</name>
     <message>
-        <location filename="../songwidget.ui" line="26"/>
+        <location filename="../ui/songwidget.ui" line="26"/>
         <source>Form</source>
         <translation>Formulář</translation>
     </message>
     <message>
-        <location filename="../songwidget.ui" line="44"/>
+        <location filename="../ui/songwidget.ui" line="44"/>
         <source>Use this menu to show only songs beloning to a particular Songbook</source>
         <translation>Použijte tuto nabídku, aby se ukazovaly pouze písně z určitého zpěvníku</translation>
     </message>
     <message>
-        <location filename="../songwidget.ui" line="47"/>
+        <location filename="../ui/songwidget.ui" line="47"/>
         <source>Select Songbook to use</source>
         <translation>Vybrat zpěvník k používání</translation>
     </message>
     <message>
-        <location filename="../songwidget.ui" line="60"/>
+        <location filename="../ui/songwidget.ui" line="60"/>
         <source>Selects a song by the number in the selected Songbook</source>
         <translation>Vyberte píseň podle čísla ve vybraném zpěvníku</translation>
     </message>
     <message>
-        <location filename="../songwidget.ui" line="83"/>
-        <location filename="../songwidget.cpp" line="125"/>
-        <location filename="../songwidget.cpp" line="614"/>
+        <location filename="../ui/songwidget.ui" line="83"/>
+        <location filename="../sources/songwidget.cpp" line="126"/>
+        <location filename="../sources/songwidget.cpp" line="661"/>
         <source>Filter:</source>
         <translation>Filtr:</translation>
     </message>
     <message>
-        <location filename="../songwidget.ui" line="102"/>
+        <location filename="../ui/songwidget.ui" line="102"/>
         <source>Use this field to limit the display of the songs to only the ones that contain the specified text in the song title or song number</source>
         <translation>Použijte toto pole, abyste omezil zobrazování písní jen na ty, které obsahují určitý text v názvu písně nebo v čísle písně</translation>
     </message>
     <message>
-        <location filename="../songwidget.ui" line="187"/>
+        <location filename="../ui/songwidget.ui" line="187"/>
         <source>Return</source>
         <translation>Vrací</translation>
     </message>
@@ -5039,7 +5945,7 @@ Můžete zkusit povýšit svou verzi softProjectoru.</translation>
         <translation type="obsolete">Spojí jen písně, jejichž číslo písně nebo název obsahuje zadaný pojem.</translation>
     </message>
     <message>
-        <location filename="../songwidget.ui" line="127"/>
+        <location filename="../ui/songwidget.ui" line="127"/>
         <source>Contains</source>
         <translation>Obsahuje</translation>
     </message>
@@ -5048,7 +5954,7 @@ Můžete zkusit povýšit svou verzi softProjectoru.</translation>
         <translation type="obsolete">Spojí jen písně, jejichž číslo písně nebo název začíná zadaným pojmem.</translation>
     </message>
     <message>
-        <location filename="../songwidget.ui" line="132"/>
+        <location filename="../ui/songwidget.ui" line="132"/>
         <source>Begins</source>
         <translation>Začíná</translation>
     </message>
@@ -5061,48 +5967,48 @@ Můžete zkusit povýšit svou verzi softProjectoru.</translation>
         <translation type="obsolete">Přesná shoda</translation>
     </message>
     <message>
-        <location filename="../songwidget.ui" line="113"/>
-        <location filename="../songwidget.cpp" line="564"/>
+        <location filename="../ui/songwidget.ui" line="113"/>
+        <location filename="../sources/songwidget.cpp" line="611"/>
         <source>Search Type:</source>
         <translation>Typ hledání:</translation>
     </message>
     <message>
-        <location filename="../songwidget.ui" line="137"/>
+        <location filename="../ui/songwidget.ui" line="137"/>
         <source>Exact Match</source>
         <translation>Přesná shoda</translation>
     </message>
     <message>
-        <location filename="../songwidget.ui" line="152"/>
+        <location filename="../ui/songwidget.ui" line="152"/>
         <source>Contains Phrase</source>
         <translation>Obsahuje slovní spojení</translation>
     </message>
     <message>
-        <location filename="../songwidget.ui" line="157"/>
+        <location filename="../ui/songwidget.ui" line="157"/>
         <source>Contains Word Phrase</source>
         <translation>Obsahuje slovní obrat</translation>
     </message>
     <message>
-        <location filename="../songwidget.ui" line="162"/>
+        <location filename="../ui/songwidget.ui" line="162"/>
         <source>Line Begins</source>
         <translation>Řádek začíná</translation>
     </message>
     <message>
-        <location filename="../songwidget.ui" line="167"/>
+        <location filename="../ui/songwidget.ui" line="167"/>
         <source>Contains Any Word</source>
         <translation>Obsahuje jakékoli slovo</translation>
     </message>
     <message>
-        <location filename="../songwidget.ui" line="172"/>
+        <location filename="../ui/songwidget.ui" line="172"/>
         <source>Contains All Words</source>
         <translation>Obsahuje všechna slova</translation>
     </message>
     <message>
-        <location filename="../songwidget.ui" line="180"/>
+        <location filename="../ui/songwidget.ui" line="180"/>
         <source>Search</source>
         <translation>Hledat</translation>
     </message>
     <message>
-        <location filename="../songwidget.ui" line="257"/>
+        <location filename="../ui/songwidget.ui" line="257"/>
         <source>Done Searching? - Clear Search Results</source>
         <translation>Hledání hotovo? - Smazat výsledky hledání</translation>
     </message>
@@ -5141,23 +6047,23 @@ Můžete zkusit povýšit svou verzi softProjectoru.</translation>
         <translation type="obsolete">Lied-Vorschau</translation>
     </message>
     <message>
-        <location filename="../songwidget.ui" line="307"/>
+        <location filename="../ui/songwidget.ui" line="307"/>
         <source>Quickly display the selected song on the screen without adding it to playlist first</source>
         <translation>Rychlé zobrazení vybrané písně na promítací ploše bez toho, že by byla nejprve přidána do seznamu skladeb</translation>
     </message>
     <message>
-        <location filename="../songwidget.ui" line="310"/>
+        <location filename="../ui/songwidget.ui" line="310"/>
         <source>Go Live (F5)</source>
         <translation>Ukázat (F5)</translation>
     </message>
     <message>
-        <location filename="../songwidget.ui" line="317"/>
+        <location filename="../ui/songwidget.ui" line="317"/>
         <source>F5</source>
         <translation>F5</translation>
     </message>
     <message>
-        <location filename="../songwidget.cpp" line="114"/>
-        <location filename="../songwidget.cpp" line="433"/>
+        <location filename="../sources/songwidget.cpp" line="115"/>
+        <location filename="../sources/songwidget.cpp" line="480"/>
         <source>All songbooks</source>
         <translation>Všechny zpěvníky</translation>
     </message>
@@ -5171,40 +6077,40 @@ Můžete zkusit povýšit svou verzi softProjectoru.</translation>
         <translation type="obsolete">Poznámky:</translation>
     </message>
     <message>
-        <location filename="../songwidget.cpp" line="124"/>
-        <location filename="../songwidget.cpp" line="613"/>
+        <location filename="../sources/songwidget.cpp" line="125"/>
+        <location filename="../sources/songwidget.cpp" line="660"/>
         <source>Filter Type:</source>
         <translation>Typ filtru:</translation>
     </message>
     <message>
-        <location filename="../songwidget.cpp" line="180"/>
+        <location filename="../sources/songwidget.cpp" line="181"/>
         <source>Notes:</source>
         <comment>Notes to songs</comment>
         <translation>Bere na vědomí:</translation>
     </message>
     <message>
-        <location filename="../songwidget.cpp" line="266"/>
+        <location filename="../sources/songwidget.cpp" line="285"/>
         <source>Could not find song with number </source>
         <translation>Číslo písně se nepodařilo najít</translation>
     </message>
     <message>
-        <location filename="../songwidget.cpp" line="267"/>
+        <location filename="../sources/songwidget.cpp" line="286"/>
         <source>No such song</source>
         <translation>Není žádná taková píseň</translation>
     </message>
     <message>
-        <location filename="../songwidget.cpp" line="470"/>
-        <location filename="../songwidget.cpp" line="485"/>
+        <location filename="../sources/songwidget.cpp" line="517"/>
+        <location filename="../sources/songwidget.cpp" line="532"/>
         <source>All song categories</source>
         <translation>Všechny skupiny písní</translation>
     </message>
     <message>
-        <location filename="../songwidget.cpp" line="514"/>
+        <location filename="../sources/songwidget.cpp" line="561"/>
         <source>Please enter search text</source>
         <translation>Zadejte, prosím, hledaný text</translation>
     </message>
     <message>
-        <location filename="../songwidget.cpp" line="565"/>
+        <location filename="../sources/songwidget.cpp" line="612"/>
         <source>Search:</source>
         <translation>Hledat:</translation>
     </message>
@@ -5212,12 +6118,12 @@ Můžete zkusit povýšit svou verzi softProjectoru.</translation>
 <context>
     <name>SongbooksModel</name>
     <message>
-        <location filename="../managedata.cpp" line="178"/>
+        <location filename="../sources/managedata.cpp" line="178"/>
         <source>Title</source>
         <translation>Název</translation>
     </message>
     <message>
-        <location filename="../managedata.cpp" line="180"/>
+        <location filename="../sources/managedata.cpp" line="180"/>
         <source>Information</source>
         <oldsource>Infomation</oldsource>
         <translation>Informace</translation>
@@ -5226,22 +6132,22 @@ Můžete zkusit povýšit svou verzi softProjectoru.</translation>
 <context>
     <name>SongsModel</name>
     <message>
-        <location filename="../song.cpp" line="536"/>
+        <location filename="../sources/song.cpp" line="537"/>
         <source>Num</source>
         <translation>Číslo</translation>
     </message>
     <message>
-        <location filename="../song.cpp" line="538"/>
+        <location filename="../sources/song.cpp" line="539"/>
         <source>Title</source>
         <translation>Název</translation>
     </message>
     <message>
-        <location filename="../song.cpp" line="540"/>
+        <location filename="../sources/song.cpp" line="541"/>
         <source>Songbook</source>
         <translation>Zpěvník</translation>
     </message>
     <message>
-        <location filename="../song.cpp" line="542"/>
+        <location filename="../sources/song.cpp" line="543"/>
         <source>Tune</source>
         <translation>Tónina</translation>
     </message>
@@ -5249,39 +6155,127 @@ Můžete zkusit povýšit svou verzi softProjectoru.</translation>
 <context>
     <name>ThemeModel</name>
     <message>
-        <location filename="../managedata.cpp" line="253"/>
+        <location filename="../sources/managedata.cpp" line="253"/>
         <source>Name</source>
         <translation>Název</translation>
     </message>
     <message>
-        <location filename="../managedata.cpp" line="255"/>
+        <location filename="../sources/managedata.cpp" line="255"/>
         <source>Comments</source>
         <translation>Poznámky</translation>
     </message>
 </context>
 <context>
-    <name>QObject</name>
+    <name>settings</name>
     <message>
-        <source>Display output preview</source>
-        <translation>Náhled výstupu</translation>
-    </message>
-</context>
-<context>
-    <name>AIDetectionWidget</name>
-    <message>
-        <source>Direct</source>
-        <translation>Přímé</translation>
+        <location filename="../ui/mpsettings.ui" line="14"/>
+        <source>Settings</source>
+        <translation type="unfinished">Nastavení</translation>
     </message>
     <message>
-        <source>Semantic</source>
-        <translation>Sémantické</translation>
+        <location filename="../ui/mpsettings.ui" line="20"/>
+        <source>Video options:</source>
+        <translation type="unfinished"></translation>
     </message>
-</context>
-<context>
-    <name>AIVerseItemWidget</name>
     <message>
-        <source>Confidence</source>
-        <translation>Jistota</translation>
+        <location filename="../ui/mpsettings.ui" line="33"/>
+        <source>Fit in view</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/mpsettings.ui" line="38"/>
+        <source>Scale and crop</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/mpsettings.ui" line="46"/>
+        <source>Contrast:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/mpsettings.ui" line="78"/>
+        <source>Brightness:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/mpsettings.ui" line="104"/>
+        <source>Saturation:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/mpsettings.ui" line="130"/>
+        <source>Hue:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/mpsettings.ui" line="156"/>
+        <source>Aspect ratio:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/mpsettings.ui" line="167"/>
+        <source>Auto</source>
+        <translation type="unfinished">Automaticky</translation>
+    </message>
+    <message>
+        <location filename="../ui/mpsettings.ui" line="172"/>
+        <source>Stretch</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/mpsettings.ui" line="177"/>
+        <source>4/3</source>
+        <translation type="unfinished">4/3</translation>
+    </message>
+    <message>
+        <location filename="../ui/mpsettings.ui" line="182"/>
+        <source>16/9</source>
+        <translation type="unfinished">16/9</translation>
+    </message>
+    <message>
+        <location filename="../ui/mpsettings.ui" line="190"/>
+        <source>Scale Mode:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/mpsettings.ui" line="212"/>
+        <source>Audio options:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/mpsettings.ui" line="235"/>
+        <source>Audio device:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/mpsettings.ui" line="280"/>
+        <source>Audio effect:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/mpsettings.ui" line="312"/>
+        <source>Setup</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/mpsettings.ui" line="335"/>
+        <source>Cross fade:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/mpsettings.ui" line="385"/>
+        <source>-10 Sec</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/mpsettings.ui" line="410"/>
+        <source>0</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../ui/mpsettings.ui" line="435"/>
+        <source>10 Sec </source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 </TS>
