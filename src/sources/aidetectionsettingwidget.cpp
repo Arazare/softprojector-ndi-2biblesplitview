@@ -3,6 +3,7 @@
 
 #include <algorithm>
 #include <functional>
+#include <QCheckBox>
 #include <QComboBox>
 #include <QHBoxLayout>
 #include <QHeaderView>
@@ -38,6 +39,12 @@ AIDetectionSettingWidget::AIDetectionSettingWidget(QWidget *parent)
     f.setBold(true);
     title->setFont(f);
     layout->addWidget(title);
+
+    m_transportCheck = new QCheckBox(tr("Enable AI message transport (app layer)"));
+    m_transportCheck->setChecked(false);
+    m_transportCheck->setToolTip(tr("Listens for AI Detection messages from Rhema (\"Send to App\"). "
+                                    "This needs a custom build of the Rhema app, which is not included."));
+    layout->addWidget(m_transportCheck);
 
     auto *help = new QLabel(tr("Each translation key sent by Rhema points to exactly one installed Bible. "
                                "Keys for newly installed Bibles are guessed automatically; check them and pick "
@@ -138,4 +145,14 @@ QString AIDetectionSettingWidget::aliasText() const
         map.insert(key, combo ? combo->currentData().toString() : QString());
     }
     return BibleKeyMap::toText(map);
+}
+
+void AIDetectionSettingWidget::setTransportEnabled(bool enabled)
+{
+    m_transportCheck->setChecked(enabled);
+}
+
+bool AIDetectionSettingWidget::transportEnabled() const
+{
+    return m_transportCheck->isChecked();
 }

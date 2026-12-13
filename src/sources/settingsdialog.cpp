@@ -93,6 +93,7 @@ void SettingsDialog::loadSettings(GeneralSettings &sets, Theme &thm, SlideShowSe
 
     // Set individual items
     generalSettingswidget->setSettings(gsettings);
+    aiDetectionSettingWidget->setTransportEnabled(gsettings.aiTransportEnabled);
     aiDetectionSettingWidget->setAliasText(gsettings.bibleAliases);   // adds guesses for newly installed Bibles
     bibleSettingswidget->setBibleVersions(bsettings,bsettings2,bsettings3,bsettings4);
     pictureSettingWidget->setSettings(ssettings);
@@ -165,6 +166,7 @@ void SettingsDialog::on_buttonBox_clicked(QAbstractButton *button)
 void SettingsDialog::applySettings()
 {
     gsettings = generalSettingswidget->getSettings();
+    gsettings.aiTransportEnabled = aiDetectionSettingWidget->transportEnabled();
     gsettings.bibleAliases = aiDetectionSettingWidget->aliasText();
     bibleSettingswidget->getBibleVersions(bsettings,bsettings2,bsettings3,bsettings4);
     pictureSettingWidget->getSettings(ssettings);

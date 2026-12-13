@@ -14,8 +14,15 @@ RhemaReceiver::RhemaReceiver(QObject *parent)
     connect(m_server, &QLocalServer::newConnection, this, &RhemaReceiver::onNewConnection);
 }
 
+void RhemaReceiver::stop()
+{
+    m_server->close();
+}
+
 bool RhemaReceiver::start(const QString &name)
 {
+    if (m_server->isListening())
+        return true;
     QString serverName = name;
 #ifdef Q_OS_MACOS
     // On macOS a bare name maps to a socket under the per-user $TMPDIR, which other

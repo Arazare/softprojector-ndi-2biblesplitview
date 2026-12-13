@@ -752,6 +752,7 @@ GeneralSettings::GeneralSettings()
     uiFontFamily = "";
     paneFontFamily = "";
     paneFontPointSize = 0;
+    aiTransportEnabled = false;
     bibleAliases = BibleKeyMap::defaultText();   // shipped defaults; installed Bibles are matched by BibleKeyMap::withGuesses
     settingsChangedAll = false;
     settingsChangedMulti = false;
@@ -852,6 +853,8 @@ void Settings::loadSettings()
                     general.uiFontFamily = v;
                 else if (n == "paneFontFamily")
                     general.paneFontFamily = v;
+                else if (n == "aiTransportEnabled")
+                    general.aiTransportEnabled = (v == "true");
                 else if (n == "bibleAliases")
                     general.bibleAliases = v;
                 else if (n == "paneFontPointSize")
@@ -1072,6 +1075,7 @@ void Settings::saveSettings()
     gset += "\nuiFontFamily = " + general.uiFontFamily;
     gset += "\npaneFontFamily = " + general.paneFontFamily;
     gset += "\npaneFontPointSize = " + QString::number(general.paneFontPointSize);
+    gset += QString("\naiTransportEnabled = ") + (general.aiTransportEnabled ? "true" : "false");
     gset += "\nbibleAliases = " + general.bibleAliases;
     gset += "\ncurrentThemeId = " + QString::number(general.currentThemeId);
     gset += "\ndisplayScreen = " + QString::number(general.displayScreen);

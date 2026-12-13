@@ -324,6 +324,7 @@ public:
     QString uiFontFamily;       // empty = system default family
     QString paneFontFamily;     // Bible/song pane text; empty = same as UI family
     int paneFontPointSize;      // base pt size for pane text at 100%; 0 = same as UI default size
+    bool aiTransportEnabled;    // AI Detection: listen for Rhema "Send to App" messages (off by default)
     QString bibleAliases;       // Rhema key -> Bible id table, see BibleKeyMap::toText
     bool settingsChangedAll;
     bool settingsChangedMulti;

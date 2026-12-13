@@ -380,7 +380,8 @@ SoftProjector::SoftProjector(QWidget *parent)
     mySettings.general.bibleAliases = BibleKeyMap::toText(
         BibleKeyMap::withGuesses(BibleKeyMap::fromText(mySettings.general.bibleAliases)));
     rhemaReceiver->keyMap().setMap(BibleKeyMap::fromText(mySettings.general.bibleAliases));
-    rhemaReceiver->start();
+    if (mySettings.general.aiTransportEnabled)
+        rhemaReceiver->start();
     connect(rhemaReceiver, &RhemaReceiver::referenceReceived,
             aiDetectionWidget, &AIDetectionWidget::addReference);
     connect(aiDetectionWidget, &AIDetectionWidget::referenceActivated,
@@ -805,8 +806,13 @@ void SoftProjector::updateSetting(GeneralSettings &g, Theme &t, SlideShowSetting
                                   BibleVersionSettings &bsets3, BibleVersionSettings &bsets4)
 {
     mySettings.general = g;
-    if (rhemaReceiver)
+    if (rhemaReceiver) {
         rhemaReceiver->keyMap().setMap(BibleKeyMap::fromText(g.bibleAliases));
+        if (g.aiTransportEnabled)
+            rhemaReceiver->start();
+        else
+            rhemaReceiver->stop();
+    }
     mySettings.slideSets = ssets;
     mySettings.bibleSets = bsets;
     mySettings.bibleSets2 = bsets2;

@@ -35,6 +35,8 @@ public:
     // Windows/Linux: local socket name "softprojector2" (named pipe on Windows).
     // macOS: fixed Unix socket path /tmp/softprojector2.sock
     bool start(const QString &name = QStringLiteral("softprojector2"));
+    void stop();
+    bool isListening() const { return m_server->isListening(); }
     BibleKeyMap &keyMap() { return m_keyMap; }
 
 signals:
